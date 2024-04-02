@@ -1,0 +1,40 @@
+import 'package:flutter/material.dart';
+import 'package:tb_company/features/static/navigation%20menu/controller/navigation_menu_controller.dart';
+import 'package:tb_company/utils/comman/my_text.dart';
+import 'package:tb_company/utils/constant/app_images.dart';
+
+class HomeAppBar extends StatelessWidget {
+  const HomeAppBar({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final height = MediaQuery.sizeOf(context).height;
+    final width = MediaQuery.sizeOf(context).width;
+
+    return Padding(
+      padding: EdgeInsets.only(top: height * 0.04, left: width * 0.03),
+      child: Row(
+        children: [
+          GestureDetector(
+            onTap: () {
+              NavigationMenuController.instance.onItemTapped(3);
+            },
+            child: CircleAvatar(
+              radius: width * 0.065,
+              backgroundImage: const AssetImage(
+                AppImages.man,
+              ),
+            ),
+          ),
+          SizedBox(width: width * 0.03),
+          MyTextSansPro(
+            text: "Lorem Company",
+            fontSize: width * 0.05,
+            fontWeight: FontWeight.w600,
+            height: 3,
+          ),
+        ],
+      ),
+    );
+  }
+}
