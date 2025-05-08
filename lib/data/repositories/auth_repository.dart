@@ -19,7 +19,7 @@ class AuthRepository extends GetxController {
   // variables
   final deviceStorage = GetStorage();
   final _auth = FirebaseAuth.instance;
-
+  User? get authUser => _auth.currentUser;
   // Called from main.dart  on app launch
   @override
   void onReady() {
@@ -67,8 +67,8 @@ class AuthRepository extends GetxController {
       throw const FormatExceptionHandler();
     } on PlatformException catch (e) {
       throw PlatformExceptionHandler(e.code).message;
-    } catch (e) {
-      throw 'An unknown error occurred: $e';
+    } catch (e, stackTrace) {
+      throw 'An unknown error occurred: $e and $stackTrace';
     }
   }
 

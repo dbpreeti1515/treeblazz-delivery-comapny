@@ -1,5 +1,6 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:iconsax_flutter/iconsax_flutter.dart';
 import 'package:tb_company/features/dynamic/auth/controller/signup_controller.dart';
@@ -50,6 +51,7 @@ class SignUpScreen extends StatelessWidget {
                       prefixIcon: Iconsax.user_copy,
                       focusNode: signupController.nameNode,
                       validator: Validator().nullValidator,
+                      keyboardType: TextInputType.name,
                       onSubmit: (p0) {
                         Utils.fieldFocusChange(
                             context,
@@ -58,12 +60,20 @@ class SignUpScreen extends StatelessWidget {
                       },
                     ),
                     MyTextFeild(
+                      inputFormatters:  [
+                        FilteringTextInputFormatter.digitsOnly,
+                        LengthLimitingTextInputFormatter(10)],
+
+
+                      keyboardType: TextInputType.number,
                       controller: signupController.phoneController,
                       headingText: "Phone Number",
                       hintText: "79493**00",
+
                       prefixIcon: Iconsax.call_copy,
                       focusNode: signupController.phoneNode,
                       validator: Validator().validateContactNo,
+
                       onSubmit: (p0) {
                         Utils.fieldFocusChange(
                             context,

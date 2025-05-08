@@ -1,6 +1,8 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 import 'package:tb_company/controllers/network_controller.dart';
 import 'package:tb_company/controllers/user_controller.dart';
 import 'package:tb_company/data/repositories/auth_repository.dart';
@@ -8,6 +10,8 @@ import 'package:tb_company/features/static/navigation%20menu/view/app_navigation
 import 'package:tb_company/utils/comman/app_snackbar.dart';
 import 'package:tb_company/utils/constant/app_images.dart';
 
+import '../../../../data/repositories/user_repository.dart';
+import '../../../../utils/constant/enum.dart';
 import '../../../../utils/popups/full_screen_loader.dart';
 
 class SigninController extends GetxController {
@@ -21,6 +25,7 @@ class SigninController extends GetxController {
   TextEditingController emailController = TextEditingController();
   TextEditingController passwordController = TextEditingController();
   final userController = Get.put(UserController());
+  final userRepository = Get.put(UserRepository());
   // @override
   // void onInit() {
   //   emailController.text = localStorage.read("REMEMBER_ME_EMAIL");
@@ -63,28 +68,60 @@ class SigninController extends GetxController {
             "REMEMBER_ME_PASSWORD", passwordController.text.trim());
       }
 
-      // Signin user using Email & Password Authenticaton
-      final userCredential = await AuthRepository.instance
-          .signinWithEmailAndPassword(
-            emailController.text.trim(),
-            passwordController.text.trim(),
-          )
-          .onError((error, stackTrace) => FullScreenLoader.stopLoading());
+      // Signin user using Email & Password Authentication
+      final userCredential =
+          await AuthRepository.instance.signinWithEmailAndPassword(
+        emailController.text.trim(),
+        passwordController.text.trim(),
+      );
+      print(
+          "UserCredential: $userCredential and ${userCredential.user?.email} and ${userCredential.user?.uid}");
+      // Fetch user data from Firestore (check if user exists)
+      final user = await userRepository.fetchDeliveryCompanyDetails();
+
+      print('here is the userid ${user.id} and ${user.toJson()}');
+
+      // If the user does not exist or the user document is empty, show error
+      if (user.id.isEmpty) {
+        await GoogleSignIn().signOut();
+        // Remove the user data from the local storage
+        //  await AppLocalStorage.reset();
+        await FirebaseAuth.instance.signOut();
+        print("User not found");
+
+        MySnackBar.showError(
+            title: 'User not found.', message: 'Please create an account.');
+        FullScreenLoader.stopLoading();
+        return;
+      }
+
+      // Role-based validation: Check user's role
+      if (user.role == Role.deliveryCompany) {
+        AuthRepository.instance.screenRedirect();
+        MySnackBar.showSuccess(
+          title: 'Logged in successfully',
+          message: 'Welcome ${user.userName}',
+        );
+      } else {
+        await AuthRepository.instance.logout();
+        MySnackBar.showError(
+          title: 'Role mismatch',
+          message: 'Please create an account with the correct role.',
+        );
+      }
 
       // Remove Loader
       FullScreenLoader.stopLoading();
-
-      // Show Success Message
-      MySnackBar.showSuccess(
-        title: 'Congratulations',
-        message: 'Your account has been created! Verify email to continue.',
-      );
+      emailController.clear();
+      passwordController.clear();
 
       // Move to Verify Email Screen
       Get.to(() => const NavigationMenu());
-    } catch (e) {
+    } catch (e, stackTrace) {
       // Show some Generic Error to the user'
       MySnackBar.showError(title: e.toString());
+      print("Error: $e and $stackTrace");
+      FullScreenLoader.stopLoading();
     }
   }
 

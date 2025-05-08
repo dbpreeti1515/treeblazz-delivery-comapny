@@ -19,6 +19,23 @@ enum ProductCategories {
   homeCare,
   drinks,
 }
+enum Role {
+  user,
+  driver,
+  partner,
+  deliveryCompany,
+}
+// Extension to help with converting the enum to string and vice versa
+extension RoleExtension on Role {
+  String get name => this.toString().split('.').last;
+
+  static Role fromString(String roleString) {
+    return Role.values.firstWhere(
+          (role) => role.name == roleString,
+      orElse: () => Role.user, // Default to 'user' if no match is found
+    );
+  }
+}
 
 // enum UserOrderStatus {
 //   pending,

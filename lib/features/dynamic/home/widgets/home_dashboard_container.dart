@@ -25,8 +25,8 @@ class HomeDashboardContainers extends StatelessWidget {
       onTap: onTap,
       child: Container(
         padding: EdgeInsets.symmetric(
-          vertical: height * 0.03,
-          horizontal: width * 0.05,
+          vertical: height * 0.01,
+          horizontal: width * 0.025,
         ),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(width * 0.03),
@@ -34,6 +34,7 @@ class HomeDashboardContainers extends StatelessWidget {
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
             MyTextPoppines(
               text: quantity.toString(),
@@ -41,7 +42,7 @@ class HomeDashboardContainers extends StatelessWidget {
               fontWeight: FontWeight.w600,
               color: isNewOrder ?? false ? AppColor.redColor : AppColor.black,
             ),
-            SizedBox(height: height * 0.02),
+            SizedBox(height: height * 0.01),
             SizedBox(
               width: width * 0.3,
               child: MyTextPoppines(

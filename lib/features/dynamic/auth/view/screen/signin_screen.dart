@@ -80,9 +80,9 @@ class SignInScreen extends StatelessWidget {
                     SizedBox(height: height * 0.06),
                     CustomButton(
                       text: "Get Started",
-                      onTap: () => Get.offAll(const NavigationMenu()),
+                     // onTap: () => Get.offAll(const NavigationMenu()),
 
-                      //  onTap: () => signinController.emailAndPasswordSignIn(),
+                        onTap: () => signinController.emailAndPasswordSignIn(),
                     ),
                   ],
                 ),

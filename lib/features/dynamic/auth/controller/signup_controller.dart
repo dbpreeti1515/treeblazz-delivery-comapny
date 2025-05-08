@@ -9,6 +9,8 @@ import 'package:tb_company/utils/comman/app_snackbar.dart';
 import 'package:tb_company/utils/constant/app_images.dart';
 import 'package:tb_company/utils/popups/full_screen_loader.dart';
 
+import '../../../../utils/constant/enum.dart';
+
 class SignupController extends GetxController {
   static SignupController get instance => Get.find();
 
@@ -77,41 +79,51 @@ class SignupController extends GetxController {
       // Register user in the Firebase Authentication & Save user data in the Firebase
       final userCredential = await AuthRepository.instance
           .registerWithEmailAndPassword(
-            emailController.text.trim(),
-            passwordController.text.trim(),
-          )
-          .onError((error, stackTrace) => FullScreenLoader.stopLoading());
+        emailController.text.trim(),
+        passwordController.text.trim(),
+      );
 
+
+      print('auth user id: ${userCredential.user!.uid}');
       // Save Authenticated user data in the Firebase Firestore
-      final newUser = UserModel(
+      final newUser = DeliveryCompanyModel(
         id: userCredential.user!.uid,
         userName: nameController.text.trim(),
         email: emailController.text.trim(),
         phone: phoneController.text.trim(),
         profilePicture: '',
+        status: true,
+        role: Role.deliveryCompany,
+        createdAt: DateTime.now(),
+        updatedAt: DateTime.now(),
       );
+
+      print('new user data: ${newUser.toJson()} and ${newUser.id}');
 
       final userRepository = Get.put(UserRepository());
       await userRepository.saveUserRecord(newUser).onError(
             (error, stackTrace) => FullScreenLoader.stopLoading(),
           );
+      print('User data saved successfully');
 
       // Remove Loader
       FullScreenLoader.stopLoading();
 
       // Show Success Message
-      MySnackBar.showSuccess(
-        title: 'Congratulations',
-        message: 'Your account has been created! Verify email to continue.',
-      );
+      // MySnackBar.showSuccess(
+      //   title: 'Congratulations',
+      //   message: 'Your account has been created! Verify email to continue.',
+      // );
 
       // Move to Verify Email Screen
       Get.to(() => VerifyEmailScreen(email: emailController.text.trim()));
     } catch (e) {
       // Remove Loader
-      FullScreenLoader.stopLoading();
+
       // Show some Generic Error to the user'
       MySnackBar.showWarning(title: e.toString());
+      FullScreenLoader.stopLoading();
+      throw e;
     }
   }
 }
