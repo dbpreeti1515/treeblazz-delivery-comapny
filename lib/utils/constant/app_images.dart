@@ -41,11 +41,14 @@ class AppImages {
   static const String onboarding1 = "$onboarding/sammy-line-searching.gif";
   static const String onboarding2 = "$onboarding/sammy-line-shopping.gif";
   static const String onboarding3 = "$onboarding/sammy-line-delivery.gif";
-
+  static const String imageNotFound = 'assets/img/empty/imageDefault.png';
   // -- Background
   static const String splashBackground =
       'assets/img/background/splash_background.jpg';
 
+
+  //--Profile
+  static const user = 'assets/img/profile/people.png';
   // -- Animations
   static const String productsIllustration =
       "assets/img/animations/sammy-line-workout.gif";

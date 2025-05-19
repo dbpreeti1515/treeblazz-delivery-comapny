@@ -36,4 +36,10 @@ class AppText {
     OrderStatus.pickedUpByDriver: "Picked Up By Driver",
     OrderStatus.outForDelivery: "Out for Delivery",
   };
+
+  static const String noInternetMessage =
+      "You are currently offline. Please check your internet connection and try again.";
+  static const String noInternetTitle = "No Internet Connection";
+  static const String noInternetSubTitle =
+      "You are currently offline. Please check your internet connection and try again.";
 }

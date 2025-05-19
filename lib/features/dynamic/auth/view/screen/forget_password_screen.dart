@@ -10,6 +10,8 @@ import 'package:tb_company/utils/comman/sizes.dart';
 import 'package:tb_company/utils/constant/app_colors.dart';
 import 'package:tb_company/utils/constant/app_text.dart';
 
+import '../../controller/forget_password_controller.dart';
+
 class ForgetPasswordScreen extends StatelessWidget {
   const ForgetPasswordScreen({super.key});
 
@@ -17,7 +19,8 @@ class ForgetPasswordScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
-    TextEditingController controller = TextEditingController();
+
+    final controller = Get.put(ForgetPasswordController());
     return Scaffold(
       appBar: AppBar(
         automaticallyImplyLeading: false,
@@ -52,7 +55,7 @@ class ForgetPasswordScreen extends StatelessWidget {
             SizedBox(height: height * 0.05),
             // Text field
             MyTextFeild(
-              controller: controller,
+              controller: controller.email,
               headingText: "Email",
               hintText: "Enter your email",
             ),
@@ -61,7 +64,7 @@ class ForgetPasswordScreen extends StatelessWidget {
               text: "Submit",
               fontSize: width * 0.042,
               vspacing: height * 0.018,
-              onTap: () => Get.to(const ResetPasswordScreen()),
+              onTap: () => controller.sendPasswordResetEmail(),
             ),
           ],
         ),

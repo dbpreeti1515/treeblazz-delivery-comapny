@@ -6,7 +6,7 @@ class DeliveryCompanyModel {
   final String userName;
   final String email;
   final String phone;
-  final String profilePicture;
+   String profilePicture;
   final Role role; // Using Role enum for role field
   final bool status; // New status field
   final DateTime createdAt; // New createdAt field

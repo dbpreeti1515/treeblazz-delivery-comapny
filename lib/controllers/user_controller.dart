@@ -1,16 +1,26 @@
+
+
+import 'dart:developer';
+
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:get/get.dart';
 import 'package:tb_company/data/models/user_model.dart';
-import 'package:tb_company/data/repositories/user_repository.dart';
+
 import 'package:tb_company/utils/comman/app_snackbar.dart';
 
+import '../data/repositories/user_repository.dart';
+import '../utils/constant/app_text.dart';
 import '../utils/constant/enum.dart';
+import 'file_picker_controller.dart';
+import 'network_controller.dart';
 
 class UserController extends GetxController {
   static UserController get instance => Get.find();
-
+  final RxBool userLoading = false.obs;
   final userRepository = Get.put(UserRepository());
-
+  final filePicker = Get.put(FilePickerController());
+   Rx<DeliveryCompanyModel> user = DeliveryCompanyModel.empty().obs;
+  Rx updateProfilePictureLoading = false.obs;
   // Save user Record from any Registration provider
   Future<void> saveUserRecord(UserCredential? userCredential) async {
     try {
@@ -38,6 +48,84 @@ class UserController extends GetxController {
         message:
             "Something went wrong while saving your information. You can re-save your data in your Profile.",
       );
+    }
+  }
+
+  Future<void> fetchDeliveryCompanyData() async {
+    try {
+      userLoading.value = true;
+
+      final isConnected = await NetworkManager.instance.isConnected();
+      if (!isConnected) {
+        MySnackBar.customToast(message: AppText.noInternetMessage);
+        return;
+      }
+
+      final user = await userRepository.fetchDeliveryCompanyDetails();
+      print(user.toString());
+      this.user(user);
+      this.user.refresh();
+    } catch (e) {
+      user(DeliveryCompanyModel.empty());
+      MySnackBar.showError(title: e.toString());
+    } finally {
+      userLoading.value = false;
+    }
+  }
+
+  // Upload Profile Image
+  Future<void> uploadProfileImage() async {
+    try {
+      // Start Loading
+      updateProfilePictureLoading.value = true;
+      // Check Internet connectivity
+      final isConnected = await NetworkManager.instance.isConnected();
+      if (!isConnected) {
+        // Stop Loading
+        updateProfilePictureLoading.value = false;
+        MySnackBar.customToast(
+          message: AppText.noInternetMessage,
+        );
+        return;
+      }
+
+      await filePicker.pickSingleImage();
+
+      // If no images was picked
+      if (filePicker.image == null) {
+        updateProfilePictureLoading.value = false; // Remove Loader
+        MySnackBar.showError(
+          title: "Failed to Upload Image",
+          message: 'Please select an image to upload.',
+        );
+        return;
+      }
+
+      // Upload Image And Get Url
+      final imageUrl = await userRepository.uploadImage(
+        "Users/Images/Profile/",
+        filePicker.image!,
+      );
+
+      // Update User Image Record
+      Map<String, dynamic> data = {"profilePicture": imageUrl};
+      await userRepository.updateSingleField(data);
+      user.value.profilePicture = imageUrl;
+      user.refresh();
+
+      // Show Success Message
+      MySnackBar.showSuccess(
+        title: "Congratulations",
+        message: "Profile picture has been updated successfully.",
+      );
+
+      // Clear All Images
+      filePicker.clearAll();
+    } catch (e) {
+      // Show some Generic Error to the user'
+      MySnackBar.showError(title: e.toString());
+    } finally {
+      updateProfilePictureLoading.value = false;
     }
   }
 }

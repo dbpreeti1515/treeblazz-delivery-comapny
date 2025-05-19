@@ -13,6 +13,9 @@ import 'package:tb_company/features/static/navigation%20menu/view/app_navigation
 import 'package:tb_company/features/static/onboarding/view/screen/on_boarding_screen.dart';
 import 'package:tb_company/features/static/splash/screens/splash_intro_screen.dart';
 
+import '../../controllers/user_controller.dart';
+import '../datasources/local/storage_utility.dart';
+
 class AuthRepository extends GetxController {
   static AuthRepository get instance => Get.find();
 
@@ -20,6 +23,7 @@ class AuthRepository extends GetxController {
   final deviceStorage = GetStorage();
   final _auth = FirebaseAuth.instance;
   User? get authUser => _auth.currentUser;
+  final userController = Get.put(UserController());
   // Called from main.dart  on app launch
   @override
   void onReady() {
@@ -35,6 +39,9 @@ class AuthRepository extends GetxController {
     if (user != null) {
       // If the user is logged in
       if (user.emailVerified) {
+        userController.fetchDeliveryCompanyData();
+        // Initialize User Specific Data
+        await AppLocalStorage.init(user.uid);
         // If the user's email is verified, navigate to the Navigation Menu
         Get.offAll(() => const NavigationMenu());
       } else {
@@ -167,5 +174,26 @@ class AuthRepository extends GetxController {
     }
   }
 
-  // [Delete User] - Remove user auth & Firebase account.
+// [Email Authentication] - FORGET PASSWORD
+  Future<void> sendPasswordResetEmail(String email) async {
+    try {
+
+
+      await _auth.sendPasswordResetEmail(email: email,
+      );
+
+    } on FirebaseAuthException catch (e) {
+      throw AppFirebaseAuthException(e.code).message;
+    } on FirebaseException catch (e,stackTrace) {
+      print("FirebaseException: $e and $stackTrace");
+      throw AppFirebaseException(e.code).message;
+    } on FormatException catch (_) {
+      throw const FormatExceptionHandler();
+    } on PlatformException catch (e) {
+      throw PlatformExceptionHandler(e.code).message;
+    } catch (e) {
+      throw 'An unknown error occurred: $e';
+    }
+  }
+
 }

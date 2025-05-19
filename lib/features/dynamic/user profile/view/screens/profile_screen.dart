@@ -6,6 +6,7 @@ import 'package:tb_company/utils/constant/app_images.dart';
 import 'package:tb_company/utils/comman/my_appbar.dart';
 import 'package:tb_company/utils/extensions/extensions.dart';
 
+import '../../../../../controllers/user_controller.dart';
 import '../../../../../utils/comman/my_text.dart';
 import '../widgets/profile_card_widget.dart';
 
@@ -17,6 +18,7 @@ class ProfileScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
+    final userController = UserController.instance;
 
     return Scaffold(
       appBar: const MyAppBarWithoutButton(text: "Profile"),
@@ -45,20 +47,24 @@ class ProfileScreen extends StatelessWidget {
                         padding: EdgeInsets.symmetric(horizontal: width * 0.03),
                         child: CircleAvatar(
                           radius: width * 0.08,
-                          backgroundImage: const AssetImage(AppImages.man),
+                          backgroundImage: userController.user.value.profilePicture!=''?
+                          NetworkImage(userController.user.value.profilePicture):
+                          AssetImage(AppImages.man) as ImageProvider<Object>?,
                         ),
                       ),
                       Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+
                         children: [
                           SizedBox(height: height * 0.035),
                           MyTextSansPro(
-                            text: "Jhon Doe",
+                            text: "${userController.user.value.userName}",
                             fontSize: width * 0.048,
                             fontWeight: FontWeight.w600,
                           ),
                           SizedBox(height: height * 0.004),
                           MyTextSansPro(
-                            text: "+1252051511",
+                            text: "${userController.user.value.email}",
                             fontSize: width * 0.035,
                             fontWeight: FontWeight.w500,
                             color: const Color.fromARGB(255, 134, 133, 133),

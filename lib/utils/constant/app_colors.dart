@@ -27,6 +27,7 @@ class AppColor {
 
   // Border color
   static final containerGreyBorder = greyColor.withOpacity(0.3);
+  static const transparent = Colors.transparent;
 
   // State colors
   static const Color warningColor = Color(0xFFFFD700); // Yellow
