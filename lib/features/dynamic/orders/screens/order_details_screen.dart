@@ -6,6 +6,7 @@ import 'package:tb_company/features/dynamic/orders/widgets/order_status_screen.d
 import 'package:tb_company/utils/comman/my_appbar.dart';
 import 'package:tb_company/utils/extensions/extensions.dart';
 
+import '../../../../data/models/driver_model.dart';
 import '../../../../utils/constant/app_colors.dart';
 import '../../../../utils/comman/my_button.dart';
 import '../../../../utils/comman/my_text.dart';
@@ -111,7 +112,7 @@ class OrderDetailsScreen extends StatelessWidget {
               // -- Order Driver Details
               buildHeading(context, "Driver Details"),
               SizedBox(height: height * 0.01),
-              const DriverProfileCard(),
+               DriverProfileCard(driver: DriverModel.empty(),),
               SizedBox(height: height * 0.02),
               // -- Order Tracking Button
               CustomButton(

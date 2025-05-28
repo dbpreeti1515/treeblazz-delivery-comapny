@@ -1,3 +1,21 @@
+buildscript {
+    ext.kotlin_version = '2.1.0'
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
+        classpath "com.android.tools.build:gradle:8.1.1"  // your version here
+        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
+        classpath 'com.google.gms:google-services:4.3.15'  // Add this line!
+        // If you use Crashlytics, also add:
+        // classpath 'com.google.firebase:firebase-crashlytics-gradle:2.9.5'
+        // other classpaths...
+    }
+}
+
+
 allprojects {
     repositories {
         google()
@@ -12,6 +30,9 @@ allprojects {
                         namespace project.group
                     }
                 }
+            }
+            if (it.name == "flutter_inappwebview_android") {
+                it.android.buildTypes.release.minifyEnabled = false
             }
         }
     }

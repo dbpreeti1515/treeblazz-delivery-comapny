@@ -53,7 +53,7 @@ class SuccessScreen extends StatelessWidget {
               // Buttons
               const SizedBox(height: TSizes.spaceBtwSections),
               CustomButton(
-                text: "Conutine",
+                text: "Continue",
                 fontSize: width * 0.042,
                 vspacing: height * 0.018,
                 onTap: onTap,

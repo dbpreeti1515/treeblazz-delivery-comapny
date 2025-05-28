@@ -49,7 +49,7 @@ class HomeScreen extends StatelessWidget {
           children: [
             SizedBox(height: height * 0.02),
             MyTextSansPro(
-              text: "Dashborad",
+              text: "Dashboard",
               fontSize: width * 0.06,
               color: AppColor.black,
               fontWeight: FontWeight.w500,

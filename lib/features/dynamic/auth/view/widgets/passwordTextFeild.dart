@@ -8,7 +8,7 @@ class PasswordTextFeild extends StatefulWidget {
   final String headingText;
   final String? hintText;
   final IconData? prefixIcon;
-
+  final ValueChanged<String>? onChanged;
   final FocusNode? focusNode;
   final Function(String)? onSubmit;
   final String? Function(String?)? validator;
@@ -20,6 +20,7 @@ class PasswordTextFeild extends StatefulWidget {
       this.validator,
       this.focusNode,
       this.onSubmit,
+      this.onChanged,
       this.prefixIcon});
 
   @override
@@ -115,6 +116,7 @@ class _PasswordTextFeildState extends State<PasswordTextFeild> {
           validator: widget.validator,
           focusNode: widget.focusNode,
           onFieldSubmitted: widget.onSubmit,
+          onChanged: widget.onChanged,
         ),
       ],
     );

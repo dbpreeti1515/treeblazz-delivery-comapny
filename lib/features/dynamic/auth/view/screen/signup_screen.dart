@@ -11,6 +11,8 @@ import 'package:tb_company/utils/constant/app_colors.dart';
 import '../../../../../utils/comman/my_button.dart';
 import '../../../../../utils/utils.dart';
 import '../../../../../utils/validators/validators.dart';
+import '../../../../static/privacy and policy/privacy_policy_screen.dart';
+import '../../../../static/t&c/screens/terms_and_conditions_screen.dart';
 import '../widgets/custom_checkbox_widget.dart';
 import '../widgets/login_with_socail_widget.dart';
 import '../widgets/signinup_heading_widget.dart';
@@ -41,17 +43,21 @@ class SignUpScreen extends StatelessWidget {
               // -- TextFormFields
               Form(
                 key: signupController.signUpFormKey,
-                autovalidateMode: AutovalidateMode.always,
+                autovalidateMode: AutovalidateMode.disabled,
                 child: Column(
                   children: [
                     MyTextFeild(
                       controller: signupController.nameController,
                       headingText: "Full Name",
-                      hintText: "Jhon deo",
+                      hintText: "John deo",
                       prefixIcon: Iconsax.user_copy,
                       focusNode: signupController.nameNode,
-                      validator: Validator().nullValidator,
+                      validator:(value)=> Validator.validateName(value),
                       keyboardType: TextInputType.name,
+                      onChanged: (value) {
+                        signupController.signUpFormKey.currentState?.validate();
+                      },
+
                       onSubmit: (p0) {
                         Utils.fieldFocusChange(
                             context,
@@ -73,6 +79,9 @@ class SignUpScreen extends StatelessWidget {
                       prefixIcon: Iconsax.call_copy,
                       focusNode: signupController.phoneNode,
                       validator: Validator().validateContactNo,
+                      onChanged: (value) {
+                        signupController.signUpFormKey.currentState?.validate();
+                      },
 
                       onSubmit: (p0) {
                         Utils.fieldFocusChange(
@@ -94,6 +103,9 @@ class SignUpScreen extends StatelessWidget {
                             signupController.emailNode,
                             signupController.passwordNode);
                       },
+                      onChanged: (value) {
+                        signupController.signUpFormKey.currentState?.validate();
+                      },
                     ),
                     PasswordTextFeild(
                       controller: signupController.passwordController,
@@ -101,19 +113,26 @@ class SignUpScreen extends StatelessWidget {
                       hintText: "**********",
                       focusNode: signupController.passwordNode,
                       validator: Validator().validatePassword,
+
                       onSubmit: (p0) {
                         Utils.fieldFocusChange(
                             context,
                             signupController.passwordNode,
                             signupController.confirmPasswordNode);
                       },
+                      onChanged: (value) {
+                        signupController.signUpFormKey.currentState?.validate();
+                      },
                     ),
                     PasswordTextFeild(
                       controller: signupController.confrimPasswordController,
-                      headingText: "Confrim Password",
+                      headingText: "Confirm Password",
                       hintText: "***********",
                       prefixIcon: Iconsax.security_safe_copy,
                       focusNode: signupController.confirmPasswordNode,
+                      onChanged: (value) {
+                        signupController.signUpFormKey.currentState?.validate();
+                      },
                       validator: (value) {
                         return Validator().validateConfirmPassword(
                           value: value,
@@ -166,7 +185,10 @@ class SignUpScreen extends StatelessWidget {
                                 )
                               ],
                             ),
-                            recognizer: TapGestureRecognizer()..onTap = () {},
+                            recognizer: TapGestureRecognizer()..onTap = () {
+                              Get.toNamed(PrivacyAndPolicyScreen.routeName);
+
+                            },
                           ),
                           TextSpan(
                             text: '  and  ',
@@ -197,7 +219,10 @@ class SignUpScreen extends StatelessWidget {
                                 )
                               ],
                             ),
-                            recognizer: TapGestureRecognizer()..onTap = () {},
+                            recognizer: TapGestureRecognizer()..onTap = () {
+                              Get.toNamed(TermsAndConditionsScreen.routeName);
+
+                            },
                           ),
                         ],
                       ),

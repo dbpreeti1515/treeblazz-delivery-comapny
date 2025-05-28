@@ -124,32 +124,46 @@ class AuthRepository extends GetxController {
   // [Google Authentication] - GOOGLE
   Future<UserCredential?> signInWIthGoogle() async {
     try {
-      // Trigger the authentication flow
-      final GoogleSignInAccount? userAccount = await GoogleSignIn().signIn();
+      final googleSignIn = GoogleSignIn(
+        scopes: ['email', 'https://www.googleapis.com/auth/userinfo.profile'],
+      );
 
-      // Obtain the auth details form the request
-      final GoogleSignInAuthentication? googleAccount =
-          await userAccount?.authentication;
+      await googleSignIn.signOut(); // Important: reset session
+      final GoogleSignInAccount? googleUser = await googleSignIn.signIn();
 
-      // Create a new credential
-      final credentials = GoogleAuthProvider.credential(
-          accessToken: googleAccount?.accessToken,
-          idToken: googleAccount?.idToken);
+      if (googleUser == null) {
+        throw Exception("Google sign-in aborted by user");
+      }
 
-      // Once signed in, return the UserCredential
-      return await _auth.signInWithCredential(credentials);
-    } on FirebaseAuthException catch (e) {
+      final GoogleSignInAuthentication googleAuth = await googleUser.authentication;
+
+      if (googleAuth.idToken == null || googleAuth.accessToken == null) {
+        throw Exception("Missing Google ID or Access Token");
+      }
+
+      final credential = GoogleAuthProvider.credential(
+        accessToken: googleAuth.accessToken,
+        idToken: googleAuth.idToken,
+      );
+
+      return await FirebaseAuth.instance.signInWithCredential(credential);
+    } on FirebaseAuthException catch (e, stackTrace) {
+      print("FirebaseAuthException: $e and $stackTrace");
       throw AppFirebaseAuthException(e.code).message;
-    } on FirebaseException catch (e) {
+    } on FirebaseException catch (e, stackTrace) {
+      print("FirebaseException: $e and $stackTrace");
       throw AppFirebaseException(e.code).message;
-    } on FormatException catch (_) {
+    } on FormatException catch (_, stackTrace) {
+      print("FormatException: $stackTrace");
       throw const FormatExceptionHandler();
-    } on PlatformException catch (e) {
+    } on PlatformException catch (e, stackTrace) {
+      print("PlatformException: $e and $stackTrace");
       throw PlatformExceptionHandler(e.code).message;
     } catch (e) {
       throw 'An unknown error occurred: $e';
     }
   }
+
 
   // [Facebook Authentication] - FACEBOOK
 
@@ -177,14 +191,12 @@ class AuthRepository extends GetxController {
 // [Email Authentication] - FORGET PASSWORD
   Future<void> sendPasswordResetEmail(String email) async {
     try {
-
-
-      await _auth.sendPasswordResetEmail(email: email,
+      await _auth.sendPasswordResetEmail(
+        email: email,
       );
-
     } on FirebaseAuthException catch (e) {
       throw AppFirebaseAuthException(e.code).message;
-    } on FirebaseException catch (e,stackTrace) {
+    } on FirebaseException catch (e, stackTrace) {
       print("FirebaseException: $e and $stackTrace");
       throw AppFirebaseException(e.code).message;
     } on FormatException catch (_) {
@@ -195,5 +207,32 @@ class AuthRepository extends GetxController {
       throw 'An unknown error occurred: $e';
     }
   }
-
+  // [Change Password] - Change user password
+  Future<void> changePassword(String oldPassword, newPassword) async {
+    try {
+      // Create a credential
+      AuthCredential credential = EmailAuthProvider.credential(
+        email: _auth.currentUser!.email!,
+        password: oldPassword,
+      );
+      // Verifing User and If Verified Updating Password
+      await _auth.currentUser?.reauthenticateWithCredential(credential).then(
+            (value) =>
+            _auth.currentUser?.updatePassword(newPassword).then((value) {
+              // Redirecting
+              Get.back();
+            }),
+      );
+    } on FirebaseAuthException catch (e) {
+      throw AppFirebaseAuthException(e.code).message;
+    } on FirebaseException catch (e) {
+      throw AppFirebaseException(e.code).message;
+    } on FormatException catch (_) {
+      throw const FormatExceptionHandler();
+    } on PlatformException catch (e) {
+      throw PlatformExceptionHandler(e.code).message;
+    } catch (e) {
+      throw 'An unknown error occurred: $e';
+    }
+  }
 }

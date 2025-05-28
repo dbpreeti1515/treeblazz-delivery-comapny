@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:get/get_core/src/get_main.dart';
 import 'package:iconsax_flutter/iconsax_flutter.dart';
 import 'package:tb_company/features/dynamic/drivers/widgets/select_vehicle_dropdown.dart';
 import 'package:tb_company/features/dynamic/drivers/widgets/upload_vehicle_identity.dart';
@@ -8,54 +10,29 @@ import 'package:tb_company/utils/comman/my_textfeild.dart';
 import 'package:tb_company/utils/constant/app_colors.dart';
 import 'package:tb_company/utils/constant/app_images.dart';
 
+import '../../../../data/models/driver_model.dart';
+import '../../../../utils/comman/image/app_cache_image.dart';
+import '../../../../utils/comman/image/app_circular_image.dart';
 import '../../../../utils/comman/my_button.dart';
 import '../../../../utils/utils.dart';
 import '../../../../utils/validators/validators.dart';
+import '../controller/edit_driver_controller.dart';
 
-class EditDriverScreen extends StatelessWidget {
-  final String name;
-  final String email;
-  final String phone;
-  final String streetAddress;
-  final String state;
-  final String city;
-  final String zipCode;
-  const EditDriverScreen({
+class EditDriverScreen extends GetView<EditDriverController> {
+  final controller = Get.put(EditDriverController());
+//final DriverModel driverModel;
+    EditDriverScreen({
     super.key,
-    required this.name,
-    required this.email,
-    required this.phone,
-    required this.streetAddress,
-    required this.state,
-    required this.city,
-    required this.zipCode,
+   //  this.driverModel = controller.driver.value
+
   });
 
   @override
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
-    // Key to validate form
-    final driverFormKey = GlobalKey<FormState>();
-    // Controllers
-    TextEditingController nameController = TextEditingController(text: name);
-    TextEditingController emailController = TextEditingController(text: email);
-    TextEditingController phoneController = TextEditingController(text: phone);
-    TextEditingController streetAddressController =
-        TextEditingController(text: streetAddress);
-    TextEditingController stateController = TextEditingController(text: state);
-    TextEditingController cityController = TextEditingController(text: city);
-    TextEditingController zipCodeController =
-        TextEditingController(text: zipCode);
 
-    // Nodes
-    FocusNode nameNode = FocusNode();
-    FocusNode phoneNode = FocusNode();
-    FocusNode emailNode = FocusNode();
-    FocusNode streetAdressNode = FocusNode();
-    FocusNode stateNode = FocusNode();
-    FocusNode cityNode = FocusNode();
-    FocusNode zipNode = FocusNode();
+
 
     return Scaffold(
       appBar: const MyAppBar(text: "Driver Details"),
@@ -65,6 +42,68 @@ class EditDriverScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: width * 0.24),
+                // -- Profile Images + Change button
+                child: Stack(
+                  children: [
+                    Obx(() {
+                      if (controller.isLoading.value ==
+                          true) {
+                        return Container(
+                          width: width * 0.24,
+                          height: height * 0.12,
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(100),
+                            color: Colors.grey[200],
+                          ),
+                          child: Center(
+                            child: SizedBox(
+                              width: width * 0.04,
+                              height: width * 0.04,
+                              child: const CircularProgressIndicator(
+                                color: AppColor.redColor,
+                              ),
+                            ),
+                          ),
+                        );
+                      }
+                      return GestureDetector(
+                        onTap: (){},
+                            //() => Get.to(
+                               //() => FullScreenImageView()
+                          //   images: [userController.user.value.profilePicture],
+                          //   currentIndex: 0,
+                          // ),
+                       // ),
+                        child: AppCircularImage(
+                          width: width * 0.12,
+                          height: height * 0.12,
+                          image: controller.driver.value.profilePicture?? '',
+                          isNetworkImage:
+                          controller.driver.value.profilePicture!.isNotEmpty,
+                        ),
+                      );
+                    }),
+                    Positioned(
+                      right: 0,
+                      bottom: 10,
+                      child: InkWell(
+                        onTap: () => controller.uploadProfileImage(),
+                        child: CircleAvatar(
+                          radius: width * 0.03,
+                          backgroundColor:
+                          const Color.fromARGB(255, 206, 206, 206),
+                          child: Icon(
+                            Icons.edit,
+                            size: width * 0.04,
+                          ),
+                        ),
+                      ),
+                    )
+                  ],
+                ),
+              ),
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: width * 0.24),
                 child: Stack(
@@ -91,85 +130,110 @@ class EditDriverScreen extends StatelessWidget {
               ),
               // Textfields
               Form(
-                key: driverFormKey,
+                key: controller.driverFormKey,
                 autovalidateMode: AutovalidateMode.always,
                 child: Column(
                   children: [
                     MyTextFeild(
-                      controller: nameController,
+                      controller: controller.nameController,
                       headingText: "Full Name",
-                      focusNode: nameNode,
+                      focusNode: controller.nameNode,
                       prefixIcon: Iconsax.user_copy,
                       validator: Validator().nullValidator,
                       onSubmit: (p0) {
-                        Utils.fieldFocusChange(context, nameNode, phoneNode);
+                        Utils.fieldFocusChange(context, controller.nameNode, controller.phoneNode);
                       },
                     ),
                     MyTextFeild(
-                      controller: phoneController,
+                      controller: controller.phoneController,
                       headingText: "Phone Number",
-                      focusNode: phoneNode,
+                      focusNode: controller.phoneNode,
                       prefixIcon: Iconsax.call_add_copy,
                       validator: Validator().validateContactNo,
                       onSubmit: (p0) {
-                        Utils.fieldFocusChange(context, phoneNode, emailNode);
+                        Utils.fieldFocusChange(context, controller.phoneNode, controller.emailNode);
                       },
                     ),
                     MyTextFeild(
-                      controller: emailController,
+                      controller: controller.emailController,
                       headingText: "Email Address",
-                      focusNode: emailNode,
+                      focusNode: controller.emailNode,
                       prefixIcon: Iconsax.direct_copy,
                       validator: Validator().validateEmail,
                       onSubmit: (p0) {
                         Utils.fieldFocusChange(
-                            context, emailNode, streetAdressNode);
+                            context, controller.emailNode, controller.streetAddressNode);
                       },
                     ),
                     MyTextFeild(
-                      controller: streetAddressController,
+                      controller: controller.streetAddressController,
                       headingText: "Street Address",
-                      focusNode: streetAdressNode,
+                      focusNode: controller.streetAddressNode,
                       prefixIcon: Iconsax.location_copy,
                       validator: Validator().nullValidator,
                       onSubmit: (p0) {
                         Utils.fieldFocusChange(
-                            context, streetAdressNode, cityNode);
+                            context, controller.streetAddressNode, controller.cityNode);
                       },
                     ),
                     MyTextFeild(
-                      controller: cityController,
+                      controller: controller.cityController,
                       headingText: "City",
-                      focusNode: cityNode,
+                      focusNode: controller.cityNode,
                       prefixIcon: Iconsax.map_1_copy,
                       validator: Validator().nullValidator,
                       onSubmit: (p0) {
-                        Utils.fieldFocusChange(context, cityNode, stateNode);
+                        Utils.fieldFocusChange(context, controller.cityNode, controller.stateNode);
                       },
                     ),
                     MyTextFeild(
-                      controller: stateController,
+                      controller: controller.stateController,
                       headingText: "State",
-                      focusNode: stateNode,
+                      focusNode: controller.stateNode,
                       prefixIcon: Iconsax.map_copy,
                       validator: Validator().nullValidator,
                       onSubmit: (p0) {
-                        Utils.fieldFocusChange(context, stateNode, zipNode);
+                        Utils.fieldFocusChange(context, controller.stateNode, controller.zipNode);
                       },
                     ),
                     MyTextFeild(
-                      controller: zipCodeController,
+                      controller: controller.zipCodeController,
                       headingText: "Zip Code",
                       prefixIcon: Iconsax.computing_copy,
-                      focusNode: zipNode,
+                      focusNode: controller.zipNode,
                       validator: Validator().nullValidator,
                     ),
                   ],
                 ),
               ),
+
               // Dropdown
-              const VehicleSelectionDropdown(),
+               VehicleSelectionDropdown(),
               // Upload identity
+              SizedBox(height: height * 0.01),
+              Obx(() {
+                if (controller.isLoading.value) {
+                  return SizedBox(
+                    width: width,
+                    height: height * 0.2,
+                    child: Center(
+                      child: CircularProgressIndicator(
+                        color: AppColor.redColor,
+                      ),
+                    ),
+                  );
+                } else {
+                  return AppCacheImage(
+                    width: width,
+                    height: height * 0.2,
+                    image: controller.driver.value.document??''
+                        ,
+                    isNetworkImage: true,
+                    fit: BoxFit.contain,
+                  );
+                }
+              }),
+              SizedBox(height: height * 0.01),
               const VehicleUploadIdentity(),
               SizedBox(height: height * 0.02),
             ],
@@ -182,7 +246,7 @@ class EditDriverScreen extends StatelessWidget {
           vertical: height * 0.01,
         ),
         child: SizedBox(
-          height: height * 0.15,
+          height: height * 0.165,
           child: Column(
             children: [
               CustomButton(
@@ -190,7 +254,7 @@ class EditDriverScreen extends StatelessWidget {
                 onTap: () {
                   MySnackBar.showSuccess(
                     title: "Driver Edited",
-                    message: "driver is edited succesfully",
+                    message: "driver is edited successfully",
                   );
                   Navigator.of(context).pop();
                 },
@@ -202,7 +266,7 @@ class EditDriverScreen extends StatelessWidget {
                 onTap: () {
                   MySnackBar.showSuccess(
                     title: "Driver Deleted",
-                    message: "driver is deleted succesfully",
+                    message: "driver is deleted successfully",
                   );
                   Navigator.of(context).pop();
                 },

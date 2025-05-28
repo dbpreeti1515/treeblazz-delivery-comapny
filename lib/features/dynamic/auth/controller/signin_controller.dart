@@ -10,7 +10,8 @@ import 'package:tb_company/features/static/navigation%20menu/view/app_navigation
 import 'package:tb_company/utils/comman/app_snackbar.dart';
 import 'package:tb_company/utils/constant/app_images.dart';
 
-import '../../../../data/repositories/user_repository.dart';
+import '../../../../data/models/user_model.dart';
+import '../../../../data/repositories/delivery_company_repository.dart';
 import '../../../../utils/constant/enum.dart';
 import '../../../../utils/popups/full_screen_loader.dart';
 
@@ -25,7 +26,7 @@ class SigninController extends GetxController {
   TextEditingController emailController = TextEditingController();
   TextEditingController passwordController = TextEditingController();
   final userController = Get.put(UserController());
-  final userRepository = Get.put(UserRepository());
+  final userRepository = Get.put(DeliveryCompanyRepository());
   // @override
   // void onInit() {
   //   emailController.text = localStorage.read("REMEMBER_ME_EMAIL");
@@ -77,7 +78,8 @@ class SigninController extends GetxController {
       print(
           "UserCredential: $userCredential and ${userCredential.user?.email} and ${userCredential.user?.uid}");
       // Fetch user data from Firestore (check if user exists)
-      final user = await userRepository.fetchDeliveryCompanyDetails();
+      final user = await userRepository
+          .fetchDeliveryCompanyDetails(userCredential.user!.uid);
 
       print('here is the userid ${user.id} and ${user.toJson()}');
 
@@ -97,7 +99,9 @@ class SigninController extends GetxController {
 
       // Role-based validation: Check user's role
       if (user.role == Role.deliveryCompany) {
+        userController.fetchDeliveryCompanyData();
         AuthRepository.instance.screenRedirect();
+
         MySnackBar.showSuccess(
           title: 'Logged in successfully',
           message: 'Welcome ${user.userName}',
@@ -116,7 +120,7 @@ class SigninController extends GetxController {
       passwordController.clear();
 
       // Move to Verify Email Screen
-      Get.to(() => const NavigationMenu());
+     // Get.to(() => const NavigationMenu());
     } catch (e, stackTrace) {
       // Show some Generic Error to the user'
       MySnackBar.showError(title: e.toString());
@@ -125,39 +129,124 @@ class SigninController extends GetxController {
     }
   }
 
-  // -- Google SignIn Authentication
   Future<void> googleSignIn() async {
+    print("Google SignIn");
     try {
-      // Start Loading
       FullScreenLoader.openLoadingDialog(
         "Logging you in...",
         AppImages.loadingAnimation,
       );
 
-      // Check Internet connectivity
       final isConnected = await NetworkManager.instance.isConnected();
       if (!isConnected) {
-        // Remove Loader
+        FullScreenLoader.stopLoading();
+        return;
+      }
+      print("Google SignIn 2");
+
+      // Trigger Google sign-in to get user email first
+      final userCredential = await AuthRepository.instance.signInWIthGoogle();
+      if (userCredential == null) {
+        print("Profile is null");
         FullScreenLoader.stopLoading();
         return;
       }
 
-      // Google Authentication
-      final userCredential = await AuthRepository.instance.signInWIthGoogle();
+      final uid = userCredential.user!.uid;
+      final email = userCredential.user!.email!;
+      print('Google User Email: $email');
 
-      // Store User Record
-      await userController.saveUserRecord(userCredential);
+      // 1. Check if user exists in deliveryCompany collection
+      final deliveryUser = await userRepository.fetchDeliveryCompanyDetailsByEmail(email);
+      if (deliveryUser != null && deliveryUser.id.isNotEmpty) {
+        // DeliveryCompany account exists — check role and login
+        if (deliveryUser.role == Role.deliveryCompany) {
+          print("DeliveryCompany user found: $deliveryUser");
+          FullScreenLoader.stopLoading();
+          MySnackBar.showSuccess(
+            title: 'Logged in successfully',
+            message: 'Welcome ${deliveryUser.userName}',
+          );
 
-      // Remove Loader
+          userController.fetchDeliveryCompanyData();
+
+          AuthRepository.instance.screenRedirect();
+          return;
+        } else {
+          // Role mismatch
+          await FirebaseAuth.instance.signOut();
+          await GoogleSignIn().signOut();
+          FullScreenLoader.stopLoading();
+          MySnackBar.showError(
+            title: "Access Denied",
+            message: "This account is not authorized for this app.",
+          );
+          return;
+        }
+      }
+
+      // 2. If not found in deliveryCompany, check store collection
+      final storeUser = await userRepository.isStoreEmail(email);
+      print("Store User: $storeUser");
+      if (storeUser) {
+        FullScreenLoader.stopLoading();
+        MySnackBar.showError(
+          title: "Account Exists",
+          message: "An account with this email exists. Please create a new DeliveryCompany account.",
+        );
+        await FirebaseAuth.instance.signOut();
+        await GoogleSignIn().signOut();
+        return;
+      }
+
+      // 3. Check user collection
+      final normalUser = await userRepository.isUserEmail(email);
+      print("Normal User: $normalUser");
+      if (normalUser) {
+        FullScreenLoader.stopLoading();
+        MySnackBar.showError(
+          title: "Account Exists",
+          message: "An account with this email exists. Please create a new DeliveryCompany account.",
+        );
+        await FirebaseAuth.instance.signOut();
+        await GoogleSignIn().signOut();
+        return;
+      }
+
+      // 4. If email not found anywhere, create new deliveryCompany user
+      final newUser = DeliveryCompanyModel(
+        id: uid,
+        userName: userCredential.user!.displayName ?? '',
+        email: email,
+        phone: userCredential.user!.phoneNumber ?? '',
+        profilePicture: userCredential.user!.photoURL ?? '',
+        role: Role.deliveryCompany,
+        createdAt: DateTime.now(),
+        updatedAt: DateTime.now(),
+        status: true,
+      );
+      print('Creating new deliveryCompany user: ${newUser.toJson()}');
+
+      await userRepository.saveDeliverCompanyRecord(newUser);
+      userController.fetchDeliveryCompanyData();
+
       FullScreenLoader.stopLoading();
+      MySnackBar.showSuccess(
+        title: 'Congratulations',
+        message: 'Your account has been created.',
+      );
 
-      // Redirect
+
       AuthRepository.instance.screenRedirect();
-    } catch (e) {
-      // Remove Loader
+    } catch (e, stackTrace) {
       FullScreenLoader.stopLoading();
-      // Show some Generic Error to the user'
+      print("Error: $e and $stackTrace");
       MySnackBar.showError(title: e.toString());
     }
   }
+
+
+
+
+
 }

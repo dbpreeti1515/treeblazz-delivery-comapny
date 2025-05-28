@@ -3,7 +3,7 @@ import 'package:get/get.dart';
 import 'package:tb_company/controllers/network_controller.dart';
 import 'package:tb_company/data/models/user_model.dart';
 import 'package:tb_company/data/repositories/auth_repository.dart';
-import 'package:tb_company/data/repositories/user_repository.dart';
+import 'package:tb_company/data/repositories/delivery_company_repository.dart';
 import 'package:tb_company/features/dynamic/auth/view/screen/verify_email_screen.dart';
 import 'package:tb_company/utils/comman/app_snackbar.dart';
 import 'package:tb_company/utils/constant/app_images.dart';
@@ -69,7 +69,7 @@ class SignupController extends GetxController {
         // Remove Loader
         FullScreenLoader.stopLoading();
         MySnackBar.showWarning(
-          title: "Accept Privacy Policy",
+          title: "Accept Privacy Policy & Terms of Use",
           message:
               "In order to create account, you must have to read and accept the Privacy Policy & Terms of Use.",
         );
@@ -100,8 +100,8 @@ class SignupController extends GetxController {
 
       print('new user data: ${newUser.toJson()} and ${newUser.id}');
 
-      final userRepository = Get.put(UserRepository());
-      await userRepository.saveUserRecord(newUser).onError(
+      final userRepository = Get.put(DeliveryCompanyRepository());
+      await userRepository.saveDeliverCompanyRecord(newUser).onError(
             (error, stackTrace) => FullScreenLoader.stopLoading(),
           );
       print('User data saved successfully');

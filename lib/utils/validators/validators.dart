@@ -49,10 +49,29 @@ class Validator {
   }
 
   // VALIDATE NULL VALUE
-  String? nullValidator(String? value) {
+   String? nullValidator(String? value) {
     if (value == null || value.isEmpty) {
       return "Field cannot be empty";
     }
     return null;
   }
+  static String? validateName(String? value) {
+    if (value == null || value.isEmpty) {
+      return 'Name is required';
+    }
+    if (value.length < 3) {
+      return 'Name must be at least 3 characters';
+    }
+    if (value.length > 20) {
+      return 'Name must be at most 20 characters';
+    }
+    final validName = RegExp(r'^[a-zA-Z0-9 ]+$');
+    if (!validName.hasMatch(value)) {
+      return 'Only letters, numbers, and spaces allowed';
+    }
+    return null; // valid
+  }
+
+
+
 }

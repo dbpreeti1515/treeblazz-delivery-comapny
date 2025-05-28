@@ -8,19 +8,22 @@ import 'package:image_picker/image_picker.dart';
 import 'package:tb_company/data/exceptions/firebase_exception.dart';
 import 'package:tb_company/data/exceptions/format_exception.dart';
 import 'package:tb_company/data/exceptions/platform_exception_handler.dart';
+import 'package:tb_company/data/models/driver_model.dart';
 import 'package:tb_company/data/models/user_model.dart';
 
 import 'auth_repository.dart';
 
-class UserRepository extends GetxController {
-  static UserRepository get instance => Get.find();
+class DriverRepository extends GetxController {
+  static DriverRepository get instance => Get.find();
+  final _db = FirebaseFirestore.instance;
+  final companyId = AuthRepository.instance.authUser!.uid;
 
-  final FirebaseFirestore _db = FirebaseFirestore.instance;
+
 
   // Function to store user data in Firestore.
-  Future<void> saveUserRecord(DeliveryCompanyModel user) async {
+  Future<void> saveDriverRecord(DriverModel user) async {
     try {
-      await _db.collection("DeliveryCompany").doc(user.id).set(user.toJson());
+      await _db.collection("Drivers").doc(user.id).set(user.toJson());
     } on FirebaseException catch (e) {
       throw AppFirebaseException(e.code).message;
     } on FormatException catch (_) {
@@ -33,16 +36,16 @@ class UserRepository extends GetxController {
   }
 
   // Function to fetch store data based on id,
-  Future<DeliveryCompanyModel> fetchDeliveryCompanyDetails() async {
+  Future<DriverModel> fetchDriverDetailsId(String id) async {
     try {
       final documentSnapshot = await _db
-          .collection("DeliveryCompany")
-          .doc(AuthRepository.instance.authUser?.uid)
+          .collection("Drivers")
+          .doc(id)
           .get();
       if (documentSnapshot.exists) {
-        return DeliveryCompanyModel.fromFirestore(documentSnapshot);
+        return DriverModel.fromSnapshot(documentSnapshot);
       } else {
-        return DeliveryCompanyModel.empty();
+        return DriverModel.empty();
       }
     } on FirebaseException catch (e) {
       throw AppFirebaseException(e.code).message;
@@ -54,38 +57,31 @@ class UserRepository extends GetxController {
       throw 'Something wen wrong. Please try again and $stackTrace';
     }
   }
-  Future<void> updateSingleField(Map<String, dynamic> json) async {
+  Future<List<DriverModel>> fetchDrivers() async {
     try {
-      await _db
-          .collection("DeliveryCompany")
-          .doc(AuthRepository.instance.authUser?.uid)
-          .update(json);
+
+      final result = await _db
+          .collection("Drivers")
+          .where("companyId", isEqualTo: companyId)
+          .get();
+
+      return result.docs.map((e) => DriverModel.fromSnapshot(e)).toList();
     } on FirebaseException catch (e) {
       throw AppFirebaseException(e.code).message;
     } on FormatException catch (_) {
       throw const FormatExceptionHandler();
     } on PlatformException catch (e) {
       throw PlatformExceptionHandler(e.code).message;
-    } catch (e) {
-      throw 'Something wen wrong. Please try again';
+    } catch (e,stackTrace) {
+      // Handle error gracefully
+      // You can log the error or show a message to the user
+      // For example, you can use a logging package or print the error
+      // print('Error: $e');
+      print('Stack trace: $stackTrace');
+      // rethrow;
+      print (e);
+      throw 'Something went wrong. Please try again';
     }
   }
 
-  // Upload any Image
-  Future<String> uploadImage(String path, XFile image) async {
-    try {
-      final ref = FirebaseStorage.instance.ref(path).child(image.name);
-      await ref.putFile(File(image.path));
-      final url = await ref.getDownloadURL();
-      return url;
-    } on FirebaseException catch (e) {
-      throw AppFirebaseException(e.code).message;
-    } on FormatException catch (_) {
-      throw const FormatExceptionHandler();
-    } on PlatformException catch (e) {
-      throw PlatformExceptionHandler(e.code).message;
-    } catch (e) {
-      throw 'Something wen wrong. Please try again';
-    }
-  }
 }

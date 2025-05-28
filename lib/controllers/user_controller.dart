@@ -8,7 +8,7 @@ import 'package:tb_company/data/models/user_model.dart';
 
 import 'package:tb_company/utils/comman/app_snackbar.dart';
 
-import '../data/repositories/user_repository.dart';
+import '../data/repositories/delivery_company_repository.dart';
 import '../utils/constant/app_text.dart';
 import '../utils/constant/enum.dart';
 import 'file_picker_controller.dart';
@@ -17,7 +17,7 @@ import 'network_controller.dart';
 class UserController extends GetxController {
   static UserController get instance => Get.find();
   final RxBool userLoading = false.obs;
-  final userRepository = Get.put(UserRepository());
+  final userRepository = Get.put(DeliveryCompanyRepository());
   final filePicker = Get.put(FilePickerController());
    Rx<DeliveryCompanyModel> user = DeliveryCompanyModel.empty().obs;
   Rx updateProfilePictureLoading = false.obs;
@@ -40,7 +40,7 @@ class UserController extends GetxController {
         );
 
         // Store user data
-        await userRepository.saveUserRecord(user);
+        await userRepository.saveDeliverCompanyRecord(user);
       }
     } catch (e) {
       MySnackBar.showWarning(
@@ -61,7 +61,7 @@ class UserController extends GetxController {
         return;
       }
 
-      final user = await userRepository.fetchDeliveryCompanyDetails();
+      final user = await userRepository.fetchDeliveryCompanyDetails(FirebaseAuth.instance.currentUser!.uid);
       print(user.toString());
       this.user(user);
       this.user.refresh();

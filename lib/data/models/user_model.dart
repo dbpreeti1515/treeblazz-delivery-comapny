@@ -3,9 +3,9 @@ import '../../utils/constant/enum.dart';
 
 class DeliveryCompanyModel {
   final String id;
-  final String userName;
+   String userName;
   final String email;
-  final String phone;
+   String phone;
    String profilePicture;
   final Role role; // Using Role enum for role field
   final bool status; // New status field
@@ -34,7 +34,7 @@ class DeliveryCompanyModel {
     email: '',
     phone: '',
     profilePicture: '',
-    role: Role.user, // Default empty role as 'user'
+    role: Role.deliveryCompany, // Default empty role as 'user'
     status: true, // Default empty status as true
     createdAt: DateTime.now(), // Default current DateTime
     updatedAt: DateTime.now(), // Default current DateTime

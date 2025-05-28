@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:iconsax_flutter/iconsax_flutter.dart';
 
-
 import '../constant/app_colors.dart';
 
 class MyTextFeild extends StatelessWidget {
@@ -12,12 +11,14 @@ class MyTextFeild extends StatelessWidget {
   final Color? fillColor;
   final int? maxLines;
   final IconData? prefixIcon;
+  final IconData? suffixIcon;
   final List<TextInputFormatter>? inputFormatters;
   final TextInputType? keyboardType;
-
+  final bool? readOnly;
   final FocusNode? focusNode;
   final Function(String)? onSubmit;
   final String? Function(String?)? validator;
+  final ValueChanged<String>? onChanged;
   const MyTextFeild({
     super.key,
     required this.controller,
@@ -29,9 +30,11 @@ class MyTextFeild extends StatelessWidget {
     this.onSubmit,
     this.maxLines = 1,
     this.prefixIcon,
-
+    this.readOnly,
     this.keyboardType,
     this.inputFormatters,
+    this.suffixIcon,
+    this.onChanged,
   });
 
   @override
@@ -50,18 +53,21 @@ class MyTextFeild extends StatelessWidget {
       children: [
         SizedBox(height: height * 0.025),
         TextFormField(
+          readOnly: readOnly ?? false,
           onTapOutside: (event) => FocusScope.of(context).unfocus(),
           controller: controller,
           cursorColor: Colors.black,
           maxLines: maxLines ?? 1,
-          inputFormatters: inputFormatters ,
-          keyboardType: keyboardType ??
-              TextInputType.text,
-
-
+          inputFormatters: inputFormatters,
+          keyboardType: keyboardType ?? TextInputType.text,
           textAlign: TextAlign.start,
- 
           decoration: InputDecoration(
+            suffixIcon: suffixIcon != null
+                ? Icon(
+                    suffixIcon ?? Iconsax.direct_right_copy,
+                    color: AppColor.black.withOpacity(0.5),
+                  )
+                : null,
             alignLabelWithHint: true,
             contentPadding: EdgeInsets.symmetric(
               horizontal: width * 0.03,
@@ -94,20 +100,20 @@ class MyTextFeild extends StatelessWidget {
             ),
             prefixIcon: maxLines! <= 1
                 ? Icon(
-              prefixIcon ?? Iconsax.direct_right_copy,
-              color: AppColor.black.withOpacity(0.6),
-            )
+                    prefixIcon ?? Iconsax.direct_right_copy,
+                    color: AppColor.black.withOpacity(0.6),
+                  )
                 : null,
           ),
           validator: validator,
           focusNode: focusNode,
           onFieldSubmitted: onSubmit,
+          onChanged: onChanged,
         ),
       ],
     );
   }
 }
-
 
 // class MyTextFeild extends StatelessWidget {
 //   final TextEditingController controller;

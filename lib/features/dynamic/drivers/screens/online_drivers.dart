@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:tb_company/features/dynamic/drivers/screens/drivers_screen.dart';
 import 'package:tb_company/utils/comman/my_appbar.dart';
 
+import '../../../../data/models/driver_model.dart';
+
 class OnlineDrivesScreen extends StatelessWidget {
   static const String routeName = '/onlineDriversScreen';
   const OnlineDrivesScreen({super.key});
@@ -20,7 +22,7 @@ class OnlineDrivesScreen extends StatelessWidget {
         child: ListView.builder(
           itemCount: 10,
           itemBuilder: (context, index) {
-            return const DriverProfileCard();
+            return  DriverProfileCard(driver: DriverModel.empty(),);
           },
         ),
       ),
