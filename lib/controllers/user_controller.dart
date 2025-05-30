@@ -4,7 +4,7 @@ import 'dart:developer';
 
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:get/get.dart';
-import 'package:tb_company/data/models/user_model.dart';
+import 'package:tb_company/data/models/deliveryCompanyModel.dart';
 
 import 'package:tb_company/utils/comman/app_snackbar.dart';
 

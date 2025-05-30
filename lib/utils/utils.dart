@@ -131,6 +131,7 @@ class Utils {
 
     for (int i = 0; i < 100; i++) {
       List<Product> orderProducts = [];
+      List<CartItemProduct> orderCartItems = [];
       // Randomly choose between 1 to 5 products for each order
       int numberOfProducts = random.nextInt(5) + 1;
       for (int j = 0; j < numberOfProducts; j++) {
@@ -160,16 +161,19 @@ class Utils {
           date: '2024-03-${random.nextInt(30) + 1}',
           time: time,
           paymentMode: paymentMode,
-          products: orderProducts,
-          status: OrderStatus.values[random.nextInt(OrderStatus.values.length)],
-          storeName: "CBD VEG STORE",
+          products: orderCartItems,
+
+
+          status: NewOrderStatus.values[random.nextInt(OrderStatus.values.length)],
+         // storeName: "CBD VEG STORE",
           subTotal: double.parse(subTotal.toStringAsFixed(2)),
           tax: double.parse(tax.toStringAsFixed(2)),
           deliveryCharges: double.parse(deliveryCharges.toStringAsFixed(2)),
           discount: double.parse(discount.toStringAsFixed(2)),
           total: double.parse(total.toStringAsFixed(2)),
           deliveryAddress: 'Address of Order ${i + 1}',
-          pickupAddress: "Address of Seller ${i + 1}",
+
+        //  pickupAddress: "Address of Seller ${i + 1}",
         ),
       );
     }

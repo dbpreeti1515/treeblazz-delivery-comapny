@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:tb_company/controllers/network_controller.dart';
-import 'package:tb_company/data/models/user_model.dart';
+import 'package:tb_company/data/models/deliveryCompanyModel.dart';
 import 'package:tb_company/data/repositories/auth_repository.dart';
 import 'package:tb_company/data/repositories/delivery_company_repository.dart';
 import 'package:tb_company/features/dynamic/auth/view/screen/verify_email_screen.dart';

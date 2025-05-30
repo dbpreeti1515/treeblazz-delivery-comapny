@@ -47,6 +47,7 @@ class AppCacheImage extends StatelessWidget {
                 color: overlayColor,
                 imageUrl: image,
                 filterQuality: FilterQuality.high,
+
                 progressIndicatorBuilder: (context, url, progress) =>
                     AppShimerEffect(
                   width: width,

@@ -9,6 +9,8 @@ import 'package:tb_company/utils/constant/app_colors.dart';
 import 'package:tb_company/utils/constant/app_images.dart';
 import 'package:tb_company/utils/utils.dart';
 
+import '../../../../utils/constant/enum.dart';
+
 class OrdersCard extends StatelessWidget {
   final VoidCallback? onTap;
   final Orders order;
@@ -101,7 +103,7 @@ class OrdersCard extends StatelessWidget {
                   ],
                 ),
                 SizedBox(height: height * 0.016),
-                Utils.checkOrderStatus(order.status, width),
+                Utils.checkOrderStatus(NewOrderStatus.placed as OrderStatus, width),
                 // SizedBox(height: height * 0.016),
                 // MyTextSansPro(
                 //   text: Utils.getPaymentModeString(order.paymentMode),

@@ -4,9 +4,10 @@ import 'package:get/get_state_manager/src/simple/get_controllers.dart';
 import 'package:tb_company/data/models/driver_model.dart';
 
 import '../../../../controllers/network_controller.dart';
-import '../../../../data/repositories/driver_repository.dart';
+
 import '../../../../utils/comman/app_snackbar.dart';
 import '../../../../utils/constant/app_text.dart';
+import '../driver_repository/driver_repository.dart';
 
 class DriverController extends GetxController{
   static DriverController get instance => Get.find();
@@ -16,12 +17,12 @@ class DriverController extends GetxController{
 
   @override
   void onInit()async {
-    await fetchOrders();
+    await fetchDrivers();
     super.onInit();
   }
 
 
-  Future<void> fetchOrders() async {
+  Future<void> fetchDrivers() async {
     try {
       isLoading.value = true;
       print('1');

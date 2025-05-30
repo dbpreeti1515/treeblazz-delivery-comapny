@@ -10,7 +10,7 @@ class DriverModel {
   final String? name;
   final String? email;
   final String? phoneNumber;
-  final String? profilePicture;
+   String? profilePicture;
   final AddressModel? address;
   final double? latitude;
   final double? longitude;
@@ -23,7 +23,7 @@ class DriverModel {
   final DateTime? createdAt;
   final DateTime? updatedAt;
   final String? companyId;
-  final String? document;
+   String? document;
 
   DriverModel({
     this.id,

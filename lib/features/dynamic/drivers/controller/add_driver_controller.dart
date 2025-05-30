@@ -7,19 +7,20 @@ import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_state_manager/src/simple/get_controllers.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:tb_company/data/models/driver_model.dart';
-import 'package:tb_company/data/models/user_model.dart';
+import 'package:tb_company/data/models/deliveryCompanyModel.dart';
 import 'package:tb_company/utils/comman/my_textfeild.dart';
 
 import '../../../../controllers/network_controller.dart';
 import '../../../../data/models/address_model.dart';
 import '../../../../data/models/vechicle_info_model.dart';
 import '../../../../data/repositories/delivery_company_repository.dart';
-import '../../../../data/repositories/driver_repository.dart';
+
 import '../../../../utils/comman/app_snackbar.dart';
 import '../../../../utils/comman/my_text.dart';
 import '../../../../utils/constant/app_colors.dart';
 import '../../../../utils/constant/app_images.dart';
 import '../../../../utils/popups/full_screen_loader.dart';
+import '../driver_repository/driver_repository.dart';
 
 class AddDriverController extends GetxController {
   static AddDriverController get instance => Get.find();
@@ -27,7 +28,7 @@ class AddDriverController extends GetxController {
   DriverRepository driverRepository = Get.put(DriverRepository());
   DeliveryCompanyRepository deliveryCompanyRepository =
       Get.put(DeliveryCompanyRepository());
-
+  RxString selectedVehicle = 'Hero Bike'.obs;
   Rx<FilePickerResult?>? driverIdentityFile = Rx<FilePickerResult?>(null);
   final Rx<XFile> profileImages = XFile('').obs;
   // Controllers
@@ -141,6 +142,7 @@ class AddDriverController extends GetxController {
 
 Future<void> createDriverProfile(BuildContext context) async {
   try {
+    print("Creating driver profile...${selectedVehicle.value}");
     // Start loading indicator
     FullScreenLoader.openLoadingDialog(
       "We are processing your information...",
@@ -210,7 +212,10 @@ Future<void> createDriverProfile(BuildContext context) async {
       latitude: 0,
       longitude: 0,
       companyId: FirebaseAuth.instance.currentUser!.uid,
-      vehicleInfoModel: VehicleInfoModel.empty(),
+      vehicleInfoModel: VehicleInfoModel(
+        model: selectedVehicle.value,
+       licensePlate: ''
+      ),
       deliveryHistory: [],
       profilePicture: profileUrl,
     );

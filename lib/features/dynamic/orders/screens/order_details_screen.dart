@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:tb_company/data/models/order.dart';
 import 'package:tb_company/features/dynamic/orders/widgets/order_details_billing_card_widget.dart';
 import 'package:tb_company/features/dynamic/drivers/screens/drivers_screen.dart';
@@ -10,6 +11,7 @@ import '../../../../data/models/driver_model.dart';
 import '../../../../utils/constant/app_colors.dart';
 import '../../../../utils/comman/my_button.dart';
 import '../../../../utils/comman/my_text.dart';
+import '../../../../utils/constant/enum.dart';
 import '../widgets/order_details_order_detaile_card_widget.dart';
 import '../widgets/order_details_product_card_widget.dart';
 
@@ -112,7 +114,7 @@ class OrderDetailsScreen extends StatelessWidget {
               // -- Order Driver Details
               buildHeading(context, "Driver Details"),
               SizedBox(height: height * 0.01),
-               DriverProfileCard(driver: DriverModel.empty(),),
+               DriverProfileCard(driver: DriverModel.empty().obs,),
               SizedBox(height: height * 0.02),
               // -- Order Tracking Button
               CustomButton(
@@ -120,7 +122,7 @@ class OrderDetailsScreen extends StatelessWidget {
                 onTap: () {
                   Navigator.of(context).pushScreen(
                     OrderStatusScreen(
-                      orderStatus: order.status,
+                      orderStatus: OrderStatus.placed, // Replace with actual order status
                     ),
                   );
                 },

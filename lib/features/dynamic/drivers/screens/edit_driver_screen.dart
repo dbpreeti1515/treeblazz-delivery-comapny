@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:iconsax_flutter/iconsax_flutter.dart';
@@ -14,6 +15,7 @@ import '../../../../data/models/driver_model.dart';
 import '../../../../utils/comman/image/app_cache_image.dart';
 import '../../../../utils/comman/image/app_circular_image.dart';
 import '../../../../utils/comman/my_button.dart';
+import '../../../../utils/comman/shimmer/app_shimmer_effect.dart';
 import '../../../../utils/utils.dart';
 import '../../../../utils/validators/validators.dart';
 import '../controller/edit_driver_controller.dart';
@@ -21,18 +23,15 @@ import '../controller/edit_driver_controller.dart';
 class EditDriverScreen extends GetView<EditDriverController> {
   final controller = Get.put(EditDriverController());
 //final DriverModel driverModel;
-    EditDriverScreen({
+  EditDriverScreen({
     super.key,
-   //  this.driverModel = controller.driver.value
-
+    //  this.driverModel = controller.driver.value
   });
 
   @override
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
-
-
 
     return Scaffold(
       appBar: const MyAppBar(text: "Driver Details"),
@@ -43,12 +42,13 @@ class EditDriverScreen extends GetView<EditDriverController> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Padding(
-                padding: EdgeInsets.symmetric(horizontal: width * 0.24),
+                padding: EdgeInsets.symmetric(horizontal: width * 0.3),
                 // -- Profile Images + Change button
                 child: Stack(
                   children: [
+
                     Obx(() {
-                      if (controller.isLoading.value ==
+                      if (controller.updateProfilePictureLoading.value ==
                           true) {
                         return Container(
                           width: width * 0.24,
@@ -69,19 +69,19 @@ class EditDriverScreen extends GetView<EditDriverController> {
                         );
                       }
                       return GestureDetector(
-                        onTap: (){},
-                            //() => Get.to(
-                               //() => FullScreenImageView()
-                          //   images: [userController.user.value.profilePicture],
-                          //   currentIndex: 0,
-                          // ),
-                       // ),
+                        onTap: () {},
+                        //() => Get.to(
+                        //() => FullScreenImageView()
+                        //   images: [userController.user.value.profilePicture],
+                        //   currentIndex: 0,
+                        // ),
+                        // ),
                         child: AppCircularImage(
                           width: width * 0.12,
                           height: height * 0.12,
-                          image: controller.driver.value.profilePicture?? '',
-                          isNetworkImage:
-                          controller.driver.value.profilePicture!.isNotEmpty,
+                          image: controller.driver.value.profilePicture ?? '',
+                          isNetworkImage: controller
+                              .driver.value.profilePicture!.isNotEmpty,
                         ),
                       );
                     }),
@@ -93,7 +93,7 @@ class EditDriverScreen extends GetView<EditDriverController> {
                         child: CircleAvatar(
                           radius: width * 0.03,
                           backgroundColor:
-                          const Color.fromARGB(255, 206, 206, 206),
+                              const Color.fromARGB(255, 206, 206, 206),
                           child: Icon(
                             Icons.edit,
                             size: width * 0.04,
@@ -104,34 +104,11 @@ class EditDriverScreen extends GetView<EditDriverController> {
                   ],
                 ),
               ),
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: width * 0.24),
-                child: Stack(
-                  children: [
-                    CircleAvatar(
-                      radius: width * 0.18,
-                      backgroundImage: const AssetImage(AppImages.man),
-                    ),
-                    Positioned(
-                      right: 0,
-                      bottom: 10,
-                      child: CircleAvatar(
-                        radius: width * 0.04,
-                        backgroundColor:
-                            const Color.fromARGB(255, 206, 206, 206),
-                        child: Icon(
-                          Icons.edit,
-                          size: width * 0.05,
-                        ),
-                      ),
-                    )
-                  ],
-                ),
-              ),
-              // Textfields
+
+              SizedBox(height: height * 0.02),
               Form(
                 key: controller.driverFormKey,
-                autovalidateMode: AutovalidateMode.always,
+                autovalidateMode: AutovalidateMode.disabled,
                 child: Column(
                   children: [
                     MyTextFeild(
@@ -139,9 +116,13 @@ class EditDriverScreen extends GetView<EditDriverController> {
                       headingText: "Full Name",
                       focusNode: controller.nameNode,
                       prefixIcon: Iconsax.user_copy,
-                      validator: Validator().nullValidator,
+                      onChanged: (value) {
+                        controller.driverFormKey.currentState!.validate();
+                      },
+                      validator: (value) => Validator.validateName(value),
                       onSubmit: (p0) {
-                        Utils.fieldFocusChange(context, controller.nameNode, controller.phoneNode);
+                        Utils.fieldFocusChange(
+                            context, controller.nameNode, controller.phoneNode);
                       },
                     ),
                     MyTextFeild(
@@ -150,8 +131,16 @@ class EditDriverScreen extends GetView<EditDriverController> {
                       focusNode: controller.phoneNode,
                       prefixIcon: Iconsax.call_add_copy,
                       validator: Validator().validateContactNo,
+                      inputFormatters: [
+                        FilteringTextInputFormatter.digitsOnly,
+                        LengthLimitingTextInputFormatter(10)
+                      ],
+                      onChanged: (value) {
+                        controller.driverFormKey.currentState!.validate();
+                      },
                       onSubmit: (p0) {
-                        Utils.fieldFocusChange(context, controller.phoneNode, controller.emailNode);
+                        Utils.fieldFocusChange(context, controller.phoneNode,
+                            controller.emailNode);
                       },
                     ),
                     MyTextFeild(
@@ -160,9 +149,12 @@ class EditDriverScreen extends GetView<EditDriverController> {
                       focusNode: controller.emailNode,
                       prefixIcon: Iconsax.direct_copy,
                       validator: Validator().validateEmail,
+                      onChanged: (value) {
+                        controller.driverFormKey.currentState!.validate();
+                      },
                       onSubmit: (p0) {
-                        Utils.fieldFocusChange(
-                            context, controller.emailNode, controller.streetAddressNode);
+                        Utils.fieldFocusChange(context, controller.emailNode,
+                            controller.streetAddressNode);
                       },
                     ),
                     MyTextFeild(
@@ -171,9 +163,12 @@ class EditDriverScreen extends GetView<EditDriverController> {
                       focusNode: controller.streetAddressNode,
                       prefixIcon: Iconsax.location_copy,
                       validator: Validator().nullValidator,
+                      onChanged: (value) {
+                        controller.driverFormKey.currentState!.validate();
+                      },
                       onSubmit: (p0) {
-                        Utils.fieldFocusChange(
-                            context, controller.streetAddressNode, controller.cityNode);
+                        Utils.fieldFocusChange(context,
+                            controller.streetAddressNode, controller.cityNode);
                       },
                     ),
                     MyTextFeild(
@@ -182,8 +177,12 @@ class EditDriverScreen extends GetView<EditDriverController> {
                       focusNode: controller.cityNode,
                       prefixIcon: Iconsax.map_1_copy,
                       validator: Validator().nullValidator,
+                      onChanged: (value) {
+                        controller.driverFormKey.currentState!.validate();
+                      },
                       onSubmit: (p0) {
-                        Utils.fieldFocusChange(context, controller.cityNode, controller.stateNode);
+                        Utils.fieldFocusChange(
+                            context, controller.cityNode, controller.stateNode);
                       },
                     ),
                     MyTextFeild(
@@ -192,8 +191,12 @@ class EditDriverScreen extends GetView<EditDriverController> {
                       focusNode: controller.stateNode,
                       prefixIcon: Iconsax.map_copy,
                       validator: Validator().nullValidator,
+                      onChanged: (value) {
+                        controller.driverFormKey.currentState!.validate();
+                      },
                       onSubmit: (p0) {
-                        Utils.fieldFocusChange(context, controller.stateNode, controller.zipNode);
+                        Utils.fieldFocusChange(
+                            context, controller.stateNode, controller.zipNode);
                       },
                     ),
                     MyTextFeild(
@@ -202,17 +205,21 @@ class EditDriverScreen extends GetView<EditDriverController> {
                       prefixIcon: Iconsax.computing_copy,
                       focusNode: controller.zipNode,
                       validator: Validator().nullValidator,
+                      onChanged: (value) {
+                        controller.driverFormKey.currentState!.validate();
+                      },
                     ),
                   ],
                 ),
               ),
 
               // Dropdown
-               VehicleSelectionDropdown(),
+              VehicleSelectionDropdown(),
               // Upload identity
-              SizedBox(height: height * 0.01),
+              SizedBox(height: height * 0.025),
+
               Obx(() {
-                if (controller.isLoading.value) {
+                if (controller.updateDocumentLoading.value) {
                   return SizedBox(
                     width: width,
                     height: height * 0.2,
@@ -226,15 +233,24 @@ class EditDriverScreen extends GetView<EditDriverController> {
                   return AppCacheImage(
                     width: width,
                     height: height * 0.2,
-                    image: controller.driver.value.document??''
-                        ,
+                    image: controller.driver.value.document ?? '',
                     isNetworkImage: true,
                     fit: BoxFit.contain,
                   );
                 }
               }),
               SizedBox(height: height * 0.01),
-              const VehicleUploadIdentity(),
+
+              CustomButton(
+                buttonColor: AppColor.redColor.withOpacity(0.8),
+                hspacing: width * 0.06,
+                text: "Change Document",
+
+                 onTap: () => controller.changeDocumentImage(),
+                fontSize: width * 0.035,
+                vspacing: height * 0.01,
+              ),
+
               SizedBox(height: height * 0.02),
             ],
           ),
@@ -246,31 +262,32 @@ class EditDriverScreen extends GetView<EditDriverController> {
           vertical: height * 0.01,
         ),
         child: SizedBox(
-          height: height * 0.165,
+          height: height * 0.085,
           child: Column(
             children: [
               CustomButton(
-                text: "Edit",
+                text: "Update",
                 onTap: () {
-                  MySnackBar.showSuccess(
-                    title: "Driver Edited",
-                    message: "driver is edited successfully",
-                  );
-                  Navigator.of(context).pop();
+                  // MySnackBar.showSuccess(
+                  //   title: "Driver Edited",
+                  //   message: "driver is edited successfully",
+                  // );
+                  // Navigator.of(context).pop();
+                  controller.updateDriverProfile();
                 },
               ),
               SizedBox(height: height * 0.01),
-              CustomButton(
-                text: "Delete",
-                buttonColor: AppColor.black,
-                onTap: () {
-                  MySnackBar.showSuccess(
-                    title: "Driver Deleted",
-                    message: "driver is deleted successfully",
-                  );
-                  Navigator.of(context).pop();
-                },
-              ),
+              // CustomButton(
+              //   text: "Delete",
+              //   buttonColor: AppColor.black,
+              //   onTap: () {
+              //     MySnackBar.showSuccess(
+              //       title: "Driver Deleted",
+              //       message: "driver is deleted successfully",
+              //     );
+              //     Navigator.of(context).pop();
+              //   },
+              // ),
             ],
           ),
         ),

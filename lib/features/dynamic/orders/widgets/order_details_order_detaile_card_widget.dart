@@ -4,6 +4,8 @@ import 'package:tb_company/utils/comman/my_text.dart';
 import 'package:tb_company/utils/constant/app_colors.dart';
 import 'package:tb_company/utils/extensions/extensions.dart';
 
+import '../../../../utils/constant/enum.dart';
+
 class OrderDetailsOrderCard extends StatelessWidget {
   final Orders order;
 
@@ -31,7 +33,7 @@ class OrderDetailsOrderCard extends StatelessWidget {
           buildDetailes(
             context,
             "Order Status",
-            order.status.enumToString(),
+            NewOrderStatus.placed.toString(),
             isOrderStatus: true,
           ),
           buildDetailes(context, "Order Number", "#534345"),

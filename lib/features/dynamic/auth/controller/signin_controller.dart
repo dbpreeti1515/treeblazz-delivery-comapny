@@ -10,7 +10,7 @@ import 'package:tb_company/features/static/navigation%20menu/view/app_navigation
 import 'package:tb_company/utils/comman/app_snackbar.dart';
 import 'package:tb_company/utils/constant/app_images.dart';
 
-import '../../../../data/models/user_model.dart';
+import '../../../../data/models/deliveryCompanyModel.dart';
 import '../../../../data/repositories/delivery_company_repository.dart';
 import '../../../../utils/constant/enum.dart';
 import '../../../../utils/popups/full_screen_loader.dart';

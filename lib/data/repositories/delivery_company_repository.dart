@@ -8,7 +8,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:tb_company/data/exceptions/firebase_exception.dart';
 import 'package:tb_company/data/exceptions/format_exception.dart';
 import 'package:tb_company/data/exceptions/platform_exception_handler.dart';
-import 'package:tb_company/data/models/user_model.dart';
+import 'package:tb_company/data/models/deliveryCompanyModel.dart';
 
 import 'auth_repository.dart';
 

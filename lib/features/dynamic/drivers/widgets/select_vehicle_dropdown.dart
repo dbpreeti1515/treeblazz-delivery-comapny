@@ -1,24 +1,19 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_rx/src/rx_types/rx_types.dart';
 import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
 
 import '../../../../utils/comman/my_text.dart';
+import '../../../../utils/comman/shimmer/my_app_list.dart';
 import '../../../../utils/constant/app_colors.dart';
+import '../controller/add_driver_controller.dart';
 
 class VehicleSelectionDropdown extends StatelessWidget {
   VehicleSelectionDropdown({super.key});
-
-  RxString selectedVehicle = 'Hero Bike'.obs;
-
-  // Default selected vehicle
-
-  List<String> vehicleTypes = [
-    'Hero Bike',
-    'Jupiter Scooty',
-    'Royal Enfield',
-    'Activa Scooter',
-  ];
+  // Observable variable to hold the selected vehicle
+  final addDriverController = Get.put(AddDriverController());
 
   @override
   Widget build(BuildContext context) {
@@ -53,16 +48,16 @@ class VehicleSelectionDropdown extends StatelessWidget {
                 Expanded(
                   child: DropdownButtonHideUnderline(
                     child: DropdownButton<String>(
-                      value: selectedVehicle.value,
+                      value: addDriverController.selectedVehicle.value,
                       icon: Icon(
                         CupertinoIcons.chevron_down,
                         color: AppColor.black.withOpacity(0.6),
                       ),
                       iconSize: width * 0.05,
                       onChanged: (String? newValue) {
-                        selectedVehicle.value = newValue!;
+                        addDriverController.selectedVehicle.value = newValue!;
                       },
-                      items: vehicleTypes.map<DropdownMenuItem<String>>(
+                      items: AppList.vehicleTypes.map<DropdownMenuItem<String>>(
                         (String value) {
                           return DropdownMenuItem<String>(
                             value: value,
