@@ -73,10 +73,11 @@ class HomeScreen extends StatelessWidget {
                   itemBuilder: (context, index) {
                     final order = AppList.dashboardOrder[index];
                     final bool isDriver = index == 0;
+
                     return HomeDashboardContainers(
                       quantity: !isDriver
                           ? orderController
-                          .getOrderLengthByStatus(NewOrderStatus.readyForPickup)
+                          .getOrderLengthByStatus(order.orderStatus)
                           : homeController.drivers.length+1, //(,
                       title: order.title,
                       boxColor: order.boxColor,

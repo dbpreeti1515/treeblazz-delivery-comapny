@@ -13,12 +13,13 @@ class AddressModel {
 
   factory AddressModel.fromJson(Map<String, dynamic> json) {
     return AddressModel(
-      streetAddress: json['streetAddress'] as String,
-      city: json['city'] as String,
-      state: json['state'] as String,
-      zipCode: json['zipCode'] as String,
+      streetAddress: json['streetAddress'] as String? ?? '',
+      city: json['city'] as String? ?? '',
+      state: json['state'] as String? ?? '',
+      zipCode: json['zipCode'] as String? ?? '',
     );
   }
+
 
   Map<String, dynamic> toJson() {
     return {

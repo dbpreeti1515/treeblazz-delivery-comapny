@@ -66,11 +66,14 @@ class OrdersCard extends StatelessWidget {
                   fontWeight: FontWeight.w600,
                 ),
                 SizedBox(height: height * 0.012),
-                MyTextPoppines(
-                  text: "\$ ${order.total}",
-                  fontSize: width * 0.05,
-                  color: AppColor.redColor,
-                  fontWeight: FontWeight.w600,
+                SizedBox(
+                  width: width * 0.4,
+                  child: MyTextPoppines(
+                    text: "\$ ${order.total}",
+                    fontSize: width * 0.05,
+                    color: AppColor.redColor,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
                 SizedBox(height: height * 0.012),
                 Row(
@@ -103,7 +106,7 @@ class OrdersCard extends StatelessWidget {
                   ],
                 ),
                 SizedBox(height: height * 0.016),
-                Utils.checkOrderStatus(NewOrderStatus.placed as OrderStatus, width),
+                Utils.checkOrderStatus(order.status, width),
                 // SizedBox(height: height * 0.016),
                 // MyTextSansPro(
                 //   text: Utils.getPaymentModeString(order.paymentMode),

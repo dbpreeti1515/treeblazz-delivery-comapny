@@ -31,7 +31,8 @@ class Orders {
   final String date;
   final String time;
   final PaymentMode paymentMode;
-  final List<CartItemProduct> products;
+  final List<CartItemModel> products;
+ // final List<CartItemProduct> products;
   //final List<Product> products;
   final NewOrderStatus status;
   // final OrderStatus status;
@@ -40,7 +41,7 @@ class Orders {
   final double deliveryCharges;
   final double discount;
   final double total;
-  final String deliveryAddress;
+  final AddressModel deliveryAddress;
 
   Orders({
     required this.id,
@@ -160,19 +161,25 @@ class OrderModel {
     final data = json.data()!;
     return OrderModel(
       id: json.id,
-      cart: CartModel.fromJson(json['cart']),
-      deliveryOption: DeliveryOptionModel.fromJson(json['deliveryOption']),
+      cart: CartModel.fromJson(data['cart'] ?? {}),
+      deliveryOption: DeliveryOptionModel.fromJson(data['deliveryOption'] ?? {}),
       paymentId: data['paymentId'] ?? '',
-      deliveryAddress: AddressModel.fromJson(json['deliveryAddress']),
-      pickupAddress: AddressModel.fromJson(json['pickupAddress']),
-      productReview: RatingReviewModel.fromJson(json['productReview'] ?? {}),
-      driverReview: RatingReviewModel.fromJson(json['driverReview'] ?? {}),
-      placedAt: data['placedAt'].toDate(),
-      statusHistory: (data['statusHistory'] as List)
-          .map((item) => OrderStatusHistory.fromJson(item))
-          .toList(),
+      deliveryAddress: AddressModel.fromJson(data['deliveryAddress'] ?? {}),
+      pickupAddress: AddressModel.fromJson(data['pickupAddress'] ?? {}),
+      productReview: data['productReview'] != null
+          ? RatingReviewModel.fromJson(data['productReview'])
+          : RatingReviewModel.empty(),
+      driverReview: data['driverReview'] != null
+          ? RatingReviewModel.fromJson(data['driverReview'])
+          : RatingReviewModel.empty(),
+      placedAt: data['placedAt'] != null ? (data['placedAt'] as Timestamp).toDate() : DateTime.now(),
+      statusHistory: (data['statusHistory'] as List<dynamic>?)
+          ?.map((item) => OrderStatusHistory.fromJson(item))
+          .toList() ??
+          [],
     );
   }
+
 
   // copy with
   OrderModel copyWith({

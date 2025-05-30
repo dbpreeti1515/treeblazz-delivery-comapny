@@ -22,7 +22,8 @@ class OrderRepository extends GetxController {
     try {
       final result = await _db
           .collection("Orders")
-          .where("cart.storeId", arrayContains: userId)
+
+         // .where("cart.storeId", arrayContains: userId)
           .get();
 
       return result.docs.map((e) => OrderModel.fromSnapshot(e)).toList();

@@ -11,6 +11,8 @@ import 'package:tb_company/utils/constant/app_images.dart';
 import 'package:tb_company/utils/constant/app_text.dart';
 import 'package:tb_company/utils/constant/enum.dart';
 
+import '../data/models/address_model.dart';
+
 class Utils {
   // Private constructor
   Utils._();
@@ -131,7 +133,7 @@ class Utils {
 
     for (int i = 0; i < 100; i++) {
       List<Product> orderProducts = [];
-      List<CartItemProduct> orderCartItems = [];
+      List<CartItemModel> orderCartItems = [];
       // Randomly choose between 1 to 5 products for each order
       int numberOfProducts = random.nextInt(5) + 1;
       for (int j = 0; j < numberOfProducts; j++) {
@@ -163,17 +165,17 @@ class Utils {
           paymentMode: paymentMode,
           products: orderCartItems,
 
-
-          status: NewOrderStatus.values[random.nextInt(OrderStatus.values.length)],
-         // storeName: "CBD VEG STORE",
+          status:
+              NewOrderStatus.values[random.nextInt(OrderStatus.values.length)],
+          // storeName: "CBD VEG STORE",
           subTotal: double.parse(subTotal.toStringAsFixed(2)),
           tax: double.parse(tax.toStringAsFixed(2)),
           deliveryCharges: double.parse(deliveryCharges.toStringAsFixed(2)),
           discount: double.parse(discount.toStringAsFixed(2)),
           total: double.parse(total.toStringAsFixed(2)),
-          deliveryAddress: 'Address of Order ${i + 1}',
+          deliveryAddress: AddressModel.empty(),
 
-        //  pickupAddress: "Address of Seller ${i + 1}",
+          //  pickupAddress: "Address of Seller ${i + 1}",
         ),
       );
     }
@@ -182,9 +184,11 @@ class Utils {
   }
 
   // Checking the order status and on based of it its returing row
-  static Row checkOrderStatus(OrderStatus status, double width) {
-    Color statusColor = AppColor.statusColors[status] ?? Colors.grey;
-    String statusText = AppText.statusTexts[status] ?? "Order Pending";
+  static Row checkOrderStatus(NewOrderStatus status, double width) {
+    Color statusColor = AppColor.statusColors[status] != null
+        ? AppColor.statusColors[status]!
+        : AppColor.darkBlue;
+    String statusText = status!=null ? status.name : "Order Pending";
 
     return Row(
       children: [

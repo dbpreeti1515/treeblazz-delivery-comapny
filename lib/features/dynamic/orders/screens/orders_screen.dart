@@ -7,6 +7,8 @@ import 'package:tb_company/utils/comman/my_appbar.dart';
 import 'package:tb_company/utils/comman/serach_textfield.dart';
 import 'package:tb_company/utils/constant/app_colors.dart';
 
+import '../../../../utils/constant/enum.dart';
+
 class OrderScreen extends StatelessWidget {
   static const String routeName = '/order';
   const OrderScreen({super.key});
@@ -43,14 +45,25 @@ class OrderScreen extends StatelessWidget {
                   orderController.refreshOrders();
                 },
                 child: Obx(
-                  () => ListView.builder(
-                    itemCount: orderController.filteredOrders.length,
-                    itemBuilder: (context, index) {
-                      final orders = orderController.filteredOrders;
-                      final order = orders[index];
-                      return OrdersCard(order: order);
-                    },
-                  ),
+                  () {
+
+                  orderController.filteredOrders.forEach((order)=>print("Filtered Orders status:------%% ${order.status}"));
+                    final orders = orderController.filteredOrders
+                        .where((order) =>
+                    order.status == NewOrderStatus.readyForPickup ||
+                        order.status == NewOrderStatus.outForDelivery ||
+                        order.status == NewOrderStatus.delivered)
+                        .toList();
+                   orders.forEach((order)=>print("Orders status:------@@@ ${order.status}"));
+                    return ListView.builder(
+                      itemCount: orders.length,
+                      itemBuilder: (context, index) {
+
+                        final order = orders[index];
+                        return OrdersCard(order: order);
+                      },
+                    );
+                  },
                 ),
               ),
             ),

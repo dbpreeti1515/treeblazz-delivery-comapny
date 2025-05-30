@@ -5,6 +5,7 @@ import 'package:tb_company/utils/constant/app_colors.dart';
 import 'package:tb_company/utils/extensions/extensions.dart';
 
 import '../../../../utils/constant/enum.dart';
+import '../../../../utils/utils.dart';
 
 class OrderDetailsOrderCard extends StatelessWidget {
   final Orders order;
@@ -15,46 +16,61 @@ class OrderDetailsOrderCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
-    return Container(
-      width: width,
-      padding: EdgeInsets.symmetric(
-        vertical: height * 0.019,
-        horizontal: width * 0.04,
-      ),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(width * 0.015),
-        border: Border.all(
-          color: AppColor.greyColor.withOpacity(0.4),
-        ),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          buildDetailes(
-            context,
-            "Order Status",
-            NewOrderStatus.placed.toString(),
-            isOrderStatus: true,
-          ),
-          buildDetailes(context, "Order Number", "#534345"),
-          buildDetailes(context, "Placed Date", "30 Dec 24"),
-          buildDetailes(context, "Store Name", "CBD VEG Store"),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.end,
 
-          // SizedBox(height: height * 0.005),
-          // MyTextSansPro(
-          //   text: "Delivery Address",
-          //   fontSize: width * 0.046,
-          //   fontWeight: FontWeight.w600,
-          // ),
-          // SizedBox(height: height * 0.012),
-          // MyTextSansPro(
-          //   text: "94, 100ft Ring Rd, Vysya Bank Colony, B T M",
-          //   fontSize: width * 0.04,
-          //   fontWeight: FontWeight.w600,
-          //   color: AppColor.greyColor,
-          // ),
-        ],
-      ),
+      children: [
+        SizedBox(height: height * 0.02),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            MyTextSansPro(
+              text: "Order Status",
+              fontSize: width * 0.05,
+              fontWeight: FontWeight.w600,
+            ),
+            Utils.checkOrderStatus(order.status, width),
+          ],
+        ),
+        SizedBox(height: height * 0.01),
+        Container(
+          width: width,
+          padding: EdgeInsets.symmetric(
+            vertical: height * 0.019,
+            horizontal: width * 0.04,
+          ),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(width * 0.015),
+            border: Border.all(
+              color: AppColor.greyColor.withOpacity(0.4),
+            ),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+
+
+              buildDetailes(context, "Order Number", "${order.id}"),
+              buildDetailes(context, "Placed Date", "${order.date}"),
+              buildDetailes(context, "Store Name", "${order.products.first.product.storeName}"),
+
+              // SizedBox(height: height * 0.005),
+              // MyTextSansPro(
+              //   text: "Delivery Address",
+              //   fontSize: width * 0.046,
+              //   fontWeight: FontWeight.w600,
+              // ),
+              // SizedBox(height: height * 0.012),
+              // MyTextSansPro(
+              //   text: "94, 100ft Ring Rd, Vysya Bank Colony, B T M",
+              //   fontSize: width * 0.04,
+              //   fontWeight: FontWeight.w600,
+              //   color: AppColor.greyColor,
+              // ),
+            ],
+          ),
+        ),
+      ],
     );
   }
 

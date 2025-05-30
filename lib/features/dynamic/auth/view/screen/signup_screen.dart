@@ -11,7 +11,7 @@ import 'package:tb_company/utils/constant/app_colors.dart';
 import '../../../../../utils/comman/my_button.dart';
 import '../../../../../utils/utils.dart';
 import '../../../../../utils/validators/validators.dart';
-import '../../../../static/privacy and policy/privacy_policy_screen.dart';
+import '../../../../static/pages/screens/privacy_policy_screen.dart';
 import '../../../../static/t&c/screens/terms_and_conditions_screen.dart';
 import '../widgets/custom_checkbox_widget.dart';
 import '../widgets/login_with_socail_widget.dart';

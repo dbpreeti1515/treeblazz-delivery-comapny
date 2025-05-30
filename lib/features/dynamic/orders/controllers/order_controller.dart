@@ -6,7 +6,6 @@ import 'package:flutter/src/widgets/framework.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
-
 import '../../../../data/models/order.dart';
 import '../../../../data/models/order_status_history_model.dart';
 import '../../../../data/repositories/auth_repository.dart';
@@ -21,7 +20,7 @@ import '../repositories/order_repository.dart';
 
 class OrderController extends GetxController {
   static OrderController get instance => Get.find();
- // final controller = Get.put(ProductController());
+  // final controller = Get.put(ProductController());
   final OrderRepository orderRepository = OrderRepository.instance;
   RxBool isLoading = false.obs;
   RxBool isOrderPlacingLoading = false.obs;
@@ -71,6 +70,11 @@ class OrderController extends GetxController {
   List<Orders> filterOrdersByStatus(
       //OrderStatus status
       NewOrderStatus status) {
+    print('Filtering orders is coming: $status');
+    _dummyOrders.forEach((order) {
+      print('Order ID: ${order.id}, Status: ${order.status}');
+    });
+
     print('Filtering orders by status: $status ${_dummyOrders.length}');
     return _dummyOrders.where((order) => order.status == status).toList();
   }
@@ -86,23 +90,29 @@ class OrderController extends GetxController {
     try {
       isLoading.value = true;
       List<OrderModel> orderModels =
-      await OrderRepository.instance.fetchOrders();
+          await OrderRepository.instance.fetchOrders();
 
       final dynamicOrders = orderModels.map((order) {
-        List<CartItemProduct> filteredProducts = order.cart.items
-            .where((e) =>
-        e.product.storeId == AuthRepository.instance.authUser!.uid)
-            .map((e) {
-          final product = e.product;
-          product.orderQuantity = e.quantity;
-          return product;
-        }).toList();
+        List<CartItemModel> filteredProducts = order.cart.items
+            .where((e) => e.product!=null)
+            .toList();
+
+
+        //     .where((e) =>
+        // e.product.storeId == AuthRepository.instance.authUser!.uid)
+        //     .map((e) {
+        //   final product = e.product;
+        //   product.orderQuantity = e.quantity;
+        //   return product;
+        // }).toList();
 
         return Orders(
+
+
           id: order.id,
           date: order.placedAt.toIso8601String().split("T").first,
           time:
-          order.placedAt.toIso8601String().split("T").last.substring(0, 5),
+              order.placedAt.toIso8601String().split("T").last.substring(0, 5),
           paymentMode: PaymentMode.cod,
           products: filteredProducts,
           status: order.statusHistory.last.status,
@@ -112,7 +122,7 @@ class OrderController extends GetxController {
           deliveryCharges: 5.0,
           discount: 0.0,
           total: order.cart.total + 5.0,
-          deliveryAddress: '',
+          deliveryAddress: order.deliveryAddress,
         );
       }).toList();
 

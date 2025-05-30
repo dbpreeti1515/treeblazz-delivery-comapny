@@ -16,7 +16,7 @@ class Earnings {
 class DashboardOrder {
   final String title;
   final Color boxColor;
-  final OrderStatus orderStatus;
+  final NewOrderStatus orderStatus;
   final String route;
 
   DashboardOrder(
@@ -160,13 +160,13 @@ class AppList {
   // List of Dashboard order at Home Screen
   static List<DashboardOrder> dashboardOrder = [
     DashboardOrder(
-      orderStatus: OrderStatus.preparing,
+      orderStatus: NewOrderStatus.preparing,
       route: '/newOrder',
       title: "Drivers",
       boxColor: AppColor.lightPink,
     ),
     DashboardOrder(
-      orderStatus: OrderStatus.placed,
+      orderStatus: NewOrderStatus.readyForPickup,
       route: '/newOrder',
       title: "New Order Request",
       boxColor: AppColor.hd_lightPurple,
@@ -180,19 +180,19 @@ class AppList {
     DashboardOrder(
       title: "Ready For Delivery/Pickup",
       boxColor: AppColor.hd_lightGreen,
-      orderStatus: OrderStatus.readyForPickup,
+      orderStatus: NewOrderStatus.pickedUpByDriver,
       route: '/readyForPickupOrder',
     ),
     DashboardOrder(
       title: "On The Way",
       boxColor: AppColor.hd_lightBlue,
-      orderStatus: OrderStatus.outForDelivery,
+      orderStatus: NewOrderStatus.outForDelivery,
       route: '/orderOnTheWay',
     ),
     DashboardOrder(
       title: "Delivered Orders",
       boxColor: AppColor.hd_lightPink,
-      orderStatus: OrderStatus.delivered,
+      orderStatus: NewOrderStatus.delivered,
       route: '/deliveredOrders',
     ),
     // DashboardOrder(

@@ -1,8 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
 import 'package:tb_company/features/dynamic/orders/controllers/order_controller.dart';
 import 'package:tb_company/features/dynamic/orders/widgets/order_card.dart';
 import 'package:tb_company/utils/comman/my_appbar.dart';
 import 'package:tb_company/utils/constant/enum.dart';
+
+import '../../../../utils/comman/my_text.dart';
+import '../../../../utils/constant/app_colors.dart';
 
 class ReadyForPickupOrderScreen extends StatelessWidget {
   static const String routeName = '/readyForPickupOrder';
@@ -14,9 +18,7 @@ class ReadyForPickupOrderScreen extends StatelessWidget {
     final width = MediaQuery.sizeOf(context).width;
     final orderController = OrderController.instance;
 
-    final orderReadyForPickup = orderController.filteredOrders
-        .where((order) => order.status == OrderStatus.readyForPickup)
-        .toList();
+
     return Scaffold(
       appBar: const MyAppBar(text: "Ready For Delivery/Pickup"),
       body: Padding(
@@ -24,13 +26,27 @@ class ReadyForPickupOrderScreen extends StatelessWidget {
           vertical: height * 0.01,
           horizontal: width * 0.045,
         ),
-        child: ListView.builder(
-          itemCount: orderReadyForPickup.length,
-          itemBuilder: (context, index) {
-            final order = orderReadyForPickup[index];
-            return OrdersCard(order: order);
-          },
-        ),
+        child: Obx((){
+          final orderReadyForPickup = orderController.filteredOrders
+              .where((order) => order.status == NewOrderStatus.pickedUpByDriver)
+              .toList();
+          if (orderReadyForPickup.isEmpty) {
+            return Center(
+                child: MyTextPoppines(
+                  text: "No Order found ..!",
+                  fontSize: width * 0.035,
+                  color: AppColor.redColor,
+                  fontWeight: FontWeight.w500,
+                ));
+          }
+          return ListView.builder(
+            itemCount: orderReadyForPickup.length,
+            itemBuilder: (context, index) {
+              final order = orderReadyForPickup[index];
+              return OrdersCard(order: order);
+            },
+          );
+        }),
       ),
     );
   }
