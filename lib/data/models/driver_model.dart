@@ -14,7 +14,7 @@ class DriverModel {
   final AddressModel? address;
   final double? latitude;
   final double? longitude;
-  final VehicleInfoModel? vehicleInfoModel;
+  final List<VehicleInfoModel>? vehicleInfoModel;
   final List<DriverDeliveryHistory>? deliveryHistory;
   final double? averageRating;
   final Order? assignedOrders;
@@ -64,8 +64,9 @@ class DriverModel {
           ? (json['longitude'] as num).toDouble()
           : null,
       vehicleInfoModel: json['vehicleInfoModel'] != null
-          ? VehicleInfoModel.fromJson(
-              json['vehicleInfoModel'] as Map<String, dynamic>)
+          ? (json['vehicleInfoModel'] as List)
+          .map((e) => VehicleInfoModel.fromJson(e as Map<String, dynamic>))
+          .toList()
           : null,
       deliveryHistory: json['deliveryHistory'] != null
           ? (json['deliveryHistory'] as List)
@@ -107,7 +108,8 @@ class DriverModel {
       'address': address?.toJson(),
       'latitude': latitude,
       'longitude': longitude,
-      'vehicleInfoModel': vehicleInfoModel?.toJson(),
+      'vehicleInfoModel':
+      vehicleInfoModel?.map((e) => e.toJson()).toList(),
       'deliveryHistory': deliveryHistory?.map((e) => e.toJson()).toList(),
       'averageRating': averageRating,
       'assignedOrders': assignedOrders?.toString().split('.').last,
@@ -130,7 +132,7 @@ class DriverModel {
       address: AddressModel.empty(),
       latitude: 0.0,
       longitude: 0.0,
-      vehicleInfoModel: VehicleInfoModel.empty(),
+      vehicleInfoModel: [],
       deliveryHistory: [],
       averageRating: 0.0,
       assignedOrders: Order.ascending,
@@ -162,8 +164,9 @@ class DriverModel {
           ? (data['longitude'] as num).toDouble()
           : null,
       vehicleInfoModel: data['vehicleInfoModel'] != null
-          ? VehicleInfoModel.fromJson(
-              data['vehicleInfoModel'] as Map<String, dynamic>)
+          ? (data['vehicleInfoModel'] as List)
+          .map((e) => VehicleInfoModel.fromJson(e as Map<String, dynamic>))
+          .toList()
           : null,
       deliveryHistory: data['deliveryHistory'] != null
           ? (data['deliveryHistory'] as List)

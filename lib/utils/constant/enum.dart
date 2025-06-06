@@ -10,19 +10,16 @@ enum ProductCategory {
   smoking,
 }
 enum NewOrderStatus {
-  // User app statuses
-  placed, // Order placed by user
-  cancelled, // Order cancelled by the user
-
-  // Partner app statuses
-  accept,
-  preparing, // Order is being prepared by the partner
-  readyForPickup, // Order is ready for pickup by the driver --> show order to delivery company
-  pickedUpByDriver, // Order picked up by the driver from the partner
-
-  // Driver app statuses
-  outForDelivery, // Driver is en route for delivery
-  delivered, // Order has been delivered by the driver
+  placed,
+  processed,
+  packed,
+  shipped,
+  outForDelivery,
+  delivered,
+  cancelledByUser,
+  cancelledBySeller,
+  returned,
+  refunded,
 }
 enum PaymentMode { paySwifter,cod, creditCard, debitCard, stripe }
 enum DeliveryOption { now, schedule }
@@ -50,7 +47,7 @@ extension RoleExtension on Role {
     );
   }
 }
-
+enum SnackbarType { success, error, warning, info }
 // enum UserOrderStatus {
 //   pending,
 //   order,

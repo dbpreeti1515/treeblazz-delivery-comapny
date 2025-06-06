@@ -6,7 +6,7 @@ import 'package:tb_company/utils/comman/my_text.dart';
 import '../constant/enum.dart';
 
 class OrderTracker extends StatefulWidget {
-  final OrderStatus? status;
+  final NewOrderStatus? status;
   final Color? activeColor;
   final Color? inActiveColor;
   final TextStyle? headingTitleStyle;
@@ -48,8 +48,9 @@ class _OrderTrackerState extends State<OrderTracker>
 
   @override
   void initState() {
-    if (widget.status == OrderStatus.placed ||
-        widget.status == OrderStatus.cancelled) {
+    if (widget.status == NewOrderStatus.placed ||
+        widget.status == NewOrderStatus.cancelledBySeller||
+        widget.status == NewOrderStatus.cancelledByUser) {
       ///initialize first controller
       controller = AnimationController(
         vsync: this,
@@ -60,7 +61,7 @@ class _OrderTrackerState extends State<OrderTracker>
           }
           setState(() {});
         });
-    } else if (widget.status == OrderStatus.accept) {
+    } else if (widget.status == NewOrderStatus.packed) {
       ///initialize first controller
       controller = AnimationController(
         vsync: this,
@@ -88,7 +89,7 @@ class _OrderTrackerState extends State<OrderTracker>
           }
           setState(() {});
         });
-    } else if (widget.status == OrderStatus.preparing) {
+    } else if (widget.status == NewOrderStatus.processed) {
       ///initialize first controller
       controller = AnimationController(
         vsync: this,
@@ -131,7 +132,7 @@ class _OrderTrackerState extends State<OrderTracker>
           }
           setState(() {});
         });
-    } else if (widget.status == OrderStatus.readyForPickup) {
+    } else if (widget.status == NewOrderStatus.shipped) {
       ///initialize first controller
       controller = AnimationController(
         vsync: this,
@@ -189,8 +190,8 @@ class _OrderTrackerState extends State<OrderTracker>
           }
           setState(() {});
         });
-    } else if (widget.status == OrderStatus.outForDelivery ||
-        widget.status == OrderStatus.delivered) {
+    } else if (widget.status == NewOrderStatus.outForDelivery ||
+        widget.status == NewOrderStatus.delivered) {
       ///initialize first controller
       controller = AnimationController(
         vsync: this,
@@ -373,7 +374,7 @@ class _OrderTrackerState extends State<OrderTracker>
 }
 
 class OrderTrackerCard extends StatefulWidget {
-  final OrderStatus? status;
+  final NewOrderStatus? status;
   final bool? isCompleted;
   final bool? isOrder;
   final String title;

@@ -30,6 +30,7 @@ dependencies:
 
   # Product Specific
   dotted_border: ^2.1.0
+  flutter_debouncer: ^2.0.0
 
   flutter_rating_bar: ^4.0.1
   google_fonts: ^6.1.0
@@ -37,7 +38,11 @@ dependencies:
 
   file_picker: ^8.0.5
   image_picker: ^0.8.7+4
+  flutter_svg: ^2.1.0
   permission_handler: ^12.0.0+1
+
+  #HTML
+  flutter_html: ^3.0.0
 
   # Firebase
   firebase_core: ^2.32.0

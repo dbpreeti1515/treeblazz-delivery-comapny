@@ -10,6 +10,7 @@ import 'package:tb_company/utils/constant/app_images.dart';
 import 'package:tb_company/utils/popups/full_screen_loader.dart';
 
 import '../../../../utils/constant/enum.dart';
+import '../../../../utils/utils.dart';
 
 class SignupController extends GetxController {
   static SignupController get instance => Get.find();
@@ -88,7 +89,7 @@ class SignupController extends GetxController {
       // Save Authenticated user data in the Firebase Firestore
       final newUser = DeliveryCompanyModel(
         id: userCredential.user!.uid,
-        userName: nameController.text.trim(),
+       userName: Utils.capitalizeEachWord(nameController.text.trim()),
         email: emailController.text.trim(),
         phone: phoneController.text.trim(),
         profilePicture: '',

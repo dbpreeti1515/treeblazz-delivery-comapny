@@ -1,4 +1,6 @@
+import 'dart:developer' as log;
 import 'dart:math';
+
 
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
@@ -10,6 +12,7 @@ import 'package:tb_company/utils/constant/app_colors.dart';
 import 'package:tb_company/utils/constant/app_images.dart';
 import 'package:tb_company/utils/constant/app_text.dart';
 import 'package:tb_company/utils/constant/enum.dart';
+import 'package:tb_company/utils/extensions/extensions.dart';
 
 import '../data/models/address_model.dart';
 
@@ -33,6 +36,13 @@ class Utils {
       splashColor: Colors.transparent,
       highlightColor: Colors.transparent,
     );
+  }
+  static String capitalizeEachWord(String value) {
+    return value
+        .split(' ')
+        .map((word) =>
+    word.isNotEmpty ? '${word[0].toUpperCase()}${word.substring(1).toLowerCase()}' : '')
+        .join(' ');
   }
 
   static String getCategoryString(ProductCategory category) {
@@ -127,61 +137,61 @@ class Utils {
   }
 
   // Fucntion generate 100 dummy orders
-  static List<Orders> generateDummyOrders(List<Product> dummyProducts) {
-    List<Orders> orders = [];
-    Random random = Random();
-
-    for (int i = 0; i < 100; i++) {
-      List<Product> orderProducts = [];
-      List<CartItemModel> orderCartItems = [];
-      // Randomly choose between 1 to 5 products for each order
-      int numberOfProducts = random.nextInt(5) + 1;
-      for (int j = 0; j < numberOfProducts; j++) {
-        Product product = dummyProducts[random.nextInt(dummyProducts.length)];
-        orderProducts.add(product);
-      }
-
-      double subTotal =
-          orderProducts.map((product) => product.price).reduce((a, b) => a + b);
-      // Assuming 10% tax
-      double tax = subTotal * 0.1;
-      // Assuming fixed delivery charges
-      double deliveryCharges = 5.0;
-      // Random discount between 0 to 20%
-      double discount = random.nextDouble() * 20;
-      double total = subTotal + tax + deliveryCharges - discount;
-      // Random time
-      String time =
-          '${random.nextInt(24).toString().padLeft(2, '0')}:${random.nextInt(60).toString().padLeft(2, '0')}';
-
-      // Random Payment mode
-      final paymentMode =
-          PaymentMode.values[random.nextInt(PaymentMode.values.length)];
-      orders.add(
-        Orders(
-          id: '${i + 1}',
-          date: '2024-03-${random.nextInt(30) + 1}',
-          time: time,
-          paymentMode: paymentMode,
-          products: orderCartItems,
-
-          status:
-              NewOrderStatus.values[random.nextInt(OrderStatus.values.length)],
-          // storeName: "CBD VEG STORE",
-          subTotal: double.parse(subTotal.toStringAsFixed(2)),
-          tax: double.parse(tax.toStringAsFixed(2)),
-          deliveryCharges: double.parse(deliveryCharges.toStringAsFixed(2)),
-          discount: double.parse(discount.toStringAsFixed(2)),
-          total: double.parse(total.toStringAsFixed(2)),
-          deliveryAddress: AddressModel.empty(),
-
-          //  pickupAddress: "Address of Seller ${i + 1}",
-        ),
-      );
-    }
-
-    return orders;
-  }
+  // static List<Orders> generateDummyOrders(List<Product> dummyProducts) {
+  //   List<Orders> orders = [];
+  //   Random random = Random();
+  //
+  //   for (int i = 0; i < 100; i++) {
+  //     List<Product> orderProducts = [];
+  //     List<CartItemModel> orderCartItems = [];
+  //     // Randomly choose between 1 to 5 products for each order
+  //     int numberOfProducts = random.nextInt(5) + 1;
+  //     for (int j = 0; j < numberOfProducts; j++) {
+  //       Product product = dummyProducts[random.nextInt(dummyProducts.length)];
+  //       orderProducts.add(product);
+  //     }
+  //
+  //     double subTotal =
+  //         orderProducts.map((product) => product.price).reduce((a, b) => a + b);
+  //     // Assuming 10% tax
+  //     double tax = subTotal * 0.1;
+  //     // Assuming fixed delivery charges
+  //     double deliveryCharges = 5.0;
+  //     // Random discount between 0 to 20%
+  //     double discount = random.nextDouble() * 20;
+  //     double total = subTotal + tax + deliveryCharges - discount;
+  //     // Random time
+  //     String time =
+  //         '${random.nextInt(24).toString().padLeft(2, '0')}:${random.nextInt(60).toString().padLeft(2, '0')}';
+  //
+  //     // Random Payment mode
+  //     final paymentMode =
+  //         PaymentMode.values[random.nextInt(PaymentMode.values.length)];
+  //     orders.add(
+  //       Orders(
+  //         id: '${i + 1}',
+  //         date: '2024-03-${random.nextInt(30) + 1}',
+  //         time: time,
+  //         paymentMode: paymentMode,
+  //         products: orderCartItems,
+  //
+  //         status:
+  //             NewOrderStatus.values[random.nextInt(OrderStatus.values.length)],
+  //         // storeName: "CBD VEG STORE",
+  //         subTotal: double.parse(subTotal.toStringAsFixed(2)),
+  //         tax: double.parse(tax.toStringAsFixed(2)),
+  //         deliveryCharges: double.parse(deliveryCharges.toStringAsFixed(2)),
+  //         discount: double.parse(discount.toStringAsFixed(2)),
+  //         total: double.parse(total.toStringAsFixed(2)),
+  //         deliveryAddress: AddressModel.empty(),
+  //
+  //         //  pickupAddress: "Address of Seller ${i + 1}",
+  //       ),
+  //     );
+  //   }
+  //
+  //   return orders;
+  // }
 
   // Checking the order status and on based of it its returing row
   static Row checkOrderStatus(NewOrderStatus status, double width) {
@@ -205,5 +215,11 @@ class Utils {
         ),
       ],
     );
+  }
+  static void onErrorHandler(
+      Object? error,
+      StackTrace stackTrace,
+      ) {
+    ("$error $stackTrace").log.log();
   }
 }

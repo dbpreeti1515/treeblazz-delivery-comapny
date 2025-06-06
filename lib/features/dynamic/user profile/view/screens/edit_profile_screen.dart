@@ -65,12 +65,12 @@ class EditProfileScreen extends StatelessWidget {
                         );
                       }
                       return GestureDetector(
-                        onTap: () => Get.to(
-                          () => FullScreenImageView(
-                            images: [userController.user.value.profilePicture],
-                            currentIndex: 0,
-                          ),
-                        ),
+                        // onTap: () => Get.to(
+                        //   () => FullScreenImageView(
+                        //     images: [userController.user.value.profilePicture],
+                        //     currentIndex: 0,
+                        //   ),
+                        // ),
                         child: AppCircularImage(
                           width: width * 0.12,
                           height: height * 0.12,
@@ -112,6 +112,9 @@ class EditProfileScreen extends StatelessWidget {
                 controller: controller.phoneController,
                 headingText: "Phone Number",
                 hintText: "+91 85495-90567",
+
+                keyboardType: TextInputType.phone,
+                validator: Validator().validateContactNo,
                 inputFormatters: [
                   LengthLimitingTextInputFormatter(10),
                   FilteringTextInputFormatter.digitsOnly,
@@ -130,24 +133,26 @@ class EditProfileScreen extends StatelessWidget {
           ),
         ),
       ),
-      bottomNavigationBar: Padding(
-        padding: EdgeInsets.symmetric(
-          horizontal: width * 0.062,
-          vertical: height * 0.02,
-        ),
-        child: SizedBox(
-          height: height * 0.07,
-          child: CustomButton(
-            text: "Update",
-            onTap: () {
-              controller.updateProfile(
-
-              );
-
-            },
-            fontSize: width * 0.045,
-            vspacing: height * 0.02,
-            fontWeight: FontWeight.w600,
+      bottomNavigationBar: SafeArea(
+        child: Padding(
+          padding: EdgeInsets.symmetric(
+            horizontal: width * 0.062,
+            vertical: height * 0.02,
+          ),
+          child: SizedBox(
+            height: height * 0.07,
+            child: CustomButton(
+              text: "Update",
+              onTap: () {
+                controller.updateProfile(
+        
+                );
+        
+              },
+              fontSize: width * 0.045,
+              vspacing: height * 0.02,
+              fontWeight: FontWeight.w600,
+            ),
           ),
         ),
       ),

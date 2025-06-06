@@ -160,13 +160,13 @@ class AppList {
   // List of Dashboard order at Home Screen
   static List<DashboardOrder> dashboardOrder = [
     DashboardOrder(
-      orderStatus: NewOrderStatus.preparing,
+      orderStatus: NewOrderStatus.processed,
       route: '/newOrder',
       title: "Drivers",
       boxColor: AppColor.lightPink,
     ),
     DashboardOrder(
-      orderStatus: NewOrderStatus.readyForPickup,
+      orderStatus: NewOrderStatus.packed,
       route: '/newOrder',
       title: "New Order Request",
       boxColor: AppColor.hd_lightPurple,
@@ -180,7 +180,7 @@ class AppList {
     DashboardOrder(
       title: "Ready For Delivery/Pickup",
       boxColor: AppColor.hd_lightGreen,
-      orderStatus: NewOrderStatus.pickedUpByDriver,
+      orderStatus: NewOrderStatus.shipped,
       route: '/readyForPickupOrder',
     ),
     DashboardOrder(

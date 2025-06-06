@@ -44,17 +44,29 @@ class OrderScreen extends StatelessWidget {
                   await Future.delayed(const Duration(seconds: 1));
                   orderController.refreshOrders();
                 },
+
                 child: Obx(
                   () {
 
                   orderController.filteredOrders.forEach((order)=>print("Filtered Orders status:------%% ${order.status}"));
                     final orders = orderController.filteredOrders
                         .where((order) =>
-                    order.status == NewOrderStatus.readyForPickup ||
+                    order.status == NewOrderStatus.packed ||
                         order.status == NewOrderStatus.outForDelivery ||
                         order.status == NewOrderStatus.delivered)
                         .toList();
                    orders.forEach((order)=>print("Orders status:------@@@ ${order.status}"));
+                    if (orders.isEmpty) {
+                      return Center(
+                        child: Text(
+                          "No orders found !",
+                          style: TextStyle(
+                            fontSize: 16,
+                            color: Colors.red,
+                          ),
+                        ),
+                      );
+                    }
                     return ListView.builder(
                       itemCount: orders.length,
                       itemBuilder: (context, index) {

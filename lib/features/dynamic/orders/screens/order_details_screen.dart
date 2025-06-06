@@ -8,129 +8,155 @@ import 'package:tb_company/utils/comman/my_appbar.dart';
 import 'package:tb_company/utils/extensions/extensions.dart';
 
 import '../../../../data/models/driver_model.dart';
+import '../../../../data/models/store_model.dart';
+import '../../../../data/repositories/store_repository.dart';
 import '../../../../utils/constant/app_colors.dart';
 import '../../../../utils/comman/my_button.dart';
 import '../../../../utils/comman/my_text.dart';
 import '../../../../utils/constant/enum.dart';
+import '../controllers/card_details_controller.dart';
+import '../controllers/order_controller.dart';
 import '../widgets/order_details_order_detaile_card_widget.dart';
 import '../widgets/order_details_product_card_widget.dart';
 
 class OrderDetailsScreen extends StatelessWidget {
   static const String routeName = '/orderDetails';
-  const OrderDetailsScreen({super.key, required this.order});
+  OrderDetailsScreen({super.key, required this.order});
   final Orders order;
+
+
+
+
 
   @override
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
+    final orderDetailsController = Get.put(OrderDetailsController(order: order));
+
+
     return Scaffold(
       backgroundColor: AppColor.white,
       appBar: const MyAppBar(text: "Order Details"),
-      body: SingleChildScrollView(
-        child: Padding(
-          padding: EdgeInsets.symmetric(
-            vertical: height * 0.01,
-            horizontal: width * 0.045,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // buildHeading(context, "Order Details"),
-              // SizedBox(height: height * 0.02),
-              OrderDetailsOrderCard(order: order),
-              SizedBox(height: height * 0.02),
-              // -- Delivery Details
-              buildHeading(context, "Delivery Details"),
-              SizedBox(height: height * 0.02),
-              Container(
-                width: width,
-                padding: EdgeInsets.symmetric(
-                  vertical: height * 0.019,
-                  horizontal: width * 0.035,
-                ),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(width * 0.015),
-                  border: Border.all(
-                    color: AppColor.greyColor.withOpacity(0.4),
+      body: Obx((){
+        return orderDetailsController.isLoading.value ? Center(child: CircularProgressIndicator(),):
+        SingleChildScrollView(
+          child: Padding(
+            padding: EdgeInsets.symmetric(
+              vertical: height * 0.01,
+              horizontal: width * 0.045,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // buildHeading(context, "Order Details"),
+                // SizedBox(height: height * 0.02),
+                OrderDetailsOrderCard(order: order),
+                SizedBox(height: height * 0.02),
+                // -- Delivery Details
+                buildHeading(context, "Delivery Details"),
+                SizedBox(height: height * 0.02),
+                Container(
+                  width: width,
+                  padding: EdgeInsets.symmetric(
+                    vertical: height * 0.019,
+                    horizontal: width * 0.035,
+                  ),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(width * 0.015),
+                    border: Border.all(
+                      color: AppColor.greyColor.withOpacity(0.4),
+                    ),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      MyTextSansPro(
+                        text: "Pickup Location",
+                        fontSize: width * 0.045,
+                        fontWeight: FontWeight.w600,
+                      ),
+                      SizedBox(height: height * 0.008),
+                      MyTextSansPro(
+                        text:"${orderDetailsController.store.value.userName}"+" "+"  (${orderDetailsController.store.value.mobile})".removeAllWhitespace,
+
+                        fontSize: width * 0.036,
+                        color: AppColor.greyColor,
+                        fontWeight: FontWeight.w500,
+                      ),
+                      SizedBox(height: height * 0.005),
+                      MyTextSansPro(
+                        text:orderDetailsController.store.value.address.first.streetAddress +
+                            " ${orderDetailsController.store.value.address.first.city} "
+                                "${orderDetailsController.store.value.address.first.state} "+" ${orderDetailsController.store.value.address.first.zipCode}".removeAllWhitespace
+                        ,
+                        fontSize: width * 0.036,
+                        color: AppColor.greyColor,
+                        fontWeight: FontWeight.w500,
+                      ),
+                      SizedBox(height: height * 0.01),
+                      MyTextSansPro(
+                        text: "Delivery Location",
+                        fontSize: width * 0.045,
+                        fontWeight: FontWeight.w600,
+                      ),
+                      SizedBox(height: height * 0.008),
+                      MyTextSansPro(
+                        text: "Amber Person (+98304934)",
+                        fontSize: width * 0.036,
+                        color: AppColor.greyColor,
+                        fontWeight: FontWeight.w500,
+                      ),
+                      SizedBox(height: height * 0.005),
+                      MyTextSansPro(
+
+                        text: order.deliveryAddress.streetAddress +
+                            " ${order.deliveryAddress.city} "
+                                "${order.deliveryAddress.state} ${order.deliveryAddress.zipCode}".removeAllWhitespace,
+                        fontSize: width * 0.036,
+                        color: AppColor.greyColor,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ],
                   ),
                 ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    MyTextSansPro(
-                      text: "Pickup Location",
-                      fontSize: width * 0.045,
-                      fontWeight: FontWeight.w600,
-                    ),
-                    SizedBox(height: height * 0.008),
-                    MyTextSansPro(
-                      text: "Amber Person (+98304934)",
-                      fontSize: width * 0.036,
-                      color: AppColor.greyColor,
-                      fontWeight: FontWeight.w500,
-                    ),
-                    SizedBox(height: height * 0.005),
-                    MyTextSansPro(
-                      text: "78th Street 88 W 21st St,NY",
-                      fontSize: width * 0.036,
-                      color: AppColor.greyColor,
-                      fontWeight: FontWeight.w500,
-                    ),
-                    SizedBox(height: height * 0.02),
-                    MyTextSansPro(
-                      text: "Delivery Location",
-                      fontSize: width * 0.045,
-                      fontWeight: FontWeight.w600,
-                    ),
-                    SizedBox(height: height * 0.008),
-                    MyTextSansPro(
-                      text: "Amber Person (+98304934)",
-                      fontSize: width * 0.036,
-                      color: AppColor.greyColor,
-                      fontWeight: FontWeight.w500,
-                    ),
-                    SizedBox(height: height * 0.005),
-                    MyTextSansPro(
-                      text: "78th Street 88 W 21st St,NY",
-                      fontSize: width * 0.036,
-                      color: AppColor.greyColor,
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ],
+                SizedBox(height: height * 0.02),
+                // -- Order Products
+                buildHeading(context, "Shopping Details"),
+                SizedBox(height: height * 0.02),
+                OrderDetailsProductsCard(order: order),
+                SizedBox(height: height * 0.02),
+                // -- Order Billing Details
+                buildHeading(context, "Billing Details"),
+                SizedBox(height: height * 0.02),
+                OrderDetailsBillingCard(order: order),
+                SizedBox(height: height * 0.02),
+                // -- Order Driver Details
+                buildHeading(context, "Driver Details"),
+                SizedBox(height: height * 0.01),
+                DriverProfileCard(
+                  driver: DriverModel.empty().obs,
                 ),
-              ),
-              SizedBox(height: height * 0.02),
-              // -- Order Products
-              buildHeading(context, "Shopping Details"),
-              SizedBox(height: height * 0.02),
-              OrderDetailsProductsCard(order: order),
-              SizedBox(height: height * 0.02),
-              // -- Order Billing Details
-              buildHeading(context, "Billing Details"),
-              SizedBox(height: height * 0.02),
-              OrderDetailsBillingCard(order: order),
-              SizedBox(height: height * 0.02),
-              // -- Order Driver Details
-              buildHeading(context, "Driver Details"),
-              SizedBox(height: height * 0.01),
-               DriverProfileCard(driver: DriverModel.empty().obs,),
-              SizedBox(height: height * 0.02),
-              // -- Order Tracking Button
-              CustomButton(
-                text: "Track Order",
-                onTap: () {
-                  Navigator.of(context).pushScreen(
-                    OrderStatusScreen(
-                      orderStatus: OrderStatus.placed, // Replace with actual order status
-                    ),
-                  );
-                },
-              ),
-            ],
+                SizedBox(height: height * 0.02),
+                // -- Order Tracking Button
+                CustomButton(
+                  text: "Track Order",
+                  onTap: () {
+                    Navigator.of(context).pushScreen(
+                      OrderStatusScreen(
+                        orderStatus: order.status,
+                            order: order
+                            , // Replace with actual order status
+                      ),
+                    );
+                  },
+                ),
+                SizedBox(height: height * 0.025),
+              ],
+            ),
           ),
-        ),
-      ),
+        );
+      }),
     );
   }
 

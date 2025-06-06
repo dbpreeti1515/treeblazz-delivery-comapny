@@ -28,7 +28,7 @@ class NewOrderScreen extends StatelessWidget {
         ),
         child: Obx((){
           final newOrders = orderController.filteredOrders
-              .where((order) => order.status == NewOrderStatus.readyForPickup)
+              .where((order) => order.status == NewOrderStatus.packed)
               .toList();
           if (newOrders.isEmpty) {
             return Center(

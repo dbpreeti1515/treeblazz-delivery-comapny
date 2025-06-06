@@ -47,7 +47,7 @@ class VehicleUploadIdentity extends StatelessWidget {
                     child: MyTextPoppines(
 
                       text: controller.driverIdentityFile?.value?.files.first.name
-                          ?? "DrivingDoc.pdf",
+                          ?? "No file selected",
                       fontSize: width * 0.034,
                       color: Colors.black.withOpacity(0.4),
                       fontWeight: FontWeight.w600,

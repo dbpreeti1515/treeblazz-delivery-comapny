@@ -1,5 +1,6 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:tb_company/controllers/network_controller.dart';
@@ -31,6 +32,14 @@ void main() async {
       .then(
     (FirebaseApp value) => Get.put(AuthRepository()),
   );
+  SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
+    statusBarColor: Colors.grey, // ✅ Set desired background color
+    statusBarIconBrightness: Brightness.dark, // ✅ For dark icons
+  ));
+  await SystemChrome.setPreferredOrientations([
+    DeviceOrientation.portraitUp,
+    DeviceOrientation.portraitDown,
+  ]);
 
   /// -- Our App Starts From Here.
   runApp(const MyApp());
@@ -53,6 +62,15 @@ class MyApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
         useMaterial3: true,
         scaffoldBackgroundColor: AppColor.white,
+        appBarTheme: const AppBarTheme(
+          backgroundColor: Colors.white,
+          foregroundColor: Colors.black, // Title/icon color
+          systemOverlayStyle: SystemUiOverlayStyle(
+            statusBarColor: Colors.white, // Status bar background
+            statusBarIconBrightness: Brightness.dark, // Icons on Android
+            statusBarBrightness: Brightness.light, // Icons on iOS
+          ),
+        ),
       ),
       home: const SplashScreen(),
       navigatorKey: navigatorKey,

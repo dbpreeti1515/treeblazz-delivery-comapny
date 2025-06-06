@@ -16,9 +16,13 @@ class DriverController extends GetxController{
   final driverRepo = Get.put(DriverRepository());
 
   @override
-  void onInit()async {
-    await fetchDrivers();
+  void onInit() {
+    refreshDrivers();
+
     super.onInit();
+  }
+  refreshDrivers()async {
+   await fetchDrivers();
   }
 
 

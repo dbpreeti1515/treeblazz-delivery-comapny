@@ -6,6 +6,9 @@ import '../../../../data/exceptions/firebase_exception.dart';
 import '../../../../data/exceptions/format_exception.dart';
 import '../../../../data/exceptions/platform_exception_handler.dart';
 import '../../../../data/models/order.dart';
+import '../../../../data/models/order_item_model.dart';
+import '../../../../data/models/order_model.dart';
+import '../../../../data/models/sub_order_model.dart';
 import '../../../../data/repositories/auth_repository.dart';
 
 
@@ -118,32 +121,37 @@ class OrderRepository extends GetxController {
 
   Future<void> createOrderAndUpdateStock(OrderModel order) async {
     try {
-      print(order.cart.items.length);
-      // Run a transaction
-      _db.runTransaction((transaction) async {
-        // Create a new order document
+      print("Placing Order with ID: ${order.id}");
+
+      // Run a Firestore transaction
+      await _db.runTransaction((transaction) async {
+        // Create a new order document in the Firestore database
         DocumentReference newOrderRef = _db.collection("Orders").doc(order.id);
         transaction.set(newOrderRef, order.toJson());
 
-        for (CartItemModel item in order.cart.items) {
-          DocumentReference<Map<String, dynamic>> productRef =
-              _db.collection('Products').doc(item.product.id);
+        // Loop through all suborders to update the product stock
+        for (SubOrderModel subOrder in order.subOrders) {
+          // Iterate over all items in the current suborder
+          for (OrderItemModel item in subOrder.items) {
+            DocumentReference<Map<String, dynamic>> productRef =
+            _db.collection('Products').doc(item.product.id);
 
-          // Fetch the current product data
-          DocumentSnapshot<Map<String, dynamic>> productSnapshot =
-              await transaction.get(productRef);
-          Map<String, dynamic>? productData = productSnapshot.data();
+            // Fetch the current product data
+            DocumentSnapshot<Map<String, dynamic>> productSnapshot =
+            await transaction.get(productRef);
+            Map<String, dynamic>? productData = productSnapshot.data();
 
-          if (productData != null) {
-            // Calculate the new available quantity for the product
-            int currentQuantity = productData['availableQuantity'] ?? 0;
-            int newQuantity = currentQuantity - item.quantity;
+            if (productData != null) {
+              // Calculate the new available quantity for the product
+              int currentQuantity = productData['availableQuantity'] ?? 0;
+              int newQuantity = currentQuantity - item.quantity;
 
-            // Update the available quantity in the product document
-            transaction.update(productRef, {'availableQuantity': newQuantity});
-          } else {
-            print('Product data not found for ID: ${item.product.id}');
-            // Handle the case where product data is not found
+              // Update the available quantity in the product document
+              transaction.update(productRef, {'availableQuantity': newQuantity});
+            } else {
+              print('Product data not found for ID: ${item.product.id}');
+              // Handle the case where product data is not found
+            }
           }
         }
       }).then((_) {
@@ -159,7 +167,8 @@ class OrderRepository extends GetxController {
     } on PlatformException catch (e) {
       throw PlatformExceptionHandler(e.code).message;
     } catch (e) {
-      throw 'Something wen wrong. Please try again';
+      throw 'Something went wrong. Please try again';
     }
   }
+
 }

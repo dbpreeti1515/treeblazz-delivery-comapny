@@ -74,23 +74,38 @@ class OrderStatusHistory {
   // to json
   Map<String, dynamic> toJson() {
     return {
-      'status': status.toString().split('.').last, // Clean up enum string
-      'startDate': Timestamp.fromDate(startDate), // Convert DateTime to Timestamp
-      'endDate': endDate != null ? Timestamp.fromDate(endDate!) : null, // Convert DateTime to Timestamp (if not null)
+      'status': status.toString().split('.').last,
+      'startDate': startDate.toIso8601String(),
+      'endDate': endDate?.toIso8601String(),
       'reason': reason,
     };
   }
 
-  // fromJson
   factory OrderStatusHistory.fromJson(Map<String, dynamic> data) {
+    DateTime parseDate(dynamic date) {
+      if (date == null) return DateTime.now();
+      if (date is Timestamp) {
+        return date.toDate();
+      } else if (date is DateTime) {
+        return date;
+      } else if (date is String) {
+        return DateTime.parse(date);
+      }
+      throw Exception('Invalid date format');
+    }
+
     return OrderStatusHistory(
       status: NewOrderStatus.values.firstWhere(
-              (e) => e.toString() == 'NewOrderStatus.${data['status']}'),
-      startDate: (data['startDate'] as Timestamp).toDate(), // Convert Timestamp back to DateTime
-      endDate: data['endDate'] != null ? (data['endDate'] as Timestamp).toDate() : null, // Convert Timestamp to DateTime
+            (e) => e.toString() == 'NewOrderStatus.${data['status']}',
+        orElse: () => NewOrderStatus.placed,
+      ),
+      startDate: parseDate(data['startDate']),
+      endDate: data['endDate'] != null ? parseDate(data['endDate']) : null,
       reason: data['reason'],
     );
   }
+
+  // fromJson
 
   // toString
   @override

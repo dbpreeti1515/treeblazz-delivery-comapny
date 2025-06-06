@@ -3,7 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:iconsax_flutter/iconsax_flutter.dart';
-import 'package:tb_company/features/dynamic/drivers/widgets/select_vehicle_dropdown.dart';
+import 'package:tb_company/features/dynamic/drivers/widgets/select_section.dart';
 import 'package:tb_company/features/dynamic/drivers/widgets/upload_vehicle_identity.dart';
 import 'package:tb_company/utils/comman/app_snackbar.dart';
 import 'package:tb_company/utils/comman/my_appbar.dart';
@@ -15,6 +15,7 @@ import '../../../../data/models/driver_model.dart';
 import '../../../../utils/comman/image/app_cache_image.dart';
 import '../../../../utils/comman/image/app_circular_image.dart';
 import '../../../../utils/comman/my_button.dart';
+import '../../../../utils/comman/my_text.dart';
 import '../../../../utils/comman/shimmer/app_shimmer_effect.dart';
 import '../../../../utils/utils.dart';
 import '../../../../utils/validators/validators.dart';
@@ -46,7 +47,6 @@ class EditDriverScreen extends GetView<EditDriverController> {
                 // -- Profile Images + Change button
                 child: Stack(
                   children: [
-
                     Obx(() {
                       if (controller.updateProfilePictureLoading.value ==
                           true) {
@@ -209,46 +209,109 @@ class EditDriverScreen extends GetView<EditDriverController> {
                         controller.driverFormKey.currentState!.validate();
                       },
                     ),
+                    // Upload identity
+                    SizedBox(height: height * 0.025),
+
+                    Obx(() {
+                      if (controller.updateDocumentLoading.value) {
+                        return SizedBox(
+                          width: width,
+                          height: height * 0.2,
+                          child: Center(
+                            child: CircularProgressIndicator(
+                              color: AppColor.redColor,
+                            ),
+                          ),
+                        );
+                      } else {
+                        return AppCacheImage(
+                          width: width,
+                          height: height * 0.2,
+                          image: controller.driver.value.document ?? '',
+                          isNetworkImage: true,
+                          fit: BoxFit.contain,
+                          errorWidget: Image.asset(
+                            AppImages.imageNotFound,
+                            fit: BoxFit.cover,
+                          ),
+                        );
+                      }
+                    }),
+                    CustomButton(
+                      buttonColor: AppColor.redColor.withOpacity(0.8),
+                      hspacing: width * 0.06,
+                      text: "Change Document",
+                      onTap: () => controller.changeDocumentImage(),
+                      fontSize: width * 0.035,
+                      vspacing: height * 0.01,
+                    ),
+                    SizedBox(height: height * 0.01),
+                    Obx(() {
+                      return controller.vehicleLocalList.length == 0
+                          ? Center(
+                              child: Text("No vehicle added yet"),
+                            )
+                          : ListView.builder(
+                              physics: const NeverScrollableScrollPhysics(),
+                              shrinkWrap: true,
+                              itemCount: controller.vehicleLocalList.length,
+                              itemBuilder: (context, index) {
+                                if (controller.vehicleLocalList.isNotEmpty &&
+                                    index <
+                                        controller.vehicleLocalList.length) {
+                                  var vehicle =
+                                      controller.vehicleLocalList[index];
+                                  return VehicleSection(
+                                    index: index,
+                                    vehicle: vehicle!,
+                                    onDelete: () => controller.removeVehicle(
+                                        index), // Add delete option
+                                  );
+                                } else {
+                                  return SizedBox(); // Or a message that says "No vehicle"
+                                }
+                                // var vehicle = controller.vehicleLocalList[index];
+                                // return VehicleSelection(
+                                //   index: index,
+                                //   vehicle: vehicle!,
+                                //   onDelete: () => controller.removeVehicle(index), // Add delete option
+                                // );
+                              },
+                            );
+                    }),
                   ],
                 ),
               ),
 
-              // Dropdown
-              VehicleSelectionDropdown(),
-              // Upload identity
-              SizedBox(height: height * 0.025),
-
-              Obx(() {
-                if (controller.updateDocumentLoading.value) {
-                  return SizedBox(
-                    width: width,
-                    height: height * 0.2,
-                    child: Center(
-                      child: CircularProgressIndicator(
-                        color: AppColor.redColor,
-                      ),
-                    ),
-                  );
-                } else {
-                  return AppCacheImage(
-                    width: width,
-                    height: height * 0.2,
-                    image: controller.driver.value.document ?? '',
-                    isNetworkImage: true,
-                    fit: BoxFit.contain,
-                  );
-                }
-              }),
-              SizedBox(height: height * 0.01),
-
-              CustomButton(
-                buttonColor: AppColor.redColor.withOpacity(0.8),
-                hspacing: width * 0.06,
-                text: "Change Document",
-
-                 onTap: () => controller.changeDocumentImage(),
-                fontSize: width * 0.035,
-                vspacing: height * 0.01,
+              // Button to add new vehicle
+              GestureDetector(
+                onTap: () => controller.addVehicle(), // Add new vehicle
+                child: Container(
+                  width: width * 0.46,
+                  padding: EdgeInsets.symmetric(
+                      horizontal: width * 0.02, vertical: height * 0.01),
+                  decoration: BoxDecoration(
+                    color: AppColor.redColor.withOpacity(0.1),
+                    borderRadius: BorderRadius.circular(width * 0.02),
+                    border: Border.all(
+                        width: width * 0.002,
+                        color: AppColor.redColor.withOpacity(0.4)),
+                  ),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      Icon(Icons.add_circle,
+                          color: AppColor.redColor, size: width * 0.05),
+                      SizedBox(width: width * 0.01),
+                      MyTextPoppines(
+                          text: "Add Vehicle",
+                          fontSize: width * 0.038,
+                          color: AppColor.redColor,
+                          fontWeight: FontWeight.w600),
+                    ],
+                  ),
+                ),
               ),
 
               SizedBox(height: height * 0.02),
@@ -256,39 +319,41 @@ class EditDriverScreen extends GetView<EditDriverController> {
           ),
         ),
       ),
-      bottomNavigationBar: Padding(
-        padding: EdgeInsets.symmetric(
-          horizontal: width * 0.045,
-          vertical: height * 0.01,
-        ),
-        child: SizedBox(
-          height: height * 0.085,
-          child: Column(
-            children: [
-              CustomButton(
-                text: "Update",
-                onTap: () {
-                  // MySnackBar.showSuccess(
-                  //   title: "Driver Edited",
-                  //   message: "driver is edited successfully",
-                  // );
-                  // Navigator.of(context).pop();
-                  controller.updateDriverProfile();
-                },
-              ),
-              SizedBox(height: height * 0.01),
-              // CustomButton(
-              //   text: "Delete",
-              //   buttonColor: AppColor.black,
-              //   onTap: () {
-              //     MySnackBar.showSuccess(
-              //       title: "Driver Deleted",
-              //       message: "driver is deleted successfully",
-              //     );
-              //     Navigator.of(context).pop();
-              //   },
-              // ),
-            ],
+      bottomNavigationBar: SafeArea(
+        child: Padding(
+          padding: EdgeInsets.symmetric(
+            horizontal: width * 0.045,
+            vertical: height * 0.01,
+          ),
+          child: SizedBox(
+            height: height * 0.085,
+            child: Column(
+              children: [
+                CustomButton(
+                  text: "Update",
+                  onTap: () {
+                    // MySnackBar.showSuccess(
+                    //   title: "Driver Edited",
+                    //   message: "driver is edited successfully",
+                    // );
+                    // Navigator.of(context).pop();
+                    controller.updateDriverProfile();
+                  },
+                ),
+                SizedBox(height: height * 0.01),
+                // CustomButton(
+                //   text: "Delete",
+                //   buttonColor: AppColor.black,
+                //   onTap: () {
+                //     MySnackBar.showSuccess(
+                //       title: "Driver Deleted",
+                //       message: "driver is deleted successfully",
+                //     );
+                //     Navigator.of(context).pop();
+                //   },
+                // ),
+              ],
+            ),
           ),
         ),
       ),

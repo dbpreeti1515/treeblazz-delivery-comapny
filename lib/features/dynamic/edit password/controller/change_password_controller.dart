@@ -31,6 +31,14 @@ class ChangePasswordController extends GetxController {
         MySnackBar.customToast(message: AppText.noInternetMessage);
         return;
       }
+      FullScreenLoader.openLoadingDialog(
+        "Processing your request...",
+        AppImages.loadingAnimation,
+      );
+      if (!changePasswordFromKey.currentState!.validate()) {
+        FullScreenLoader.stopLoading();
+        return;
+      }
 
       // Verify Password is Changed or not
       if (oldPassword.text.trim() == newPassword.text.trim()) {
@@ -41,15 +49,9 @@ class ChangePasswordController extends GetxController {
         return;
       }
 
-      FullScreenLoader.openLoadingDialog(
-        "Processing your request...",
-        AppImages.loadingAnimation,
-      );
 
-      if (!changePasswordFromKey.currentState!.validate()) {
-        FullScreenLoader.stopLoading();
-        return;
-      }
+
+
 
       // Send Email to Reset Password
       await AuthRepository.instance.changePassword(

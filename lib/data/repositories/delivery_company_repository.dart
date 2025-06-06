@@ -75,40 +75,8 @@ Future<DeliveryCompanyModel> fetchDeliveryCompanyDetailsByEmail(String email) as
     throw 'Something went wrong. Please try again';
   }
 }
-  Future<bool> isUserEmail(String email) async {
-    try {
-      final querySnapshot = await _db
-          .collection("Users")
-          .where("email", isEqualTo: email)
-          .get();
-      return querySnapshot.docs.isNotEmpty;
-    } on FirebaseException catch (e) {
-      throw AppFirebaseException(e.code).message;
-    } on FormatException catch (_) {
-      throw const FormatExceptionHandler();
-    } on PlatformException catch (e) {
-      throw PlatformExceptionHandler(e.code).message;
-    } catch (e) {
-      throw 'Something went wrong. Please try again';
-    }
-  }
-  Future<bool> isStoreEmail(String email) async {
-    try {
-      final querySnapshot = await _db
-          .collection("Stores")
-          .where("email", isEqualTo: email)
-          .get();
-      return querySnapshot.docs.isNotEmpty;
-    } on FirebaseException catch (e) {
-      throw AppFirebaseException(e.code).message;
-    } on FormatException catch (_) {
-      throw const FormatExceptionHandler();
-    } on PlatformException catch (e) {
-      throw PlatformExceptionHandler(e.code).message;
-    } catch (e) {
-      throw 'Something went wrong. Please try again';
-    }
-  }
+
+
 
   Future<void> updateSingleField(Map<String, dynamic> json) async {
     try {

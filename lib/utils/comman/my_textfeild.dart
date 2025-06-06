@@ -19,7 +19,9 @@ class MyTextFeild extends StatelessWidget {
   final Function(String)? onSubmit;
   final String? Function(String?)? validator;
   final ValueChanged<String>? onChanged;
-  const MyTextFeild({
+  final bool? zeroPadding;
+  GestureTapCallback? onTap;
+   MyTextFeild({
     super.key,
     required this.controller,
     required this.headingText,
@@ -35,6 +37,8 @@ class MyTextFeild extends StatelessWidget {
     this.inputFormatters,
     this.suffixIcon,
     this.onChanged,
+    this.zeroPadding,
+    this.onTap,
   });
 
   @override
@@ -51,8 +55,10 @@ class MyTextFeild extends StatelessWidget {
 
     return Column(
       children: [
+        if (zeroPadding != true)
         SizedBox(height: height * 0.025),
         TextFormField(
+          onTap: onTap,
           readOnly: readOnly ?? false,
           onTapOutside: (event) => FocusScope.of(context).unfocus(),
           controller: controller,

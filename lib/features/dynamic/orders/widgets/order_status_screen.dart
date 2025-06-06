@@ -1,3 +1,4 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:tb_company/utils/comman/my_appbar.dart';
 import 'package:tb_company/utils/comman/my_button.dart';
@@ -6,12 +7,16 @@ import 'package:tb_company/utils/constant/app_colors.dart';
 import 'package:tb_company/utils/constant/enum.dart';
 import 'package:tb_company/utils/helper/order_tracker.dart';
 
+import '../../../../data/models/order.dart';
+
 class OrderStatusScreen extends StatelessWidget {
-  final OrderStatus? orderStatus;
+  final Orders order;
+  final NewOrderStatus? orderStatus;
   static const String routeName = '/orderStatus';
   const OrderStatusScreen({
     super.key,
     this.orderStatus,
+    required this.order,
   });
 
   @override
@@ -34,7 +39,7 @@ class OrderStatusScreen extends StatelessWidget {
             ),
             SizedBox(height: height * 0.008),
             MyTextPoppines(
-              text: "28 Mar, 2024 / 9.30 PM",
+              text: "${order.date} ${order.time}",
               fontSize: width * 0.045,
               fontWeight: FontWeight.w600,
               color: AppColor.black,
@@ -63,7 +68,7 @@ class OrderStatusScreen extends StatelessWidget {
                           color: AppColor.black,
                         ),
                         MyTextSansPro(
-                          text: "BFCSXV",
+                          text: order.id.substring(0, 10),
                           fontSize: width * 0.038,
                           fontWeight: FontWeight.w600,
                           color: AppColor.greyColor,
@@ -94,18 +99,20 @@ class OrderStatusScreen extends StatelessWidget {
           ],
         ),
       ),
-      bottomNavigationBar: Padding(
-        padding: EdgeInsets.symmetric(
-          horizontal: width * 0.062,
-          vertical: height * 0.02,
-        ),
-        child: SizedBox(
-          height: height * 0.07,
-          child: CustomButton(
-            text: "Back",
-            onTap: () => Navigator.of(context).pop(),
-            vspacing: height * 0.02,
-            fontSize: width * 0.05,
+      bottomNavigationBar: SafeArea(
+        child: Padding(
+          padding: EdgeInsets.symmetric(
+            horizontal: width * 0.062,
+            vertical: height * 0.02,
+          ),
+          child: SizedBox(
+            height: height * 0.07,
+            child: CustomButton(
+              text: "Back",
+              onTap: () => Navigator.of(context).pop(),
+              vspacing: height * 0.02,
+              fontSize: width * 0.05,
+            ),
           ),
         ),
       ),

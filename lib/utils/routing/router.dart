@@ -12,9 +12,9 @@ import 'package:tb_company/features/dynamic/notification/screen/notification_scr
 import 'package:tb_company/features/dynamic/edit%20password/screen/change_password_screen.dart';
 import 'package:tb_company/features/static/onboarding/view/screen/on_boarding_screen.dart';
 import 'package:tb_company/features/static/pages/screens/privacy_policy_screen.dart';
-import 'package:tb_company/features/static/t&c/screens/terms_and_conditions_screen.dart';
 import 'package:tb_company/features/static/navigation%20menu/view/app_navigation_menu.dart';
 
+import '../../features/static/pages/screens/terms_and_conditions_screen.dart';
 import '../comman/my_text.dart';
 
 Route<dynamic> generateRoute(RouteSettings routeSettings) {

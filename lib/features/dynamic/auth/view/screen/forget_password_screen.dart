@@ -10,6 +10,7 @@ import 'package:tb_company/utils/comman/sizes.dart';
 import 'package:tb_company/utils/constant/app_colors.dart';
 import 'package:tb_company/utils/constant/app_text.dart';
 
+import '../../../../../utils/validators/validators.dart';
 import '../../controller/forget_password_controller.dart';
 
 class ForgetPasswordScreen extends StatelessWidget {
@@ -33,40 +34,50 @@ class ForgetPasswordScreen extends StatelessWidget {
       ),
       body: Padding(
         padding: const EdgeInsets.all(TSizes.defaultSpace),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // Heading
-            // Title & Subtitle
-            MyTextPoppines(
-              text: AppText.forgetPasswordTitle,
-              fontSize: width * 0.052,
-              fontWeight: FontWeight.bold,
-            ),
-            const SizedBox(height: TSizes.spaceBtwItems),
-            MyTextPoppines(
-              text: AppText.forgetPasswordSubTitle,
-              fontSize: width * 0.028,
-              fontWeight: FontWeight.w500,
-              maxLines: 5,
-              color: AppColor.black.withOpacity(0.4),
-              height: 1.5,
-            ),
-            SizedBox(height: height * 0.05),
-            // Text field
-            MyTextFeild(
-              controller: controller.email,
-              headingText: "Email",
-              hintText: "Enter your email",
-            ),
-            const SizedBox(height: TSizes.spaceBtwSections),
-            CustomButton(
-              text: "Submit",
-              fontSize: width * 0.042,
-              vspacing: height * 0.018,
-              onTap: () => controller.sendPasswordResetEmail(),
-            ),
-          ],
+        child: Form(
+          key: controller.forgetpasswordFromKey,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // Heading
+              // Title & Subtitle
+              MyTextPoppines(
+                text: AppText.forgetPasswordTitle,
+                fontSize: width * 0.052,
+                fontWeight: FontWeight.bold,
+              ),
+              const SizedBox(height: TSizes.spaceBtwItems),
+              MyTextPoppines(
+                text: AppText.forgetPasswordSubTitle,
+                fontSize: width * 0.028,
+                fontWeight: FontWeight.w500,
+                maxLines: 5,
+                color: AppColor.black.withOpacity(0.4),
+                height: 1.5,
+              ),
+              SizedBox(height: height * 0.05),
+              // Text field
+              MyTextFeild(
+                controller: controller.email,
+                headingText: "Email",
+                hintText: "Enter your email",
+                validator: (value) => Validator().validateEmail(value),
+              ),
+              const SizedBox(height: TSizes.spaceBtwSections),
+              CustomButton(
+                text: "Submit",
+                fontSize: width * 0.042,
+                vspacing: height * 0.018,
+                onTap: (){
+                  if(!controller.forgetpasswordFromKey.currentState!.validate()){
+                    return;
+                  }
+
+                  controller.sendPasswordResetEmail();
+                },
+              ),
+            ],
+          ),
         ),
       ),
     );

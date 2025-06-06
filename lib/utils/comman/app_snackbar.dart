@@ -1,8 +1,14 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:iconsax_flutter/iconsax_flutter.dart';
 import 'package:tb_company/utils/constant/app_colors.dart';
 
+import '../constant/app_sizer.dart';
+import '../constant/enum.dart';
+import '../helper/debouncing.dart';
+import 'my_text.dart';
+final AppDebouncer _debouncer = AppDebouncer(milliseconds: 500);
 class MySnackBar {
   static void show(BuildContext context, String content) {
     final snackBar = SnackBar(
@@ -55,6 +61,7 @@ class MySnackBar {
     Get.snackbar(
       title,
       message,
+      snackStyle: SnackStyle.FLOATING,
       isDismissible: true,
       shouldIconPulse: true,
       colorText: Colors.white,

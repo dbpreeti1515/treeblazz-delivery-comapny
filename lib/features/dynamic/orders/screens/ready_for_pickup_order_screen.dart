@@ -28,7 +28,7 @@ class ReadyForPickupOrderScreen extends StatelessWidget {
         ),
         child: Obx((){
           final orderReadyForPickup = orderController.filteredOrders
-              .where((order) => order.status == NewOrderStatus.pickedUpByDriver)
+              .where((order) => order.status == NewOrderStatus.outForDelivery)
               .toList();
           if (orderReadyForPickup.isEmpty) {
             return Center(

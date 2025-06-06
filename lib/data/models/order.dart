@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:tb_company/data/models/rating_review_model.dart';
+import 'package:tb_company/data/models/sub_order_model.dart';
 import 'package:tb_company/data/models/user_model.dart';
 
 
@@ -7,6 +8,7 @@ import '../../utils/constant/enum.dart';
 import 'address_model.dart';
 
 
+import 'order_item_model.dart';
 import 'order_status_history_model.dart';
 import 'products.dart';
 
@@ -31,8 +33,8 @@ class Orders {
   final String date;
   final String time;
   final PaymentMode paymentMode;
-  final List<CartItemModel> products;
- // final List<CartItemProduct> products;
+  final List<SubOrderModel> subOrders;
+  final List<OrderItemModel> products;
   //final List<Product> products;
   final NewOrderStatus status;
   // final OrderStatus status;
@@ -42,13 +44,14 @@ class Orders {
   final double discount;
   final double total;
   final AddressModel deliveryAddress;
+  final String storeId;
 
   Orders({
     required this.id,
     required this.date,
     required this.time,
     required this.paymentMode,
-    required this.products,
+    required this.subOrders,
     required this.status,
     required this.subTotal,
     required this.tax,
@@ -56,6 +59,8 @@ class Orders {
     required this.discount,
     required this.total,
     required this.deliveryAddress,
+    required this.products,
+    required this.storeId
   });
 }
 
@@ -99,121 +104,7 @@ class NewOrderModel {
   });
 }
 
-class OrderModel {
-  final String id;
-  final CartModel cart;
-  final DeliveryOptionModel deliveryOption;
-  final String paymentId;
-  final AddressModel deliveryAddress;
-  final AddressModel pickupAddress;
-  final RatingReviewModel? productReview; // Remove
-  final RatingReviewModel? driverReview;
-  final DateTime placedAt;
-  List<OrderStatusHistory> statusHistory;
 
-  OrderModel({
-    required this.id,
-    required this.cart,
-    required this.deliveryOption,
-    required this.paymentId,
-    required this.deliveryAddress,
-    required this.pickupAddress,
-    this.productReview,
-    this.driverReview,
-    required this.placedAt,
-    required this.statusHistory,
-  });
-
-  // Empty Order Model
-  static OrderModel empty() => OrderModel(
-    id: '',
-    cart: CartModel.empty(),
-    deliveryOption: DeliveryOptionModel.empty(),
-    paymentId: '',
-    deliveryAddress: AddressModel.empty(),
-    pickupAddress: AddressModel.empty(),
-    productReview: RatingReviewModel.empty(),
-    driverReview: RatingReviewModel.empty(),
-    placedAt: DateTime.now(),
-    statusHistory: [],
-  );
-
-  // toJson
-  Map<String, dynamic> toJson() {
-    return {
-      'id': id,
-      'cart': cart.toJson(),
-      'deliveryOption': deliveryOption.toJson(),
-      'paymentId': paymentId,
-      'deliveryAddress': deliveryAddress.toJson(),
-      'pickupAddress': pickupAddress.toJson(),
-      'productReview': productReview?.toJson(),
-      'driverReview': driverReview?.toJson(),
-      'placedAt': placedAt,
-      'statusHistory': statusHistory.map((e) => e.toJson()).toList(),
-    };
-  }
-
-  // Map Json oriented document snapshot from Firesbase to OrderModel
-  factory OrderModel.fromSnapshot(DocumentSnapshot<Map<String, dynamic>> json) {
-    if (json.data() == null) return OrderModel.empty();
-
-    final data = json.data()!;
-    return OrderModel(
-      id: json.id,
-      cart: CartModel.fromJson(data['cart'] ?? {}),
-      deliveryOption: DeliveryOptionModel.fromJson(data['deliveryOption'] ?? {}),
-      paymentId: data['paymentId'] ?? '',
-      deliveryAddress: AddressModel.fromJson(data['deliveryAddress'] ?? {}),
-      pickupAddress: AddressModel.fromJson(data['pickupAddress'] ?? {}),
-      productReview: data['productReview'] != null
-          ? RatingReviewModel.fromJson(data['productReview'])
-          : RatingReviewModel.empty(),
-      driverReview: data['driverReview'] != null
-          ? RatingReviewModel.fromJson(data['driverReview'])
-          : RatingReviewModel.empty(),
-      placedAt: data['placedAt'] != null ? (data['placedAt'] as Timestamp).toDate() : DateTime.now(),
-      statusHistory: (data['statusHistory'] as List<dynamic>?)
-          ?.map((item) => OrderStatusHistory.fromJson(item))
-          .toList() ??
-          [],
-    );
-  }
-
-
-  // copy with
-  OrderModel copyWith({
-    String? id,
-    CartModel? cart,
-    DeliveryOptionModel? deliveryOption,
-    String? paymentId,
-    AddressModel? deliveryAddress,
-    AddressModel? pickupAddress,
-    RatingReviewModel? productReview,
-    RatingReviewModel? driverReview,
-    DateTime? placedAt,
-    List<OrderStatusHistory>? statusHistory,
-  }) {
-    return OrderModel(
-      id: id ?? this.id,
-      cart: cart ?? this.cart,
-      deliveryOption: deliveryOption ?? this.deliveryOption,
-      paymentId: paymentId ?? this.paymentId,
-      deliveryAddress: deliveryAddress ?? this.deliveryAddress,
-      pickupAddress: pickupAddress ?? this.pickupAddress,
-      productReview: productReview ?? this.productReview,
-      driverReview: driverReview ?? this.driverReview,
-      placedAt: placedAt ?? this.placedAt,
-      statusHistory: statusHistory ?? this.statusHistory,
-    );
-  }
-
-  // toString Method
-  @override
-  String toString() {
-    return 'OrderModel{id: $id, cart: $cart, deliveryOption: $deliveryOption, paymentId: $paymentId, deliveryAddress: $deliveryAddress, pickupAddress: $pickupAddress, productReview: $productReview, driverReview: $driverReview, placedAt: $placedAt, statusHistory: $statusHistory}';
-  }
-}
 class CartModel {
   final String userId;
   final List<String> storeId;
@@ -405,7 +296,6 @@ class CartItemProduct {
   final String storeId;
   final String storeName;
   RatingReviewModel? ratingReview;
-  int orderQuantity; // <-- New field
 
   CartItemProduct({
     required this.id,
@@ -418,7 +308,6 @@ class CartItemProduct {
     required this.storeId,
     required this.storeName,
     required this.ratingReview,
-    required this.orderQuantity, // <-- Required in constructor
   });
 
   // Empty Helper Function
@@ -433,10 +322,9 @@ class CartItemProduct {
     storeId: "",
     storeName: "",
     ratingReview: RatingReviewModel.empty(),
-    orderQuantity: 0, // <-- Set default
   );
 
-  // Convert model to JSON
+  // Conver Model to Json strucutre so that you can store data in Firestore
   Map<String, dynamic> toJson() {
     return {
       "id": id,
@@ -449,13 +337,11 @@ class CartItemProduct {
       "storeId": storeId,
       "storeName": storeName,
       "ratingReview": ratingReview!.toJson(),
-      "orderQuantity": orderQuantity, // <-- New field
     };
   }
 
-  // From Firestore snapshot
-  factory CartItemProduct.fromSnapshot(
-      DocumentSnapshot<Map<String, dynamic>> json) {
+  // Map Json oriented document snapshot from Firesbase to CategoryModel
+  factory CartItemProduct.fromSnapshot(DocumentSnapshot<Map<String, dynamic>> json) {
     if (json.data() == null) return CartItemProduct.empty();
 
     final data = json.data()!;
@@ -463,42 +349,45 @@ class CartItemProduct {
     return CartItemProduct(
       id: json.id,
       name: data['name'] ?? "",
-      price: data['price'] ?? 0.0,
+      price: (data['price'] as num?)?.toDouble() ?? 0.0,
       availableQuantity: data['availableQuantity'] ?? 0,
       thumbnailImg: data['thumbnailImg'] ?? "",
-      thcPercentage: data['thcPercentage'] ?? 0.0,
-      cbdPercentage: data['cbdPercentage'] ?? 0.0,
+      thcPercentage: (data['thcPercentage'] as num?)?.toDouble() ?? 0.0,
+      cbdPercentage: (data['cbdPercentage'] as num?)?.toDouble() ?? 0.0,
       storeId: data['storeId'] ?? "",
       storeName: data['storeName'] ?? "",
-      ratingReview: RatingReviewModel.fromJson(data['ratingReview']),
-      orderQuantity: data['orderQuantity'] ?? 0, // <-- Handle null safety
+      ratingReview: data['ratingReview'] != null
+          ? RatingReviewModel.fromJson(data['ratingReview'])
+          : RatingReviewModel.empty(),
     );
   }
 
-  // From JSON
+
+  // from Json
   factory CartItemProduct.fromJson(Map<String, dynamic> data) {
     return CartItemProduct(
       id: data['id'] ?? '',
       name: data['name'] ?? '',
-      price: data['price'] ?? 0.0,
+      price: (data['price'] as num?)?.toDouble() ?? 0.0,
       availableQuantity: data['availableQuantity'] ?? 0,
       thumbnailImg: data['thumbnailImg'] ?? '',
-      thcPercentage: data['thcPercentage'] ?? 0.0,
-      cbdPercentage: data['cbdPercentage'] ?? 0.0,
+      thcPercentage: (data['thcPercentage'] as num?)?.toDouble() ?? 0.0,
+      cbdPercentage: (data['cbdPercentage'] as num?)?.toDouble() ?? 0.0,
       storeId: data['storeId'] ?? '',
       storeName: data['storeName'] ?? '',
-      ratingReview: RatingReviewModel.fromJson(data['ratingReview']),
-      orderQuantity: data['orderQuantity'] ?? 0, // <-- Handle null safety
+      ratingReview: data['ratingReview'] != null
+          ? RatingReviewModel.fromJson(data['ratingReview'])
+          : RatingReviewModel.empty(),
     );
   }
 
-  // toString
+
+  // toString Method
   @override
   String toString() {
-    return 'CartItemProduct{id: $id, name: $name, price: $price, availableQuantity: $availableQuantity, thumbnailImg: $thumbnailImg, thcPercentage: $thcPercentage, cbdPercentage: $cbdPercentage, storeId: $storeId, storeName: $storeName, ratingReview: $ratingReview, orderQuantity: $orderQuantity}';
+    return 'CartItemProduct{id: $id, name: $name, price: $price, availableQuantity: $availableQuantity, thumbnailImg: $thumbnailImg, thcPercentage: $thcPercentage, cbdPercentage: $cbdPercentage, storeId: $storeId, storeName: $storeName, ratingReview: $ratingReview}';
   }
 }
-
 // class CartItemProduct {
 //   final String id;
 //   final String name;

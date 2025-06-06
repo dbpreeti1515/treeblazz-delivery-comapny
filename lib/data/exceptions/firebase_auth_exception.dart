@@ -78,7 +78,7 @@ class AppFirebaseAuthException implements Exception {
         return 'The user\'s token has expired, and authentication is required. Please sign in again.';
       case 'invalid-credential':
        // return 'The supplied credential is malformed or has expired.';
-        return 'Old password is incorrect. Please try again."';
+        return 'Invalid credential. Please try again.';
       case 'user-token-revoked':
         return 'The user\'s token has been revoked. Please sign in again.';
       case 'invalid-message-payload':

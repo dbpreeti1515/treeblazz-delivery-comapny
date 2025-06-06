@@ -12,11 +12,13 @@ import 'package:tb_company/utils/constant/app_images.dart';
 
 import '../../../../data/models/deliveryCompanyModel.dart';
 import '../../../../data/repositories/delivery_company_repository.dart';
+import '../../../../data/repositories/store_repository.dart';
+import '../../../../data/repositories/user_repository.dart';
 import '../../../../utils/constant/enum.dart';
 import '../../../../utils/popups/full_screen_loader.dart';
 
-class SigninController extends GetxController {
-  static SigninController get instance => Get.find();
+class SignInController extends GetxController {
+  static SignInController get instance => Get.find();
 
   /// Variables
   final rememberMe = false.obs;
@@ -26,7 +28,10 @@ class SigninController extends GetxController {
   TextEditingController emailController = TextEditingController();
   TextEditingController passwordController = TextEditingController();
   final userController = Get.put(UserController());
-  final userRepository = Get.put(DeliveryCompanyRepository());
+  final deliveryRepository = Get.put(DeliveryCompanyRepository());
+  final userRepository = Get.put(UserRepository());
+  final storeRepository = Get.put(StoreRepository());
+
   // @override
   // void onInit() {
   //   emailController.text = localStorage.read("REMEMBER_ME_EMAIL");
@@ -78,7 +83,7 @@ class SigninController extends GetxController {
       print(
           "UserCredential: $userCredential and ${userCredential.user?.email} and ${userCredential.user?.uid}");
       // Fetch user data from Firestore (check if user exists)
-      final user = await userRepository
+      final user = await deliveryRepository
           .fetchDeliveryCompanyDetails(userCredential.user!.uid);
 
       print('here is the userid ${user.id} and ${user.toJson()}');
@@ -99,23 +104,28 @@ class SigninController extends GetxController {
 
       // Role-based validation: Check user's role
       if (user.role == Role.deliveryCompany) {
-        userController.fetchDeliveryCompanyData();
-        AuthRepository.instance.screenRedirect();
 
         MySnackBar.showSuccess(
           title: 'Logged in successfully',
           message: 'Welcome ${user.userName}',
         );
+        userController.fetchDeliveryCompanyData();
+        FullScreenLoader.stopLoading();
+        AuthRepository.instance.screenRedirect();
+
+
       } else {
-        await AuthRepository.instance.logout();
+
         MySnackBar.showError(
           title: 'Role mismatch',
           message: 'Please create an account with the correct role.',
         );
+        FullScreenLoader.stopLoading();
+        await AuthRepository.instance.logout();
       }
 
       // Remove Loader
-      FullScreenLoader.stopLoading();
+
       emailController.clear();
       passwordController.clear();
 
@@ -157,7 +167,7 @@ class SigninController extends GetxController {
       print('Google User Email: $email');
 
       // 1. Check if user exists in deliveryCompany collection
-      final deliveryUser = await userRepository.fetchDeliveryCompanyDetailsByEmail(email);
+      final deliveryUser = await deliveryRepository.fetchDeliveryCompanyDetailsByEmail(email);
       if (deliveryUser != null && deliveryUser.id.isNotEmpty) {
         // DeliveryCompany account exists — check role and login
         if (deliveryUser.role == Role.deliveryCompany) {
@@ -186,7 +196,7 @@ class SigninController extends GetxController {
       }
 
       // 2. If not found in deliveryCompany, check store collection
-      final storeUser = await userRepository.isStoreEmail(email);
+      final storeUser = await storeRepository.isStoreEmail(email);
       print("Store User: $storeUser");
       if (storeUser) {
         FullScreenLoader.stopLoading();
@@ -227,7 +237,7 @@ class SigninController extends GetxController {
       );
       print('Creating new deliveryCompany user: ${newUser.toJson()}');
 
-      await userRepository.saveDeliverCompanyRecord(newUser);
+      await deliveryRepository.saveDeliverCompanyRecord(newUser);
       userController.fetchDeliveryCompanyData();
 
       FullScreenLoader.stopLoading();

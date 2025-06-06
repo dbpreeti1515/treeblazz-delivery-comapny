@@ -24,6 +24,7 @@ class AuthRepository extends GetxController {
   final _auth = FirebaseAuth.instance;
   User? get authUser => _auth.currentUser;
   final userController = Get.put(UserController());
+
   // Called from main.dart  on app launch
   @override
   void onReady() {

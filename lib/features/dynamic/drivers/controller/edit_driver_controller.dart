@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_state_manager/src/simple/get_controllers.dart';
+import 'package:tb_company/features/dynamic/drivers/controller/driver_controller.dart';
 import 'package:tb_company/features/dynamic/drivers/driver_repository/driver_repository.dart';
 
 import '../../../../controllers/file_picker_controller.dart';
@@ -16,7 +17,7 @@ import '../../../../utils/comman/app_snackbar.dart';
 import '../../../../utils/constant/app_images.dart';
 import '../../../../utils/popups/full_screen_loader.dart';
 import '../screens/drivers_screen.dart';
-import '../widgets/select_vehicle_dropdown.dart';
+import '../widgets/select_section.dart';
 import 'add_driver_controller.dart';
 import 'all_driver_controller.dart';
 
@@ -26,11 +27,14 @@ class EditDriverController extends GetxController {
   final driverRepository = DriverRepository.instance;
   final addDriverController = Get.put(AddDriverController());
   final allDriverController = Get.put(AllDriverController());
+  final driverController = Get.put(DriverController());
   final authRepository = AuthRepository.instance;
   final args = Get.arguments;
   RxBool isLoading = false.obs;
-  RxBool _isDocumentLoading = false.obs;
-  // Rx for loading state of updating profile picture
+  RxList<VehicleInfoModel?> vehicleList = <VehicleInfoModel?>[].obs;
+  RxList<VehicleLocalModel?> vehicleLocalList = <VehicleLocalModel?>[].obs;
+
+  // This will hold the vehicles
 
   Rx updateProfilePictureLoading = false.obs;
   Rx updateDocumentLoading = false.obs;
@@ -60,10 +64,9 @@ class EditDriverController extends GetxController {
   final _driverRepository = DriverRepository.instance;
 
   @override
-  void onInit() {
+  Future<void> onInit() async {
     super.onInit();
 
-    // Check if argument exists and assign it to driver Rx variable
     if (args != null && args is DriverModel) {
       driver.value = args as DriverModel;
 
@@ -75,11 +78,48 @@ class EditDriverController extends GetxController {
       stateController.text = driver.value.address?.state ?? '';
       cityController.text = driver.value.address!.city;
       zipCodeController.text = driver.value.address!.zipCode;
-      addDriverController.selectedVehicle.value =
-          driver.value.vehicleInfoModel!.model;
-    }
 
-    print("Edit Driver Controller Initialized with args: $args");
+      // Initialize vehicles from driver data
+      vehicleLocalList.value = await Future.wait(
+        driver.value.vehicleInfoModel!.map((vehicle) async {
+          final vehicleLocal = VehicleLocalModel();
+          vehicleLocal.vehicleNameController.text = vehicle.vehicleName ?? '';
+          vehicleLocal.vehicleNumberController.text =
+              vehicle.vehicleNumberPlate ?? '';
+          vehicleLocal.selectedVehicleType.value = vehicle.vehicleType ?? '';
+          vehicleLocal.vehicleLicenseNumberController.text =
+              vehicle.licenseNumber ?? '';
+          vehicleLocal.licenseExpiryDate.text = vehicle.licenseExpiryDate ?? '';
+          vehicleLocal.registrationExpiryDate.text =
+              vehicle.registrationExpiryDate ?? '';
+          vehicleLocal.insuranceExpiryDate.text =
+              vehicle.insuranceExpiryDate ?? '';
+          vehicleLocal.vehicleInsuranceNumberController.text =
+              vehicle.vehicleInsuranceNumber ?? '';
+          vehicleLocal.vehicleRegistrationNumberController.text =
+              vehicle.registrationNumber ?? '';
+          return vehicleLocal;
+        }).toList(),
+      );
+      print('vehicleLocalList: ${vehicleLocalList.value}');
+    }
+  }
+
+  // Method to update vehicle list
+  void updateVehicleList(int index, VehicleLocalModel vehicle) {
+    vehicleLocalList[index] = vehicle; // Update vehicle at the given index
+    update(); // Update the UI
+  }
+
+  void addVehicle() {
+    vehicleLocalList.add(VehicleLocalModel()); // Add a new empty vehicle
+    update(); // Update the UI
+  }
+
+  // Method to remove a vehicle from the list
+  void removeVehicle(int index) {
+    vehicleLocalList.removeAt(index); // Remove vehicle at the given index
+    update(); // Update the UI
   }
 
   Future<void> uploadProfileImage() async {
@@ -126,12 +166,14 @@ class EditDriverController extends GetxController {
       driver.refresh();
       driverProfileCard.driver.value.profilePicture = imageUrl;
       driverProfileCard.driver.refresh();
+      driverController.refreshDrivers();
 
       // Show Success Message
       MySnackBar.showSuccess(
         title: "Congratulations",
         message: "Profile picture has been updated successfully.",
       );
+      updateProfilePictureLoading.value = false;
 
       // Clear All Images
       filePicker.clearAll();
@@ -251,13 +293,45 @@ class EditDriverController extends GetxController {
       }
 
       // Check if any change was there only if we will update the product else return
-      if (driver.value.name == nameController.text &&
-          driver.value.email == emailController.text &&
-          driver.value.phoneNumber == phoneController.text &&
-          driver.value.address?.streetAddress == streetAddressController.text &&
-          driver.value.address?.state == stateController.text &&
-          driver.value.address?.city == cityController.text &&
-          driver.value.address?.zipCode == zipCodeController.text) {
+
+      bool hasChanges = false;
+      if (driver.value.name != nameController.text ||
+          driver.value.email != emailController.text ||
+          driver.value.phoneNumber != phoneController.text ||
+          driver.value.address?.streetAddress != streetAddressController.text ||
+          driver.value.address?.state != stateController.text ||
+          driver.value.address?.city != cityController.text ||
+          driver.value.address?.zipCode != zipCodeController.text) {
+        hasChanges = true;
+      }
+
+      // Check if vehicle information has changed
+      bool vehicleInfoChanged = false;
+      if (driver.value.vehicleInfoModel!.length != vehicleLocalList.length) {
+        vehicleInfoChanged = true; // Vehicle list length mismatch
+      } else {
+        for (int i = 0; i < driver.value.vehicleInfoModel!.length; i++) {
+          var oldVehicle = driver.value.vehicleInfoModel![i];
+          var newVehicle = vehicleLocalList[i];
+
+          // Compare relevant fields for each vehicle
+          if (oldVehicle.vehicleName != newVehicle?.vehicleNameController.text ||
+              oldVehicle.vehicleNumberPlate != newVehicle?.vehicleNumberController.text ||
+              oldVehicle.vehicleType != newVehicle?.selectedVehicleType.value ||
+              oldVehicle.licenseNumber != newVehicle?.vehicleLicenseNumberController.text ||
+              oldVehicle.licenseExpiryDate != newVehicle?.licenseExpiryDate.text ||
+              oldVehicle.registrationExpiryDate != newVehicle?.registrationExpiryDate.text ||
+              oldVehicle.insuranceExpiryDate != newVehicle?.insuranceExpiryDate.text ||
+              oldVehicle.vehicleInsuranceNumber != newVehicle?.vehicleInsuranceNumberController.text ||
+              oldVehicle.registrationNumber != newVehicle?.vehicleRegistrationNumberController.text) {
+            vehicleInfoChanged = true; // Vehicle information has changed
+            break;
+          }
+        }
+      }
+
+      // If no changes in vehicle info or driver info, show warning
+      if (!hasChanges && !vehicleInfoChanged) {
         FullScreenLoader.stopLoading(); // Remove Loader
         MySnackBar.showWarning(
           title: "No Changes",
@@ -265,6 +339,7 @@ class EditDriverController extends GetxController {
         );
         return;
       }
+
       final driverModel = DriverModel(
         id: driver.value.id,
         name: nameController.text.trim(),
@@ -285,10 +360,21 @@ class EditDriverController extends GetxController {
         latitude: 0,
         longitude: 0,
         companyId: FirebaseAuth.instance.currentUser!.uid,
-        vehicleInfoModel: VehicleInfoModel(
-          model: addDriverController.selectedVehicle.value,
-          licensePlate: '',
-        ),
+        vehicleInfoModel: vehicleLocalList.map((vehicle) {
+          return VehicleInfoModel(
+            vehicleType: vehicle?.selectedVehicleType.value,
+            vehicleName: vehicle?.vehicleNameController.text.trim(),
+            vehicleNumberPlate: vehicle?.vehicleNumberController.text.trim(),
+            registrationNumber:
+                vehicle?.vehicleRegistrationNumberController.text.trim(),
+            vehicleInsuranceNumber:
+                vehicle?.vehicleInsuranceNumberController.text.trim(),
+            licenseExpiryDate: vehicle?.licenseExpiryDate.text.trim(),
+            registrationExpiryDate: vehicle?.registrationExpiryDate.text.trim(),
+            insuranceExpiryDate: vehicle?.insuranceExpiryDate.text.trim(),
+            licenseNumber: vehicle?.vehicleLicenseNumberController.text.trim(),
+          );
+        }).toList(),
         deliveryHistory: [],
         profilePicture: driver.value.profilePicture,
       );
@@ -306,6 +392,7 @@ class EditDriverController extends GetxController {
 
       FullScreenLoader.stopLoading(); // Remove Loader
       allDriverController.refreshDrivers();
+      driverController.refreshDrivers();
       // Show Success Message
       MySnackBar.showSuccess(
         title: "Product Updated",

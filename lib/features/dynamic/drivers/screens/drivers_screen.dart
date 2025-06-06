@@ -30,15 +30,13 @@ class DriversScreen extends StatelessWidget {
                 child: CircularProgressIndicator(),
               )
             : RefreshIndicator(
-
-
                 color: Colors.black,
                 backgroundColor: AppColor.lightPink,
                 onRefresh: () async {
                   await Future.delayed(const Duration(seconds: 1));
-                  controller.fetchDrivers();
+                  controller.refreshDrivers();
                 },
-              child: Padding(
+                child: Padding(
                   padding: EdgeInsets.symmetric(
                     horizontal: width * 0.045,
                     vertical: height * 0.01,
@@ -49,7 +47,8 @@ class DriversScreen extends StatelessWidget {
                       GestureDetector(
                         onTap: () => Get.to(() => const AddDriverScreen()),
                         child: Container(
-                          padding: EdgeInsets.symmetric(vertical: height * 0.016),
+                          padding:
+                              EdgeInsets.symmetric(vertical: height * 0.016),
                           margin: EdgeInsets.symmetric(horizontal: width * 0.1),
                           decoration: BoxDecoration(
                             border: Border.all(
@@ -75,30 +74,42 @@ class DriversScreen extends StatelessWidget {
                             ],
                           ),
                         ),
-                      )
-                      // -- List of Drivers
-                      ,
-                      SizedBox(height: height * 0.04),
-                      Expanded(
-                        child: ListView.builder(
-                          itemCount: controller.drivers.length,
-                          itemBuilder: (context, index) {
-                            return DriverProfileCard(
-                                driver: controller.drivers[index].obs);
-                          },
-                        ),
-                      )
+                      ),
+
+                      if (controller.drivers.isEmpty)
+                        Expanded(
+                          child: Center(
+                            child: MyTextPoppines(
+                              text: "No Drivers Created!...",
+                              color: AppColor.black,
+                              fontSize: width * 0.036,
+                            ),
+                          ),
+                        )
+                      else
+                        Expanded(
+                          child: ListView.builder(
+                            padding: EdgeInsets.symmetric(
+                                vertical: height * 0.01),
+
+                            itemCount: controller.drivers.length,
+                            itemBuilder: (context, index) {
+                              return DriverProfileCard(
+                                  driver: controller.drivers[index].obs);
+                            },
+                          ),
+                        )
                     ],
                   ),
                 ),
-            );
+              );
       }),
     );
   }
 }
 
 class DriverProfileCard extends StatelessWidget {
-   DriverProfileCard({super.key, required this.driver});
+  DriverProfileCard({super.key, required this.driver});
   Rx<DriverModel> driver = DriverModel.empty().obs;
 
   @override
@@ -106,12 +117,10 @@ class DriverProfileCard extends StatelessWidget {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
 
-
-
-    return Obx((){
+    return Obx(() {
       return InkWell(
         onTap: () => Get.to(
-              () => EditDriverScreen(),
+          () => EditDriverScreen(),
           arguments: driver.value,
         ),
         child: Container(
@@ -127,8 +136,6 @@ class DriverProfileCard extends StatelessWidget {
               Row(
                 children: [
                   AppCacheImage(
-
-
                     image: driver.value.profilePicture ?? '',
                     width: width * 0.3,
                     height: height * 0.12,

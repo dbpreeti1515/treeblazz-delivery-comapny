@@ -1,5 +1,7 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:tb_company/data/repositories/auth_repository.dart';
@@ -11,6 +13,7 @@ import 'package:tb_company/utils/extensions/extensions.dart';
 
 import '../../../../../controllers/user_controller.dart';
 import '../../../../../utils/comman/my_text.dart';
+import '../../controller/edit_profile_controller.dart';
 import '../widgets/profile_card_widget.dart';
 
 class ProfileScreen extends StatelessWidget {
@@ -22,6 +25,7 @@ class ProfileScreen extends StatelessWidget {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
     final userController = UserController.instance;
+    final editProfileController = Get.put(EditProfileController());
 
     return Scaffold(
       appBar: const MyAppBarWithoutButton(text: "Profile"),
@@ -84,7 +88,9 @@ class ProfileScreen extends StatelessWidget {
                     Padding(
                       padding: EdgeInsets.only(right: width * 0.03),
                       child: InkWell(
-                        onTap: () => context.pushNamedRoute('/editProfile'),
+                        onTap: () {
+                          editProfileController.loadData();
+                          context.pushNamedRoute('/editProfile');},
                         child: CircleAvatar(
                           radius: width * 0.055,
                           backgroundColor: Colors.white,

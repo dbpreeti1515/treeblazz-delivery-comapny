@@ -42,55 +42,67 @@ class HomeScreen extends StatelessWidget {
         preferredSize: Size(width, 70),
         child: const HomeAppBar(),
       ),
-      body: Obx((){
-        return homeController.isLoading.value ? const Center(child: CircularProgressIndicator(),) : Padding(
-          padding: EdgeInsets.symmetric(
-            vertical: height * 0.02,
-            horizontal: width * 0.045,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              SizedBox(height: height * 0.02),
-              MyTextSansPro(
-                text: "Dashboard",
-                fontSize: width * 0.06,
-                color: AppColor.black,
-                fontWeight: FontWeight.w500,
-              ),
-              SizedBox(height: height * 0.02),
-              Expanded(
-                child: GridView.builder(
-                  padding: EdgeInsets.zero,
-                  physics: const BouncingScrollPhysics(),
-                  itemCount: AppList.dashboardOrder.length,
-                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 2,
-                    crossAxisSpacing: width * 0.04,
-                    mainAxisSpacing: height * 0.015,
-                    childAspectRatio: height * 0.0016,
-                  ),
-                  itemBuilder: (context, index) {
-                    final order = AppList.dashboardOrder[index];
-                    final bool isDriver = index == 0;
-
-                    return HomeDashboardContainers(
-                      quantity: !isDriver
-                          ? orderController
-                          .getOrderLengthByStatus(order.orderStatus)
-                          : homeController.drivers.length+1, //(,
-                      title: order.title,
-                      boxColor: order.boxColor,
-                      isNewOrder: order.orderStatus == OrderStatus.placed,
-                      onTap: () =>
-                          Navigator.of(context).pushNamed(myDashNav[index]),
-                    );
-                  },
-                ),
+      body: Obx(() {
+        return homeController.isLoading.value
+            ? const Center(
+                child: CircularProgressIndicator(),
               )
-            ],
-          ),
-        );
+            : Padding(
+                padding: EdgeInsets.symmetric(
+                  vertical: height * 0.02,
+                  horizontal: width * 0.045,
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    SizedBox(height: height * 0.02),
+                    MyTextSansPro(
+                      text: "Dashboard",
+                      fontSize: width * 0.06,
+                      color: AppColor.black,
+                      fontWeight: FontWeight.w500,
+                    ),
+                    SizedBox(height: height * 0.02),
+                    Expanded(
+                      child: GridView.builder(
+                        padding: EdgeInsets.zero,
+                        physics: const BouncingScrollPhysics(),
+                        itemCount: AppList.dashboardOrder.length,
+                        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                          crossAxisCount: 2,
+                          crossAxisSpacing: width * 0.04,
+                          mainAxisSpacing: height * 0.015,
+                          childAspectRatio: height * 0.0016,
+                        ),
+                        itemBuilder: (context, index) {
+                          final order = AppList.dashboardOrder[index];
+                          final bool isDriver = index == 0;
+
+                          return orderController.isOrderCountLoading.value
+                              ? const Center(
+                                  child: CircularProgressIndicator(),
+                                )
+                              : HomeDashboardContainers(
+                                  quantity: !isDriver
+                                      ? orderController.getOrderLengthByStatus(
+                                          order.orderStatus)
+                                      : homeController.drivers.length == 0
+                                          ? homeController.drivers.length
+                                          : homeController.drivers.length +
+                                              1, //(,
+                                  title: order.title,
+                                  boxColor: order.boxColor,
+                                  isNewOrder:
+                                      order.orderStatus == OrderStatus.placed,
+                                  onTap: () => Navigator.of(context)
+                                      .pushNamed(myDashNav[index]),
+                                );
+                        },
+                      ),
+                    )
+                  ],
+                ),
+              );
       }),
     );
   }

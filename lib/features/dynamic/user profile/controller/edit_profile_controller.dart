@@ -19,11 +19,14 @@ class EditProfileController extends  GetxController{
 
   @override
   void onInit() {
+    loadData();
+
+    super.onInit();
+  }
+  void loadData() {
     nameController.text = userController.user.value.userName;
     phoneController.text = userController.user.value.phone;
     emailController.text = userController.user.value.email;
-
-    super.onInit();
   }
 
 
@@ -48,6 +51,15 @@ class EditProfileController extends  GetxController{
         FullScreenLoader.stopLoading(); // Remove Loader
         return;
       }
+      if (userController.user.value.userName == nameController.text.trim() &&
+          userController.user.value.phone == phoneController.text.trim()) {
+        MySnackBar.showWarning(
+          title: "No Change",
+          message: "You have not made any changes",
+        );
+        FullScreenLoader.stopLoading(); // Remove Loader
+        return;
+      }
 
       // Update user's name in the Firebase Firestore
       Map<String, dynamic> data = {
@@ -67,7 +79,7 @@ class EditProfileController extends  GetxController{
       // Show Success Message
       MySnackBar.showSuccess(
         title: 'Congratulations',
-        message: 'Your name has been updated successfully.',
+        message: 'Profile updated successfully.',
       );
 
       // Redirect to Back Screen
