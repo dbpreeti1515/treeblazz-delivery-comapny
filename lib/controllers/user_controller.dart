@@ -65,9 +65,11 @@ class UserController extends GetxController {
       print(user.toString());
       this.user(user);
       this.user.refresh();
-    } catch (e) {
+    } catch (e,stackTrace) {
       user(DeliveryCompanyModel.empty());
       MySnackBar.showError(title: e.toString());
+      print('Error: $e');
+      print('Stack trace: $stackTrace');
     } finally {
       userLoading.value = false;
     }

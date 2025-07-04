@@ -144,6 +144,7 @@ class EditDriverScreen extends GetView<EditDriverController> {
                       },
                     ),
                     MyTextFeild(
+                      readOnly: true,
                       controller: controller.emailController,
                       headingText: "Email Address",
                       focusNode: controller.emailNode,
@@ -156,6 +157,7 @@ class EditDriverScreen extends GetView<EditDriverController> {
                         Utils.fieldFocusChange(context, controller.emailNode,
                             controller.streetAddressNode);
                       },
+                      suffixIcon: Icons.lock_outlined,
                     ),
                     MyTextFeild(
                       controller: controller.streetAddressController,

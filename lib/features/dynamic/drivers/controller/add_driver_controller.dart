@@ -14,12 +14,16 @@ import 'package:tb_company/utils/comman/my_textfeild.dart';
 import '../../../../controllers/network_controller.dart';
 import '../../../../data/models/address_model.dart';
 import '../../../../data/models/vechicle_info_model.dart';
+import '../../../../data/repositories/auth_repository.dart';
 import '../../../../data/repositories/delivery_company_repository.dart';
 
+import '../../../../data/repositories/store_repository.dart';
+import '../../../../data/repositories/user_repository.dart';
 import '../../../../utils/comman/app_snackbar.dart';
 import '../../../../utils/comman/my_text.dart';
 import '../../../../utils/constant/app_colors.dart';
 import '../../../../utils/constant/app_images.dart';
+import '../../../../utils/constant/enum.dart';
 import '../../../../utils/popups/full_screen_loader.dart';
 import '../driver_repository/driver_repository.dart';
 import 'driver_controller.dart';
@@ -28,6 +32,9 @@ class AddDriverController extends GetxController {
   static AddDriverController get instance => Get.find();
   final driverFormKey = GlobalKey<FormState>();
   DriverRepository driverRepository = Get.put(DriverRepository());
+
+  final userRepository = Get.put(UserRepository());
+  final storeRepository = Get.put(StoreRepository());
   final driverController = Get.put(DriverController());
   DeliveryCompanyRepository deliveryCompanyRepository =
       Get.put(DeliveryCompanyRepository());
@@ -230,6 +237,49 @@ class AddDriverController extends GetxController {
           message: "Please add driver's vehicle.",
         );
         FullScreenLoader.stopLoading();
+        return;
+      }
+
+
+      // 1. Check if user exists in deliveryCompany collection
+      final deliveryUser = await deliveryCompanyRepository.fetchDeliveryCompanyDetailsByEmail(emailController.text);
+      if (deliveryUser != null && deliveryUser.id.isNotEmpty) {
+        // DeliveryCompany account exists — check role and login
+        if (deliveryUser.email == emailController.text) {
+          print("DeliveryCompany user found: $deliveryUser");
+          FullScreenLoader.stopLoading();
+          MySnackBar.showSuccess(
+            title: 'User already exists',
+            message: 'Create new account with a different email address.',
+          );
+
+
+          return;
+        }
+      }
+
+      // 2. If not found in deliveryCompany, check store collection
+      final storeUser = await storeRepository.isStoreEmail(emailController.text);
+
+      if (storeUser) {
+        FullScreenLoader.stopLoading();
+        MySnackBar.showSuccess(
+          title: 'User already exists',
+          message: 'Create new account with a different email address.',
+        );
+
+        return;
+      }
+
+      // 3. Check user collection
+      final normalUser = await userRepository.isUserEmail(emailController.text);
+      print("Normal User: $normalUser");
+      if (normalUser) {
+        FullScreenLoader.stopLoading();
+        MySnackBar.showSuccess(
+          title: 'User already exists',
+          message: 'Create new account with a different email address.',
+        );  
         return;
       }
 

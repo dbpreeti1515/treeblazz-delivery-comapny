@@ -46,7 +46,9 @@ class DriverController extends GetxController{
       drivers.value = await driverRepo.fetchDrivers();
       print('+++++++++ here is drivers ${drivers.length} and ${drivers}');
       isLoading.value = false;
-    } catch (e) {
+    } catch (e,stackTrace) {
+     print('Error: $e');
+      print('Stack trace: $stackTrace');
       MySnackBar.showError(title: "Oh snap!", message: e.toString());
     } finally {
       isLoading.value = false;
