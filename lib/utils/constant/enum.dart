@@ -43,7 +43,7 @@ extension RoleExtension on Role {
   static Role fromString(String roleString) {
     return Role.values.firstWhere(
           (role) => role.name == roleString,
-      orElse: () => Role.user, // Default to 'user' if no match is found
+      orElse: () => Role.deliveryCompany, // Default to 'user' if no match is found
     );
   }
 }

@@ -86,6 +86,24 @@ class DriverRepository extends GetxController {
       throw 'Something went wrong. Please try again';
     }
   }
+  Future<bool> isDriverExitsEmail(String email) async {
+    try {
+      final querySnapshot = await _db
+          .collection("Drivers")
+          .where("email", isEqualTo: email)
+          .get();
+      return querySnapshot.docs.isNotEmpty;
+    } on FirebaseException catch (e) {
+      throw AppFirebaseException(e.code).message;
+    } on FormatException catch (_) {
+      throw const FormatExceptionHandler();
+    } on PlatformException catch (e) {
+      throw PlatformExceptionHandler(e.code).message;
+    } catch (e) {
+      throw 'Something went wrong. Please try again';
+    }
+  }
+
   Future<String> uploadImage(String path, XFile image) async {
     try {
       final ref = FirebaseStorage.instance.ref(path).child(image.name);

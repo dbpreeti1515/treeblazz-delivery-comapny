@@ -1,8 +1,10 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
-
+import '../../utils/constant/enum.dart';
 import 'address_model.dart';
 import 'driver_delivery_history_model.dart';
 import 'vechicle_info_model.dart';
+
+// Define the Role enum
 
 class DriverModel {
   final String? id;
@@ -10,7 +12,7 @@ class DriverModel {
   final String? name;
   final String? email;
   final String? phoneNumber;
-   String? profilePicture;
+  String? profilePicture;
   final AddressModel? address;
   final double? latitude;
   final double? longitude;
@@ -18,12 +20,12 @@ class DriverModel {
   final List<DriverDeliveryHistory>? deliveryHistory;
   final double? averageRating;
   final Order? assignedOrders;
-
   final bool? status;
   final DateTime? createdAt;
   final DateTime? updatedAt;
   final String? companyId;
-   String? document;
+  String? document;
+  final Role? role; // Add the role field
 
   DriverModel({
     this.id,
@@ -44,8 +46,10 @@ class DriverModel {
     this.updatedAt,
     this.companyId,
     this.document,
+    this.role, // Add role to the constructor
   });
 
+  // Update the factory method to handle the new 'role' field
   factory DriverModel.fromJson(Map<String, dynamic> json) {
     return DriverModel(
       id: json['id'] as String?,
@@ -65,8 +69,8 @@ class DriverModel {
           : null,
       vehicleInfoModel: json['vehicleInfoModel'] != null
           ? (json['vehicleInfoModel'] as List)
-          .map((e) => VehicleInfoModel.fromJson(e as Map<String, dynamic>))
-          .toList()
+              .map((e) => VehicleInfoModel.fromJson(e as Map<String, dynamic>))
+              .toList()
           : null,
       deliveryHistory: json['deliveryHistory'] != null
           ? (json['deliveryHistory'] as List)
@@ -94,9 +98,14 @@ class DriverModel {
           : null,
       companyId: json['companyId'] as String?,
       document: json['document'] as String?,
+      role: json['role'] != null
+          ? Role.values.firstWhere(
+              (e) => e.toString() == 'Role.' + (json['role'] as String))
+          : null, // Handling the 'role' field
     );
   }
 
+  // Update toJson method to include the role field
   Map<String, dynamic> toJson() {
     return {
       'id': id,
@@ -108,8 +117,7 @@ class DriverModel {
       'address': address?.toJson(),
       'latitude': latitude,
       'longitude': longitude,
-      'vehicleInfoModel':
-      vehicleInfoModel?.map((e) => e.toJson()).toList(),
+      'vehicleInfoModel': vehicleInfoModel?.map((e) => e.toJson()).toList(),
       'deliveryHistory': deliveryHistory?.map((e) => e.toJson()).toList(),
       'averageRating': averageRating,
       'assignedOrders': assignedOrders?.toString().split('.').last,
@@ -118,9 +126,12 @@ class DriverModel {
       'updatedAt': updatedAt != null ? Timestamp.fromDate(updatedAt!) : null,
       'companyId': companyId,
       'document': document,
+      'role':
+          role?.toString().split('.').last, // Convert the role enum to string
     };
   }
 
+  // Static method to return an empty driver model with default values
   static DriverModel empty() {
     return DriverModel(
       id: '',
@@ -141,9 +152,11 @@ class DriverModel {
       updatedAt: DateTime.now(),
       companyId: '',
       document: '',
+      role: Role.driver, // Default role to 'user'
     );
   }
 
+  // Factory method to create a DriverModel instance from Firestore snapshot
   factory DriverModel.fromSnapshot(DocumentSnapshot doc) {
     final data = doc.data() as Map<String, dynamic>;
 
@@ -165,8 +178,8 @@ class DriverModel {
           : null,
       vehicleInfoModel: data['vehicleInfoModel'] != null
           ? (data['vehicleInfoModel'] as List)
-          .map((e) => VehicleInfoModel.fromJson(e as Map<String, dynamic>))
-          .toList()
+              .map((e) => VehicleInfoModel.fromJson(e as Map<String, dynamic>))
+              .toList()
           : null,
       deliveryHistory: data['deliveryHistory'] != null
           ? (data['deliveryHistory'] as List)
@@ -194,6 +207,10 @@ class DriverModel {
           : null,
       companyId: data['companyId'] as String?,
       document: data['document'] as String?,
+      role: data['role'] != null
+          ? Role.values.firstWhere(
+              (e) => e.toString() == 'Role.' + (data['role'] as String))
+          : null, // Handling 'role' in Firestore data
     );
   }
 }

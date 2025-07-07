@@ -239,27 +239,39 @@ class AddDriverController extends GetxController {
         FullScreenLoader.stopLoading();
         return;
       }
+      final isDriverExits = await storeRepository.isStoreEmail(emailController.text);
+
+      if (isDriverExits) {
+        FullScreenLoader.stopLoading();
+        MySnackBar.showSuccess(
+          title: 'Driver already exists',
+          message: 'Create new account with a different email address.',
+        );
+
+        return;
+      }
+
+
 
 
       // 1. Check if user exists in deliveryCompany collection
-      final deliveryUser = await deliveryCompanyRepository.fetchDeliveryCompanyDetailsByEmail(emailController.text);
-      if (deliveryUser != null && deliveryUser.id.isNotEmpty) {
-        // DeliveryCompany account exists — check role and login
-        if (deliveryUser.email == emailController.text) {
-          print("DeliveryCompany user found: $deliveryUser");
-          FullScreenLoader.stopLoading();
-          MySnackBar.showSuccess(
-            title: 'User already exists',
-            message: 'Create new account with a different email address.',
-          );
+      final deliveryUser = await deliveryCompanyRepository.isDriverCompanyExits(emailController.text);
+      print('this deliver company ${deliveryUser}');
 
+      if (deliveryUser) {
+        FullScreenLoader.stopLoading();
+        MySnackBar.showSuccess(
+          title: 'User already exists',
+          message: 'Create new account with a different email address.',
+        );
 
-          return;
-        }
+        return;
       }
+
 
       // 2. If not found in deliveryCompany, check store collection
       final storeUser = await storeRepository.isStoreEmail(emailController.text);
+      print('this deliver store ${storeUser}');
 
       if (storeUser) {
         FullScreenLoader.stopLoading();
@@ -328,6 +340,7 @@ class AddDriverController extends GetxController {
           city: cityController.text.trim(),
           state: stateController.text.trim(),
         ),
+        role: Role.driver,
         status: true,
         updatedAt: DateTime.now(),
         createdAt: DateTime.now(),

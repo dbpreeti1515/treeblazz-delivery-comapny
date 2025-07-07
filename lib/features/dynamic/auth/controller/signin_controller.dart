@@ -6,6 +6,7 @@ import 'package:google_sign_in/google_sign_in.dart';
 import 'package:tb_company/controllers/network_controller.dart';
 import 'package:tb_company/controllers/user_controller.dart';
 import 'package:tb_company/data/repositories/auth_repository.dart';
+import 'package:tb_company/features/dynamic/drivers/driver_repository/driver_repository.dart';
 import 'package:tb_company/features/static/navigation%20menu/view/app_navigation_menu.dart';
 import 'package:tb_company/utils/comman/app_snackbar.dart';
 import 'package:tb_company/utils/constant/app_images.dart';
@@ -31,6 +32,7 @@ class SignInController extends GetxController {
   final deliveryRepository = Get.put(DeliveryCompanyRepository());
   final userRepository = Get.put(UserRepository());
   final storeRepository = Get.put(StoreRepository());
+  final driverRepository = Get.put(DriverRepository());
 
   // @override
   // void onInit() {
@@ -212,6 +214,18 @@ class SignInController extends GetxController {
       // 3. Check user collection
       final normalUser = await userRepository.isUserEmail(email);
       print("Normal User: $normalUser");
+      if (normalUser) {
+        FullScreenLoader.stopLoading();
+        MySnackBar.showError(
+          title: "Account Exists",
+          message: "An account with this email exists. Please create a new DeliveryCompany account.",
+        );
+        await FirebaseAuth.instance.signOut();
+        await GoogleSignIn().signOut();
+        return;
+      }
+      final driver = await driverRepository.isDriverExitsEmail(email);
+      print("Driver: $driver");
       if (normalUser) {
         FullScreenLoader.stopLoading();
         MySnackBar.showError(
