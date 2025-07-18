@@ -46,6 +46,7 @@ class ChangePasswordController extends GetxController {
           title: "Password Not Changed",
           message: "New Password should be different from the old password",
         );
+        FullScreenLoader.stopLoading();
         return;
       }
 

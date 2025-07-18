@@ -37,7 +37,7 @@ class OrderController extends GetxController {
     super.onInit();
     // _dummyOrders.addAll(Utils.generateDummyOrders(controller.dummyProducts));
 
-     await loadOrders();
+    await loadOrders();
     // _filteredOrders.assignAll(_dummyOrders);
   }
 
@@ -69,73 +69,64 @@ class OrderController extends GetxController {
     isLoading.value = true;
     // _dummyOrders.value = Utils.generateDummyOrders(controller.dummyProducts);
     clearFilter();
-     loadOrders();
+    loadOrders();
     isLoading.value = false;
     return filteredOrders;
   }
 
   // Function to filter orders based on status
-  List<SubOrderModel> filterOrdersByStatus(
-
-      NewOrderStatus status) {
-    isOrderCountLoading.value=true;
+  List<SubOrderModel> filterOrdersByStatus(NewOrderStatus status) {
+    isOrderCountLoading.value = true;
 
     subOrders.forEach((order) {
-      print('Order ID: ${order.id}, Status: ${order.statusHistory.last.status}');
+      print(
+          'Order ID: ${order.id}, Status: ${order.statusHistory.last.status}');
     });
 
     print('Filtering orders by status: $status ${subOrders.length}');
-    final filteredOrders = subOrders.where((order) => order.statusHistory.last.status == status).toList();
-    isOrderCountLoading.value=false;
+    final filteredOrders = subOrders
+        .where((order) => order.statusHistory.last.status == status)
+        .toList();
+    isOrderCountLoading.value = false;
     return filteredOrders;
-
   }
 
   // Function to calculate the length of orders with a specific status
   int getOrderLengthByStatus(NewOrderStatus status
       // OrderStatus status
       ) {
-
     return filterOrdersByStatus(status).length;
-
   }
+
   Future<void> loadOrders() async {
     try {
       isLoading.value = true;
 
       // Fetch all orders
-      List<OrderModel> orderModels = await OrderRepository.instance.fetchOrders();
+      List<OrderModel> orderModels =
+      await OrderRepository.instance.fetchOrders();
 
-      // Initialize a list to collect all suborders
-
-
-      // Collect suborders from all orders
       for (var order in orderModels) {
-        subOrders.addAll(order.subOrders);  // Add suborders from each order
+        subOrders.addAll(order.subOrders); // Add suborders from each order
       }
 
-      // Now process all the suborders into filtered products
       final dynamicOrders = orderModels.map((order) {
-        // Initialize an empty list for filtered products
         List<OrderItemModel> filteredProducts = [];
-
-        // Retrieve the storeId from each subOrder and assign it to the Order
         String? storeId;
+        String? orderId;
         AddressModel? deliveryAddress;
+        AddressModel? pickUpAddress;
 
         for (var subOrder in order.subOrders) {
-          // Fetch storeId from subOrder and assign to order
-          if (storeId == null) {
-            storeId = subOrder.storeId;
-          } else if (subOrder.storeId != storeId) {
-            // Handle case where suborders come from different stores if needed
-            storeId = null;  // Set to null if mixed stores
-          }
+          pickUpAddress = subOrder.pickUpAddress;
+          storeId = subOrder.storeId;
+          orderId = subOrder.id;
+          filteredProducts = [];
 
-          // Add all items from this subOrder to the filteredProducts list
-          filteredProducts.addAll(
-              subOrder.items.where((e) => e.product != null).toList()
-          );
+          if (filteredProducts.length == 0) {
+            filteredProducts.addAll(
+                subOrder.items.where((e) => e.product != null).toList());
+          }
           deliveryAddress = subOrder.deliveryAddress;
         }
 
@@ -147,36 +138,48 @@ class OrderController extends GetxController {
 
         // Create the Orders object using the filtered products and the storeId
         return Orders(
-          id: order.id,
-          storeId: storeId ?? '',  // Store ID is now added to the Order
+          id: orderId ?? '',
+          userId: order.userId,
+          storeId: storeId ?? '', // Store ID is now added to the Order
           date: order.placedAt.toIso8601String().split("T").first,
-          time: order.placedAt.toIso8601String().split("T").last.substring(0, 5),
-          paymentMode: PaymentMode.cod,  // Assuming this is predefined
-          products: filteredProducts,  // All items from all suborders
-          status: order.statusHistory.isNotEmpty ? order.statusHistory.last.status : NewOrderStatus.placed,
-          subTotal: subTotal,  // You may want to recalculate based on filtered products if needed
-          tax: tax,  // Example 10% tax
+          time:
+          order.placedAt.toIso8601String().split("T").last.substring(0, 5),
+          paymentMode: PaymentMode.paySwifter, // Assuming this is predefined
+          products: filteredProducts, // All items from all suborders
+          status: order.statusHistory.isNotEmpty
+              ? order.statusHistory.last.status
+              : NewOrderStatus.placed,
+          subTotal:
+          subTotal, // You may want to recalculate based on filtered products if needed
+          tax: tax, // Example 10% tax
           deliveryCharges: deliveryCharges,
           discount: discount,
-          total: subTotal + tax + deliveryCharges - discount, // Total = subtotal + tax + delivery charges - discount
+          total: subTotal +
+              tax +
+              deliveryCharges -
+              discount, // Total = subtotal + tax + delivery charges - discount
           deliveryAddress: deliveryAddress ?? AddressModel.empty(),
-          subOrders: subOrders, // Use the first delivery address or an empty one
+          pickupAddress: pickUpAddress ?? AddressModel.empty(),
+          subOrders: subOrders,
+          // Use the first delivery address or an empty one
         );
       }).toList();
 
-      print('Dynamic Orders: ${dynamicOrders.length}');
-
       // Assign the processed orders to the list
       _dummyOrders.assignAll(dynamicOrders);
+      dynamicOrders.forEach((order) {
+        print("Store pick up address 6: ${order.id} ${order.products.length}");
+      });
 
       // Optionally filter orders based on the 'placed' status if needed
       String status = NewOrderStatus.placed.toString();
-      print(_dummyOrders.where((order) => order.status == status).toList().length);
+      print(_dummyOrders
+          .where((order) => order.status == status)
+          .toList()
+          .length);
 
       // Assign to filtered orders as well
       _filteredOrders.assignAll(dynamicOrders);
-
-      print('Orders loaded successfully: ${_dummyOrders.length}');
 
       isLoading.value = false;
     } catch (e, stackTrace) {
@@ -184,15 +187,106 @@ class OrderController extends GetxController {
       isLoading.value = false;
     }
   }
-   fetchStoreById( String storeId) async {
-  StoreModel? store;
+
+  // Future<void> loadOrders() async {
+  //   try {
+  //     isLoading.value = true;
+  //
+  //     // Fetch all orders
+  //     List<OrderModel> orderModels =
+  //         await OrderRepository.instance.fetchOrders();
+  //
+  //     for (var order in orderModels) {
+  //       subOrders.addAll(order.subOrders); // Add suborders from each order
+  //     }
+  //
+  //     // Now process all the suborders into filtered products
+  //     final dynamicOrders = orderModels.map((order) {
+  //       // Initialize an empty list for filtered products
+  //       List<OrderItemModel> filteredProducts = [];
+  //
+  //       // Retrieve the storeId from each subOrder and assign it to the Order
+  //       String? storeId;
+  //       AddressModel? deliveryAddress;
+  //
+  //       for (var subOrder in order.subOrders) {
+  //         // Fetch storeId from subOrder and assign to order
+  //         if (storeId == null) {
+  //           storeId = subOrder.storeId;
+  //         } else if (subOrder.storeId != storeId) {
+  //           // Handle case where suborders come from different stores if needed
+  //           storeId = null; // Set to null if mixed stores
+  //         }
+  //
+  //         // Add all items from this subOrder to the filteredProducts list
+  //         filteredProducts
+  //             .addAll(subOrder.items.where((e) => e.product != null).toList());
+  //         deliveryAddress = subOrder.deliveryAddress;
+  //       }
+  //
+  //       double subTotal = filteredProducts.fold(
+  //           0, (sum, p) => sum + (p.product.price * (p.quantity ?? 1)));
+  //       double tax = subTotal * 0.1;
+  //       double deliveryCharges = 5.0;
+  //       double discount = 0.0;
+  //
+  //       // Create the Orders object using the filtered products and the storeId
+  //       return Orders(
+  //         id: order.id,
+  //         storeId: storeId ?? '', // Store ID is now added to the Order
+  //         date: order.placedAt.toIso8601String().split("T").first,
+  //         time:
+  //             order.placedAt.toIso8601String().split("T").last.substring(0, 5),
+  //         paymentMode: PaymentMode.cod, // Assuming this is predefined
+  //         products: filteredProducts, // All items from all suborders
+  //         status: order.statusHistory.isNotEmpty
+  //             ? order.statusHistory.last.status
+  //             : NewOrderStatus.placed,
+  //         subTotal:
+  //             subTotal, // You may want to recalculate based on filtered products if needed
+  //         tax: tax, // Example 10% tax
+  //         deliveryCharges: deliveryCharges,
+  //         discount: discount,
+  //         total: subTotal +
+  //             tax +
+  //             deliveryCharges -
+  //             discount, // Total = subtotal + tax + delivery charges - discount
+  //         deliveryAddress: deliveryAddress ?? AddressModel.empty(),
+  //         subOrders:
+  //             subOrders, // Use the first delivery address or an empty one
+  //       );
+  //     }).toList();
+  //
+  //     print('Dynamic Orders: ${dynamicOrders.length}');
+  //
+  //     // Assign the processed orders to the list
+  //     _dummyOrders.assignAll(dynamicOrders);
+  //
+  //     // Optionally filter orders based on the 'placed' status if needed
+  //     String status = NewOrderStatus.placed.toString();
+  //     print(_dummyOrders
+  //         .where((order) => order.status == status)
+  //         .toList()
+  //         .length);
+  //
+  //     // Assign to filtered orders as well
+  //     _filteredOrders.assignAll(dynamicOrders);
+  //
+  //     print('Orders loaded successfully: ${_dummyOrders.length}');
+  //
+  //     isLoading.value = false;
+  //   } catch (e, stackTrace) {
+  //     print('Error loading orders: $e and $stackTrace');
+  //     isLoading.value = false;
+  //   }
+  // }
+
+  fetchStoreById(String storeId) async {
+    StoreModel? store;
     try {
       isLoading.value = true;
       // Fetch store details by ID
       final store = await storeRepository.fetchStoreDetailsById(storeId);
-
-
-
 
       isLoading.value = false;
       return store;
@@ -209,8 +303,6 @@ class OrderController extends GetxController {
     isLoading.value = false;
     return store;
   }
-
-
 
   // Future<void> loadOrders() async {
   //   try {

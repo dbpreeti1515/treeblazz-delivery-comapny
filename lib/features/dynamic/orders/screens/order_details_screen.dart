@@ -86,9 +86,9 @@ class OrderDetailsScreen extends StatelessWidget {
                       ),
                       SizedBox(height: height * 0.005),
                       MyTextSansPro(
-                        text:orderDetailsController.store.value.address.first.streetAddress +
-                            " ${orderDetailsController.store.value.address.first.city} "
-                                "${orderDetailsController.store.value.address.first.state} "+" ${orderDetailsController.store.value.address.first.zipCode}".removeAllWhitespace
+                        text:order.pickupAddress.streetAddress +
+                            " ${order.pickupAddress.city} "
+                                "${order.pickupAddress.state} "+" ${order.pickupAddress.zipCode}".removeAllWhitespace
                         ,
                         fontSize: width * 0.036,
                         color: AppColor.greyColor,

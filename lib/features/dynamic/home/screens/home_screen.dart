@@ -88,8 +88,8 @@ class HomeScreen extends StatelessWidget {
                                           order.orderStatus)
                                       : homeController.drivers.length == 0
                                           ? homeController.drivers.length
-                                          : homeController.drivers.length +
-                                              1, //(,
+                                          : homeController.drivers.length
+                                              , //(,
                                   title: order.title,
                                   boxColor: order.boxColor,
                                   isNewOrder:

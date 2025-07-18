@@ -19,7 +19,7 @@ import 'package:tb_company/data/repositories/auth_repository.dart';
 class DriverRepository extends GetxController {
   static DriverRepository get instance => Get.find();
   final _db = FirebaseFirestore.instance;
-  final companyId = AuthRepository.instance.authUser!.uid;
+
 
 
 
@@ -62,6 +62,7 @@ class DriverRepository extends GetxController {
   }
   Future<List<DriverModel>> fetchDrivers() async {
     try {
+       final companyId = AuthRepository.instance.authUser!.uid;
 
       final result = await _db
           .collection("Drivers")

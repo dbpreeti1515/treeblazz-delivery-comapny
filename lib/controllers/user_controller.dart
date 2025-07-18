@@ -20,7 +20,7 @@ class UserController extends GetxController {
   final userRepository = Get.put(DeliveryCompanyRepository());
   final filePicker = Get.put(FilePickerController());
    Rx<DeliveryCompanyModel> user = DeliveryCompanyModel.empty().obs;
-  Rx updateProfilePictureLoading = false.obs;
+  RxBool updateProfilePictureLoading = false.obs;
   // Save user Record from any Registration provider
   Future<void> saveUserRecord(UserCredential? userCredential) async {
     try {

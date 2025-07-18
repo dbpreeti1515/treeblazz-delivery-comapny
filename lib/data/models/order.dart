@@ -35,18 +35,20 @@ class Orders {
   final PaymentMode paymentMode;
   final List<SubOrderModel> subOrders;
   final List<OrderItemModel> products;
-  //final List<Product> products;
   final NewOrderStatus status;
-  // final OrderStatus status;
   final double subTotal;
   final double tax;
   final double deliveryCharges;
   final double discount;
   final double total;
   final AddressModel deliveryAddress;
+  final AddressModel pickupAddress;
   final String storeId;
 
-  Orders({
+  // New field
+  final String userId;      // New field
+
+  Orders( {
     required this.id,
     required this.date,
     required this.time,
@@ -60,7 +62,10 @@ class Orders {
     required this.total,
     required this.deliveryAddress,
     required this.products,
-    required this.storeId
+    required this.storeId,
+    required this.pickupAddress,
+    // Added to constructor
+    required this.userId,       // Added to constructor
   });
 }
 
