@@ -7,11 +7,11 @@ import 'vechicle_info_model.dart';
 // Define the Role enum
 
 class DriverModel {
-  final String? id;
+  final String? driverId;
   final String? userName;
-  final String? name;
+  String? name;
   final String? email;
-  final String? phoneNumber;
+  String? phoneNumber;
   String? profilePicture;
   final AddressModel? address;
   final double? latitude;
@@ -19,16 +19,16 @@ class DriverModel {
   final List<VehicleInfoModel>? vehicleInfoModel;
   final List<DriverDeliveryHistory>? deliveryHistory;
   final double? averageRating;
-  final Order? assignedOrders;
+  final bool? assignedOrders; // ✅ Changed from enum to bool
   final bool? status;
   final DateTime? createdAt;
   final DateTime? updatedAt;
   final String? companyId;
   String? document;
-  final Role? role; // Add the role field
+  final Role? role;
 
   DriverModel({
-    this.id,
+    this.driverId,
     this.userName,
     this.name,
     this.email,
@@ -40,19 +40,18 @@ class DriverModel {
     this.vehicleInfoModel,
     this.deliveryHistory,
     this.averageRating,
-    this.assignedOrders,
+    this.assignedOrders, // ✅ changed type here too
     this.status,
     this.createdAt,
     this.updatedAt,
     this.companyId,
     this.document,
-    this.role, // Add role to the constructor
+    this.role,
   });
 
-  // Update the factory method to handle the new 'role' field
   factory DriverModel.fromJson(Map<String, dynamic> json) {
     return DriverModel(
-      id: json['id'] as String?,
+      driverId: json['id'] as String?,
       userName: json['userName'] as String?,
       name: json['name'] as String?,
       email: json['email'] as String?,
@@ -69,46 +68,41 @@ class DriverModel {
           : null,
       vehicleInfoModel: json['vehicleInfoModel'] != null
           ? (json['vehicleInfoModel'] as List)
-              .map((e) => VehicleInfoModel.fromJson(e as Map<String, dynamic>))
-              .toList()
+          .map((e) => VehicleInfoModel.fromJson(e as Map<String, dynamic>))
+          .toList()
           : null,
       deliveryHistory: json['deliveryHistory'] != null
           ? (json['deliveryHistory'] as List)
-              .map((e) =>
-                  DriverDeliveryHistory.fromJson(e as Map<String, dynamic>))
-              .toList()
+          .map((e) => DriverDeliveryHistory.fromJson(e))
+          .toList()
           : null,
       averageRating: json['averageRating'] != null
           ? (json['averageRating'] as num).toDouble()
           : null,
-      assignedOrders: json['assignedOrders'] != null
-          ? Order.values.firstWhere((e) =>
-              e.toString() == 'Order.' + (json['assignedOrders'] as String))
-          : null,
+      assignedOrders: json['assignedOrders'] as bool?, // ✅ boolean now
       status: json['status'] as bool?,
       createdAt: json['createdAt'] != null
           ? (json['createdAt'] is Timestamp
-              ? (json['createdAt'] as Timestamp).toDate()
-              : DateTime.tryParse(json['createdAt'].toString()))
+          ? (json['createdAt'] as Timestamp).toDate()
+          : DateTime.tryParse(json['createdAt'].toString()))
           : null,
       updatedAt: json['updatedAt'] != null
           ? (json['updatedAt'] is Timestamp
-              ? (json['updatedAt'] as Timestamp).toDate()
-              : DateTime.tryParse(json['updatedAt'].toString()))
+          ? (json['updatedAt'] as Timestamp).toDate()
+          : DateTime.tryParse(json['updatedAt'].toString()))
           : null,
       companyId: json['companyId'] as String?,
       document: json['document'] as String?,
       role: json['role'] != null
           ? Role.values.firstWhere(
               (e) => e.toString() == 'Role.' + (json['role'] as String))
-          : null, // Handling the 'role' field
+          : null,
     );
   }
 
-  // Update toJson method to include the role field
   Map<String, dynamic> toJson() {
     return {
-      'id': id,
+      'driverId': driverId,
       'userName': userName,
       'name': name,
       'email': email,
@@ -120,21 +114,19 @@ class DriverModel {
       'vehicleInfoModel': vehicleInfoModel?.map((e) => e.toJson()).toList(),
       'deliveryHistory': deliveryHistory?.map((e) => e.toJson()).toList(),
       'averageRating': averageRating,
-      'assignedOrders': assignedOrders?.toString().split('.').last,
+      'assignedOrders': assignedOrders, // ✅ now boolean
       'status': status,
       'createdAt': createdAt != null ? Timestamp.fromDate(createdAt!) : null,
       'updatedAt': updatedAt != null ? Timestamp.fromDate(updatedAt!) : null,
       'companyId': companyId,
       'document': document,
-      'role':
-          role?.toString().split('.').last, // Convert the role enum to string
+      'role': role?.toString().split('.').last,
     };
   }
 
-  // Static method to return an empty driver model with default values
   static DriverModel empty() {
     return DriverModel(
-      id: '',
+      driverId: '',
       userName: '',
       name: '',
       email: '',
@@ -146,29 +138,28 @@ class DriverModel {
       vehicleInfoModel: [],
       deliveryHistory: [],
       averageRating: 0.0,
-      assignedOrders: Order.ascending,
+      assignedOrders: false, // ✅ updated to boolean
       status: true,
       createdAt: DateTime.now(),
       updatedAt: DateTime.now(),
       companyId: '',
       document: '',
-      role: Role.driver, // Default role to 'user'
+      role: Role.driver,
     );
   }
 
-  // Factory method to create a DriverModel instance from Firestore snapshot
   factory DriverModel.fromSnapshot(DocumentSnapshot doc) {
     final data = doc.data() as Map<String, dynamic>;
 
     return DriverModel(
-      id: doc.id,
+      driverId: doc.id,
       userName: data['userName'],
       name: data['name'],
       email: data['email'],
       phoneNumber: data['phoneNumber'],
       profilePicture: data['profilePicture'],
       address: data['address'] != null
-          ? AddressModel.fromJson(data['address'] as Map<String, dynamic>)
+          ? AddressModel.fromJson(data['address'])
           : null,
       latitude: data['latitude'] != null
           ? (data['latitude'] as num).toDouble()
@@ -178,39 +169,35 @@ class DriverModel {
           : null,
       vehicleInfoModel: data['vehicleInfoModel'] != null
           ? (data['vehicleInfoModel'] as List)
-              .map((e) => VehicleInfoModel.fromJson(e as Map<String, dynamic>))
-              .toList()
+          .map((e) => VehicleInfoModel.fromJson(e))
+          .toList()
           : null,
       deliveryHistory: data['deliveryHistory'] != null
           ? (data['deliveryHistory'] as List)
-              .map((e) =>
-                  DriverDeliveryHistory.fromJson(e as Map<String, dynamic>))
-              .toList()
+          .map((e) => DriverDeliveryHistory.fromJson(e))
+          .toList()
           : null,
       averageRating: data['averageRating'] != null
           ? (data['averageRating'] as num).toDouble()
           : null,
-      assignedOrders: data['assignedOrders'] != null
-          ? Order.values.firstWhere((e) =>
-              e.toString() == 'Order.' + (data['assignedOrders'] as String))
-          : null,
+      assignedOrders: data['assignedOrders'] as bool?, // ✅ boolean now
       status: data['status'] as bool?,
       createdAt: data['createdAt'] != null
           ? (data['createdAt'] is Timestamp
-              ? (data['createdAt'] as Timestamp).toDate()
-              : DateTime.tryParse(data['createdAt'].toString()))
+          ? (data['createdAt'] as Timestamp).toDate()
+          : DateTime.tryParse(data['createdAt'].toString()))
           : null,
       updatedAt: data['updatedAt'] != null
           ? (data['updatedAt'] is Timestamp
-              ? (data['updatedAt'] as Timestamp).toDate()
-              : DateTime.tryParse(data['updatedAt'].toString()))
+          ? (data['updatedAt'] as Timestamp).toDate()
+          : DateTime.tryParse(data['updatedAt'].toString()))
           : null,
       companyId: data['companyId'] as String?,
       document: data['document'] as String?,
       role: data['role'] != null
           ? Role.values.firstWhere(
               (e) => e.toString() == 'Role.' + (data['role'] as String))
-          : null, // Handling 'role' in Firestore data
+          : null,
     );
   }
 }

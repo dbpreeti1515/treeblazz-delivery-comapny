@@ -161,7 +161,7 @@ class AppList {
   static List<DashboardOrder> dashboardOrder = [
     DashboardOrder(
       orderStatus: NewOrderStatus.processed,
-      route: '/newOrder',
+      route: '/onlineDriversScreen',
       title: "Drivers",
       boxColor: AppColor.lightPink,
     ),
@@ -180,7 +180,7 @@ class AppList {
     DashboardOrder(
       title: "Ready For Delivery/Pickup",
       boxColor: AppColor.hd_lightGreen,
-      orderStatus: NewOrderStatus.shipped,
+      orderStatus: NewOrderStatus.driverAssigned,
       route: '/readyForPickupOrder',
     ),
     DashboardOrder(

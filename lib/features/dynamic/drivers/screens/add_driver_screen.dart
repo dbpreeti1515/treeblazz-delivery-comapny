@@ -133,13 +133,13 @@ class AddDriverScreen extends StatelessWidget {
                                 Utils.fieldFocusChange(
                                     context,
                                     controller.emailNode,
-                                    controller.streetAdressNode);
+                                    controller.streetAddressNode);
                               },
                             ),
                             MyTextFeild(
                               controller: controller.streetAddressController,
                               headingText: "Street Address",
-                              focusNode: controller.streetAdressNode,
+                              focusNode: controller.streetAddressNode,
                               prefixIcon: Iconsax.location_copy,
                               validator: Validator().nullValidator,
                               onChanged: (value) {
@@ -149,7 +149,7 @@ class AddDriverScreen extends StatelessWidget {
                               onSubmit: (p0) {
                                 Utils.fieldFocusChange(
                                     context,
-                                    controller.streetAdressNode,
+                                    controller.streetAddressNode,
                                     controller.cityNode);
                               },
                             ),

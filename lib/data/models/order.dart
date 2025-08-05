@@ -30,6 +30,7 @@ import 'products.dart';
 
 class Orders {
   final String id;
+  final String headOrderId;
   final String date;
   final String time;
   final PaymentMode paymentMode;
@@ -44,12 +45,15 @@ class Orders {
   final AddressModel deliveryAddress;
   final AddressModel pickupAddress;
   final String storeId;
+  final String assignedDriver;
 
   // New field
   final String userId;      // New field
 
-  Orders( {
+  Orders(   {
     required this.id,
+    required this.headOrderId,
+    required this.assignedDriver,
     required this.date,
     required this.time,
     required this.paymentMode,

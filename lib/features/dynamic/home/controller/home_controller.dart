@@ -6,7 +6,7 @@ import 'package:tb_company/features/dynamic/orders/repositories/order_repository
 import '../../../../data/models/driver_model.dart';
 import '../../../../data/models/order.dart';
 import '../../../../data/models/order_model.dart';
-import '../../drivers/driver_repository/driver_repository.dart';
+import '../../../../data/repositories/driver_repository.dart';
 import '../../orders/controllers/order_controller.dart';
 
 class HomeController extends GetxController {
@@ -23,6 +23,7 @@ class HomeController extends GetxController {
     super.onInit();
     isLoading.value = true;
     drivers.value = await driverRepo.fetchDrivers();
+    orderController.loadOrders();
 
 
     //orders.value = await orderRepository.fetchOrders();

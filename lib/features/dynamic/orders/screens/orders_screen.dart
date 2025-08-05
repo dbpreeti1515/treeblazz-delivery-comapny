@@ -44,18 +44,20 @@ class OrderScreen extends StatelessWidget {
                   await Future.delayed(const Duration(seconds: 1));
                   orderController.refreshOrders();
                 },
-
                 child: Obx(
                   () {
 
-                  orderController.filteredOrders.forEach((order)=>print("Filtered Orders status:------%% ${order.status}"));
+                    print('Orders length:== ${orderController.filteredOrders.length}');
+
                     final orders = orderController.filteredOrders
                         .where((order) =>
-                    order.status == NewOrderStatus.packed ||
-                        order.status == NewOrderStatus.outForDelivery ||
-                        order.status == NewOrderStatus.delivered)
+                            order.status == NewOrderStatus.packed ||
+                            order.status == NewOrderStatus.driverAssigned ||
+                            order.status == NewOrderStatus.outForDelivery ||
+                            order.status == NewOrderStatus.delivered)
                         .toList();
-                   orders.forEach((order)=>print("Orders status:------@@@ ${order.status}"));
+                    print('Orders length: ${orders.length}');
+
                     if (orders.isEmpty) {
                       return Center(
                         child: Text(
@@ -70,7 +72,6 @@ class OrderScreen extends StatelessWidget {
                     return ListView.builder(
                       itemCount: orders.length,
                       itemBuilder: (context, index) {
-
                         final order = orders[index];
                         return OrdersCard(order: order);
                       },

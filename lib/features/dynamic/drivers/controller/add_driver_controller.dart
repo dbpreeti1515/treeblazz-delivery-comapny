@@ -25,7 +25,7 @@ import '../../../../utils/constant/app_colors.dart';
 import '../../../../utils/constant/app_images.dart';
 import '../../../../utils/constant/enum.dart';
 import '../../../../utils/popups/full_screen_loader.dart';
-import '../driver_repository/driver_repository.dart';
+import '../../../../data/repositories/driver_repository.dart';
 import 'driver_controller.dart';
 
 class AddDriverController extends GetxController {
@@ -59,7 +59,7 @@ class AddDriverController extends GetxController {
   FocusNode nameNode = FocusNode();
   FocusNode phoneNode = FocusNode();
   FocusNode emailNode = FocusNode();
-  FocusNode streetAdressNode = FocusNode();
+  FocusNode streetAddressNode = FocusNode();
   FocusNode stateNode = FocusNode();
   FocusNode cityNode = FocusNode();
   FocusNode zipNode = FocusNode();
@@ -329,7 +329,7 @@ class AddDriverController extends GetxController {
 
       // Build driver model
       final driverModel = DriverModel(
-        id: docRef.id,
+        driverId: docRef.id,
         name: nameController.text.trim(),
         userName: userNameController.text.trim(),
         phoneNumber: phoneController.text.trim(),
@@ -344,7 +344,7 @@ class AddDriverController extends GetxController {
         status: true,
         updatedAt: DateTime.now(),
         createdAt: DateTime.now(),
-        assignedOrders: Order.ascending,
+        assignedOrders: false,
         averageRating: 0,
         document: identityUrl,
         latitude: 0,

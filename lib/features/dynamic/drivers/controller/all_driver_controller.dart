@@ -4,7 +4,7 @@ import 'package:get/get_rx/src/rx_types/rx_types.dart';
 import 'package:get/get_state_manager/src/simple/get_controllers.dart';
 import 'package:tb_company/data/models/driver_model.dart';
 
-import '../driver_repository/driver_repository.dart';
+import '../../../../data/repositories/driver_repository.dart';
 
 class AllDriverController extends GetxController {
   RxList<DriverModel> drivers = RxList<DriverModel>();

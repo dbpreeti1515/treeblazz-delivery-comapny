@@ -28,14 +28,6 @@ class HomeScreen extends StatelessWidget {
     final orderController = Get.put(OrderController());
     final homeController = Get.put(HomeController());
 
-    List myDashNav = [
-      '/onlineDriversScreen',
-      "/newOrder",
-      "/readyForPickupOrder",
-      "/orderOnTheWay",
-      "/deliveredOrders",
-    ];
-
     return Scaffold(
       backgroundColor: AppColor.white,
       appBar: PreferredSize(
@@ -43,7 +35,7 @@ class HomeScreen extends StatelessWidget {
         child: const HomeAppBar(),
       ),
       body: Obx(() {
-        return homeController.isLoading.value
+        return orderController.isLoading.value
             ? const Center(
                 child: CircularProgressIndicator(),
               )
@@ -64,40 +56,49 @@ class HomeScreen extends StatelessWidget {
                     ),
                     SizedBox(height: height * 0.02),
                     Expanded(
-                      child: GridView.builder(
-                        padding: EdgeInsets.zero,
-                        physics: const BouncingScrollPhysics(),
-                        itemCount: AppList.dashboardOrder.length,
-                        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: 2,
-                          crossAxisSpacing: width * 0.04,
-                          mainAxisSpacing: height * 0.015,
-                          childAspectRatio: height * 0.0016,
-                        ),
-                        itemBuilder: (context, index) {
-                          final order = AppList.dashboardOrder[index];
-                          final bool isDriver = index == 0;
-
-                          return orderController.isOrderCountLoading.value
-                              ? const Center(
-                                  child: CircularProgressIndicator(),
-                                )
-                              : HomeDashboardContainers(
-                                  quantity: !isDriver
-                                      ? orderController.getOrderLengthByStatus(
-                                          order.orderStatus)
-                                      : homeController.drivers.length == 0
-                                          ? homeController.drivers.length
-                                          : homeController.drivers.length
-                                              , //(,
-                                  title: order.title,
-                                  boxColor: order.boxColor,
-                                  isNewOrder:
-                                      order.orderStatus == OrderStatus.placed,
-                                  onTap: () => Navigator.of(context)
-                                      .pushNamed(myDashNav[index]),
-                                );
+                      child: RefreshIndicator(
+                        onRefresh: () async {
+                          await Future.delayed(const Duration(seconds: 1));
+                          orderController.loadOrders();
                         },
+                        child: GridView.builder(
+                          shrinkWrap: true,
+                          padding: EdgeInsets.zero,
+                          physics: const AlwaysScrollableScrollPhysics(),
+                          itemCount: AppList.dashboardOrder.length,
+                          gridDelegate:
+                              SliverGridDelegateWithFixedCrossAxisCount(
+                            crossAxisCount: 2,
+                            crossAxisSpacing: width * 0.04,
+                            mainAxisSpacing: height * 0.015,
+                            childAspectRatio: height * 0.0016,
+                          ),
+                          itemBuilder: (context, index) {
+                            final order = AppList.dashboardOrder[index];
+                            final bool isDriver = index == 0;
+
+                            return orderController.isOrderCountLoading.value
+                                ? const Center(
+                                    child: CircularProgressIndicator(),
+                                  )
+                                : HomeDashboardContainers(
+                                    quantity: !isDriver
+                                        ? orderController
+                                            .getOrderLengthByStatus(
+                                                order.orderStatus)
+                                        : homeController.drivers.length == 0
+                                            ? homeController.drivers.length
+                                            : homeController
+                                                .drivers.length, //(,
+                                    title: order.title,
+                                    boxColor: order.boxColor,
+                                    isNewOrder: order.orderStatus ==
+                                        NewOrderStatus.packed,
+                                    onTap: () =>
+                                        context.pushNamedRoute(order.route),
+                                  );
+                          },
+                        ),
                       ),
                     )
                   ],

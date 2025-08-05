@@ -26,7 +26,7 @@ class DriverRepository extends GetxController {
   // Function to store user data in Firestore.
   Future<void> saveDriverRecord(DriverModel user) async {
     try {
-      await _db.collection("Drivers").doc(user.id).set(user.toJson());
+      await _db.collection("Drivers").doc(user.driverId).set(user.toJson());
     } on FirebaseException catch (e) {
       throw AppFirebaseException(e.code).message;
     } on FormatException catch (_) {
@@ -41,11 +41,13 @@ class DriverRepository extends GetxController {
   // Function to fetch store data based on id,
   Future<DriverModel> fetchDriverDetailsId(String id) async {
     try {
-      final documentSnapshot = await _db
+      final querySnapshot = await _db
           .collection("Drivers")
-          .doc(id)
+          .where('driverId', isEqualTo: id)
           .get();
-      if (documentSnapshot.exists) {
+
+      if (querySnapshot.docs.isNotEmpty) {
+        final documentSnapshot = querySnapshot.docs.first;
         return DriverModel.fromSnapshot(documentSnapshot);
       } else {
         return DriverModel.empty();
@@ -56,10 +58,11 @@ class DriverRepository extends GetxController {
       throw const FormatExceptionHandler();
     } on PlatformException catch (e) {
       throw PlatformExceptionHandler(e.code).message;
-    } catch (e,stackTrace) {
-      throw 'Something wen wrong. Please try again and $stackTrace';
+    } catch (e, stackTrace) {
+      throw 'Something went wrong. Please try again. $stackTrace';
     }
   }
+
   Future<List<DriverModel>> fetchDrivers() async {
     try {
        final companyId = AuthRepository.instance.authUser!.uid;
@@ -177,7 +180,7 @@ class DriverRepository extends GetxController {
       print(driver.toJson());
       await _db
           .collection("Drivers")
-          .doc(driver.id)
+          .doc(driver.driverId)
           .update(driver.toJson());
     } on FirebaseException catch (e) {
       throw AppFirebaseException(e.code).message;

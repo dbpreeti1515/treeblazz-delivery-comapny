@@ -4,7 +4,7 @@ import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_state_manager/src/simple/get_controllers.dart';
 import 'package:tb_company/features/dynamic/drivers/controller/driver_controller.dart';
-import 'package:tb_company/features/dynamic/drivers/driver_repository/driver_repository.dart';
+import 'package:tb_company/data/repositories/driver_repository.dart';
 
 import '../../../../controllers/file_picker_controller.dart';
 import '../../../../controllers/network_controller.dart';
@@ -158,7 +158,7 @@ class EditDriverController extends GetxController {
 
       // Update User Image Record
       Map<String, dynamic> data = {"profilePicture": imageUrl};
-      await driverRepository.updateSingleField(driver.value.id, data);
+      await driverRepository.updateSingleField(driver.value.driverId, data);
       driver.value.profilePicture = imageUrl;
       DriverProfileCard driverProfileCard = DriverProfileCard(
         driver: driver,
@@ -238,7 +238,7 @@ class EditDriverController extends GetxController {
 
       // Update Firestore product document
       await driverRepository.updateSingleField(
-        driver.value.id,
+        driver.value.driverId,
         data,
       );
 
@@ -341,7 +341,7 @@ class EditDriverController extends GetxController {
       }
 
       final driverModel = DriverModel(
-        id: driver.value.id,
+        driverId: driver.value.driverId,
         name: nameController.text.trim(),
         phoneNumber: phoneController.text.trim(),
         email: emailController.text.trim(),

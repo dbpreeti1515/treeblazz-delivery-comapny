@@ -7,7 +7,7 @@ import '../../../../controllers/network_controller.dart';
 
 import '../../../../utils/comman/app_snackbar.dart';
 import '../../../../utils/constant/app_text.dart';
-import '../driver_repository/driver_repository.dart';
+import '../../../../data/repositories/driver_repository.dart';
 
 class DriverController extends GetxController{
   static DriverController get instance => Get.find();

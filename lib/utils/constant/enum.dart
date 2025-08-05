@@ -15,6 +15,7 @@ enum NewOrderStatus {
   packed,
   shipped,
   outForDelivery,
+  driverAssigned,
   delivered,
   cancelledByUser,
   cancelledBySeller,

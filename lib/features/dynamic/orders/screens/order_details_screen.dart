@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:get_storage/get_storage.dart';
 import 'package:tb_company/data/models/order.dart';
 import 'package:tb_company/features/dynamic/orders/widgets/order_details_billing_card_widget.dart';
 import 'package:tb_company/features/dynamic/drivers/screens/drivers_screen.dart';
@@ -33,6 +34,7 @@ class OrderDetailsScreen extends StatelessWidget {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
     final orderDetailsController = Get.put(OrderDetailsController(order: order));
+
 
 
     return Scaffold(
@@ -131,12 +133,23 @@ class OrderDetailsScreen extends StatelessWidget {
                 SizedBox(height: height * 0.02),
                 OrderDetailsBillingCard(order: order),
                 SizedBox(height: height * 0.02),
-                // -- Order Driver Details
-                buildHeading(context, "Driver Details"),
-                SizedBox(height: height * 0.01),
-                DriverProfileCard(
-                  driver: DriverModel.empty().obs,
-                ),
+                Obx((){
+                  return orderDetailsController.driver.value.driverId!=null&&
+                      orderDetailsController.driver.value.driverId!=''
+                  ?
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    children: [
+                      buildHeading(context, "Driver Details"),
+                      SizedBox(height: height * 0.01),
+                      DriverProfileCard(
+                        driver: orderDetailsController.driver,
+                      ),
+                    ],
+                  ):SizedBox();
+                }),
+
                 SizedBox(height: height * 0.02),
                 // -- Order Tracking Button
                 CustomButton(

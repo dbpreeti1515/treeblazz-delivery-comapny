@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:tb_company/features/dynamic/drivers/driver_repository/driver_repository.dart';
+import 'package:tb_company/data/repositories/driver_repository.dart';
 import 'package:tb_company/features/dynamic/drivers/screens/drivers_screen.dart';
 import 'package:tb_company/utils/comman/my_appbar.dart';
 

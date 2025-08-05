@@ -73,7 +73,7 @@ class OrderRepository extends GetxController {
       await result.reference.delete();
       await _db.collection("Users").doc(userId).update({
         "ordersId": FieldValue.arrayRemove(
-            result.data()!['orderId'].map((e) => e.id).toList())
+            result.data()!['orderId'].map((e) => e.driverId).toList())
       });
     } on FirebaseException catch (e) {
       throw AppFirebaseException(e.code).message;
