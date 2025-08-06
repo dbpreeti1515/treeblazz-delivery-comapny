@@ -48,7 +48,6 @@ class OrderController extends GetxController {
     // _filteredOrders.assignAll(_dummyOrders);
   }
 
-
   //* Variables
   final RxList<Orders> _dummyOrders = <Orders>[].obs;
   final RxList<OrderModel> _orders = <OrderModel>[].obs;
@@ -62,13 +61,12 @@ class OrderController extends GetxController {
         .get();
 
     print(result.docs);
-    drivers.value = result.docs.map((e) => DriverModel.fromSnapshot(e)).toList();
-
-
+    drivers.value =
+        result.docs.map((e) => DriverModel.fromSnapshot(e)).toList();
   }
+
   final RxList<Orders> _filteredOrders = <Orders>[].obs;
   RxList<SubOrderModel> subOrders = <SubOrderModel>[].obs;
-
 
   //* Getters
   List<Orders> get filteredOrders => _filteredOrders;
@@ -101,14 +99,11 @@ class OrderController extends GetxController {
   List<Orders> filterOrdersByStatus(NewOrderStatus status) {
     isOrderCountLoading.value = true;
 
+    print(
+        'filtered orders%%%%%%%%%%%%%: ${drivers.map((driver) => driver.driverId)}');
 
-    print('filtered orders%%%%%%%%%%%%%: ${drivers.map((driver)=>driver.driverId)}');
-
-
-
-
-    print('All orders assigned driver: ${_filteredOrders.map((order) => order.assignedDriver).join(',')}');
-
+    print(
+        'All orders assigned driver: ${_filteredOrders.map((order) => order.assignedDriver).join(',')}');
 
     final filteredOrders;
     if (status != NewOrderStatus.packed) {
@@ -116,7 +111,7 @@ class OrderController extends GetxController {
           .where((order) =>
               order.status != null &&
               order.status == status &&
-             drivers
+              drivers
                   .where((driver) => driver.driverId == order.assignedDriver)
                   .isNotEmpty)
           .toList();
@@ -132,9 +127,7 @@ class OrderController extends GetxController {
   }
 
   // Function to calculate the length of orders with a specific status
-  int getOrderLengthByStatus(NewOrderStatus status
-      ) {
-
+  int getOrderLengthByStatus(NewOrderStatus status) {
     return filterOrdersByStatus(status).length;
   }
 
@@ -163,7 +156,6 @@ class OrderController extends GetxController {
           filteredProducts
               .addAll(subOrder.items.where((e) => e.product != null).toList());
           statusHistory.addAll(subOrder.statusHistory);
-
 
           // Calculate totals
           double subTotal = filteredProducts.fold(
@@ -214,7 +206,8 @@ class OrderController extends GetxController {
 
       // Assign to filtered orders as well
       _filteredOrders.assignAll(dynamicOrders);
-      print('here is all order status ${_dummyOrders.map((order)=>order.status)}');
+      print(
+          'here is all order status ${_dummyOrders.map((order) => order.status)}');
 
       isLoading.value = false;
     } catch (e, stackTrace) {
@@ -453,6 +446,4 @@ class OrderController extends GetxController {
       FullScreenLoader.stopLoading();
     }
   }
-
-
 }

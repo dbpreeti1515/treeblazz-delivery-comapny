@@ -6,6 +6,12 @@ import 'vechicle_info_model.dart';
 
 // Define the Role enum
 
+import 'package:cloud_firestore/cloud_firestore.dart';
+import '../../utils/constant/enum.dart';
+import 'address_model.dart';
+import 'driver_delivery_history_model.dart';
+import 'vechicle_info_model.dart';
+
 class DriverModel {
   final String? driverId;
   final String? userName;
@@ -19,7 +25,7 @@ class DriverModel {
   final List<VehicleInfoModel>? vehicleInfoModel;
   final List<DriverDeliveryHistory>? deliveryHistory;
   final double? averageRating;
-  final bool? assignedOrders; // ✅ Changed from enum to bool
+  final bool? assignedOrders;
   final bool? status;
   final DateTime? createdAt;
   final DateTime? updatedAt;
@@ -40,7 +46,7 @@ class DriverModel {
     this.vehicleInfoModel,
     this.deliveryHistory,
     this.averageRating,
-    this.assignedOrders, // ✅ changed type here too
+    this.assignedOrders,
     this.status,
     this.createdAt,
     this.updatedAt,
@@ -51,7 +57,7 @@ class DriverModel {
 
   factory DriverModel.fromJson(Map<String, dynamic> json) {
     return DriverModel(
-      driverId: json['id'] as String?,
+      driverId: json['driverId'] as String?,
       userName: json['userName'] as String?,
       name: json['name'] as String?,
       email: json['email'] as String?,
@@ -79,7 +85,7 @@ class DriverModel {
       averageRating: json['averageRating'] != null
           ? (json['averageRating'] as num).toDouble()
           : null,
-      assignedOrders: json['assignedOrders'] as bool?, // ✅ boolean now
+      assignedOrders: json['assignedOrders'] as bool?,
       status: json['status'] as bool?,
       createdAt: json['createdAt'] != null
           ? (json['createdAt'] is Timestamp
@@ -114,7 +120,7 @@ class DriverModel {
       'vehicleInfoModel': vehicleInfoModel?.map((e) => e.toJson()).toList(),
       'deliveryHistory': deliveryHistory?.map((e) => e.toJson()).toList(),
       'averageRating': averageRating,
-      'assignedOrders': assignedOrders, // ✅ now boolean
+      'assignedOrders': assignedOrders,
       'status': status,
       'createdAt': createdAt != null ? Timestamp.fromDate(createdAt!) : null,
       'updatedAt': updatedAt != null ? Timestamp.fromDate(updatedAt!) : null,
@@ -138,7 +144,7 @@ class DriverModel {
       vehicleInfoModel: [],
       deliveryHistory: [],
       averageRating: 0.0,
-      assignedOrders: false, // ✅ updated to boolean
+      assignedOrders: false,
       status: true,
       createdAt: DateTime.now(),
       updatedAt: DateTime.now(),
@@ -152,7 +158,7 @@ class DriverModel {
     final data = doc.data() as Map<String, dynamic>;
 
     return DriverModel(
-      driverId: doc.id,
+      driverId: data['driverId'], // ✅ get from document field, not doc.id
       userName: data['userName'],
       name: data['name'],
       email: data['email'],
@@ -180,7 +186,7 @@ class DriverModel {
       averageRating: data['averageRating'] != null
           ? (data['averageRating'] as num).toDouble()
           : null,
-      assignedOrders: data['assignedOrders'] as bool?, // ✅ boolean now
+      assignedOrders: data['assignedOrders'] as bool?,
       status: data['status'] as bool?,
       createdAt: data['createdAt'] != null
           ? (data['createdAt'] is Timestamp
@@ -201,3 +207,4 @@ class DriverModel {
     );
   }
 }
+

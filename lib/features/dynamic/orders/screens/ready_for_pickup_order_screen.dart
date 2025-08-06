@@ -18,7 +18,6 @@ class ReadyForPickupOrderScreen extends StatelessWidget {
     final width = MediaQuery.sizeOf(context).width;
     final orderController = OrderController.instance;
 
-
     return Scaffold(
       appBar: const MyAppBar(text: "Ready For Delivery/Pickup"),
       body: Padding(
@@ -26,18 +25,24 @@ class ReadyForPickupOrderScreen extends StatelessWidget {
           vertical: height * 0.01,
           horizontal: width * 0.045,
         ),
-        child: Obx((){
+        child: Obx(() {
           final orderReadyForPickup = orderController.filteredOrders
-              .where((order) => order.status == NewOrderStatus.outForDelivery)
+              .where((order) =>
+                  order.status == NewOrderStatus.driverAssigned &&
+                  orderController.drivers
+                      .where(
+                          (driver) => driver.driverId == order.assignedDriver)
+                      .isNotEmpty)
               .toList();
+
           if (orderReadyForPickup.isEmpty) {
             return Center(
                 child: MyTextPoppines(
-                  text: "No Order found ..!",
-                  fontSize: width * 0.035,
-                  color: AppColor.redColor,
-                  fontWeight: FontWeight.w500,
-                ));
+              text: "No Order found ..!",
+              fontSize: width * 0.035,
+              color: AppColor.redColor,
+              fontWeight: FontWeight.w500,
+            ));
           }
           return ListView.builder(
             itemCount: orderReadyForPickup.length,

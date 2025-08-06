@@ -80,10 +80,7 @@ class DriverRepository extends GetxController {
     } on PlatformException catch (e) {
       throw PlatformExceptionHandler(e.code).message;
     } catch (e,stackTrace) {
-      // Handle error gracefully
-      // You can log the error or show a message to the user
-      // For example, you can use a logging package or print the error
-      // print('Error: $e');
+
       print('Stack trace: $stackTrace');
       // rethrow;
       print (e);
