@@ -5,20 +5,10 @@ import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:tb_company/controllers/network_controller.dart';
 import 'package:tb_company/data/repositories/auth_repository.dart';
-import 'package:tb_company/features/dynamic/orders/screens/order_details_screen.dart';
-import 'package:tb_company/features/dynamic/drivers/screens/add_driver_screen.dart';
-import 'package:tb_company/features/dynamic/drivers/screens/edit_driver_screen.dart';
-import 'package:tb_company/features/dynamic/orders/controllers/order_controller.dart';
-import 'package:tb_company/features/dynamic/orders/controllers/product_controller.dart';
-import 'package:tb_company/features/dynamic/orders/screens/orders_screen.dart';
-import 'package:tb_company/features/static/navigation%20menu/controller/navigation_menu_controller.dart';
-import 'package:tb_company/features/static/navigation%20menu/view/app_navigation_menu.dart';
 import 'package:tb_company/features/static/splash/screens/splash_intro_screen.dart';
 import 'package:tb_company/firebase_options.dart';
 import 'package:tb_company/utils/constant/app_colors.dart';
 import 'package:tb_company/utils/routing/router.dart';
-
-import 'features/dynamic/drivers/screens/drivers_screen.dart';
 
 void main() async {
   /// -- Widget binding
@@ -32,7 +22,7 @@ void main() async {
       .then(
     (FirebaseApp value) => Get.put(AuthRepository()),
   );
-  SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
+  SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
     statusBarColor: Colors.grey, // ✅ Set desired background color
     statusBarIconBrightness: Brightness.dark, // ✅ For dark icons
   ));
