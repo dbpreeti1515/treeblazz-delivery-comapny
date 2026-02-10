@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:tb_company/features/dynamic/auth/view/screen/otp_screen.dart';
 import 'package:tb_company/controllers/network_controller.dart';
 import 'package:tb_company/data/models/deliveryCompanyModel.dart';
 import 'package:tb_company/data/repositories/auth_repository.dart';
 import 'package:tb_company/data/repositories/delivery_company_repository.dart';
-import 'package:tb_company/features/dynamic/auth/view/screen/verify_email_screen.dart';
+
 import 'package:tb_company/utils/comman/app_snackbar.dart';
 import 'package:tb_company/utils/constant/app_images.dart';
 import 'package:tb_company/utils/popups/full_screen_loader.dart';
@@ -23,7 +25,7 @@ class SignupController extends GetxController {
   TextEditingController passwordController = TextEditingController();
   TextEditingController confrimPasswordController = TextEditingController();
   TextEditingController addressController = TextEditingController();
-  final signUpFormKey = GlobalKey<FormState>();
+
   FocusNode nameNode = FocusNode();
   FocusNode phoneNode = FocusNode();
   FocusNode emailNode = FocusNode();
@@ -38,7 +40,8 @@ class SignupController extends GetxController {
   void onTNCTapped() => _isTNCAccepted.value = !_isTNCAccepted.value;
 
   // SIGNUP
-  Future<void> onSignUp(BuildContext context) async {
+  Future<void> onSignUp(
+      BuildContext context, GlobalKey<FormState> formKey) async {
     try {
       // Start Loading
       FullScreenLoader.openLoadingDialog(
@@ -59,7 +62,7 @@ class SignupController extends GetxController {
       }
 
       // Form Validation
-      if (!signUpFormKey.currentState!.validate()) {
+      if (!formKey.currentState!.validate()) {
         // Remove Loader
         FullScreenLoader.stopLoading();
         return;
@@ -78,20 +81,27 @@ class SignupController extends GetxController {
       }
 
       // Register user in the Firebase Authentication & Save user data in the Firebase
-      final userCredential = await AuthRepository.instance
-          .registerWithEmailAndPassword(
+      final userCredential =
+          await AuthRepository.instance.registerWithEmailAndPassword(
         emailController.text.trim(),
         passwordController.text.trim(),
       );
 
+      // Format phone number to E.164
+      String phoneNumber = phoneController.text.trim();
+      if (!phoneNumber.startsWith('+')) {
+        // Default to India (+91) if no country code is provided
+        // In a production app, use a country code picker
+        phoneNumber = '+91$phoneNumber';
+      }
 
       print('auth user id: ${userCredential.user!.uid}');
       // Save Authenticated user data in the Firebase Firestore
       final newUser = DeliveryCompanyModel(
         id: userCredential.user!.uid,
-       userName: Utils.capitalizeEachWord(nameController.text.trim()),
+        userName: Utils.capitalizeEachWord(nameController.text.trim()),
         email: emailController.text.trim(),
-        phone: phoneController.text.trim(),
+        phone: phoneNumber, // Use formatted phone number
         profilePicture: '',
         status: true,
         role: Role.deliveryCompany,
@@ -108,16 +118,33 @@ class SignupController extends GetxController {
       print('User data saved successfully');
 
       // Remove Loader
-      FullScreenLoader.stopLoading();
+      // FullScreenLoader.stopLoading(); // Don't stop loading here, wait for code sent
 
-      // Show Success Message
-      // MySnackBar.showSuccess(
-      //   title: 'Congratulations',
-      //   message: 'Your account has been created! Verify email to continue.',
-      // );
+      // Initiate Phone Verification
+      await FirebaseAuth.instance.verifyPhoneNumber(
+        phoneNumber: phoneNumber, // Use formatted phone number
+        verificationCompleted: (PhoneAuthCredential credential) {},
+        verificationFailed: (FirebaseAuthException e) {
+          FullScreenLoader.stopLoading();
+          MySnackBar.showError(
+              title: "Phone Verification Failed",
+              message: e.message ?? "Unknown error");
+        },
+        codeSent: (String verificationId, int? resendToken) {
+          FullScreenLoader.stopLoading();
+          Get.toNamed(
+            OtpScreen.routeName,
+            arguments: {
+              'phone': phoneNumber, // Pass formatted number
+              'verificationId': verificationId,
+            },
+          );
+        },
+        codeAutoRetrievalTimeout: (String verificationId) {},
+      );
 
-      // Move to Verify Email Screen
-      Get.to(() => VerifyEmailScreen(email: emailController.text.trim()));
+      // Commented out original direct navigation
+      // Get.to(() => VerifyEmailScreen(email: emailController.text.trim()));
     } catch (e) {
       // Remove Loader
 

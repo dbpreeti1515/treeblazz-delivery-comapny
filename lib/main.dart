@@ -1,3 +1,4 @@
+import 'package:firebase_app_check/firebase_app_check.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -10,30 +11,62 @@ import 'package:tb_company/firebase_options.dart';
 import 'package:tb_company/utils/constant/app_colors.dart';
 import 'package:tb_company/utils/routing/router.dart';
 
+// Add this import for kDebugMode
+import 'package:flutter/foundation.dart';
+
 void main() async {
-  /// -- Widget binding
   WidgetsFlutterBinding.ensureInitialized();
 
-  /// -- GetX Local Storage
+  /// Local storage
   await GetStorage.init();
 
-  /// -- Initialize Firebase & Autheantication Repository
-  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform)
-      .then(
-    (FirebaseApp value) => Get.put(AuthRepository()),
+  /// ROBUST FIREBASE INITIALIZATION
+  /// We wrap this in a try-catch to handle the "Duplicate App" race condition.
+  try {
+    await Firebase.initializeApp(
+      options: DefaultFirebaseOptions.currentPlatform,
+    );
+  } catch (e) {
+    // If the error is "duplicate-app", it means Firebase is already running (native auto-init).
+    // We can safely ignore this error and proceed.
+    if (e.toString().contains('duplicate-app')) {
+      debugPrint("Firebase was already initialized natively. Proceeding...");
+    } else {
+      // If it's a different error, we want to know about it.
+      rethrow;
+    }
+  }
+
+  /// Activate App Check
+  // Now we are 100% sure Firebase is initialized, so we can run this safely.
+  await FirebaseAppCheck.instance.activate(
+    androidProvider: kDebugMode
+        ? AndroidProvider.debug
+        : AndroidProvider.playIntegrity,
+    appleProvider: kDebugMode
+        ? AppleProvider.debug
+        : AppleProvider.appAttest,
   );
-  SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
-    statusBarColor: Colors.grey, // ✅ Set desired background color
-    statusBarIconBrightness: Brightness.dark, // ✅ For dark icons
-  ));
+
+  /// UI Settings
+  SystemChrome.setSystemUIOverlayStyle(
+    const SystemUiOverlayStyle(
+      statusBarColor: Colors.grey,
+      statusBarIconBrightness: Brightness.dark,
+    ),
+  );
+
   await SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,
     DeviceOrientation.portraitDown,
   ]);
 
-  /// -- Our App Starts From Here.
+  /// Inject Auth Repository
+  Get.put(AuthRepository());
+
   runApp(const MyApp());
 }
+
 
 final navigatorKey = GlobalKey<NavigatorState>();
 

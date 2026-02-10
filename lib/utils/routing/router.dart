@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:tb_company/features/dynamic/auth/view/screen/signin_screen.dart';
 import 'package:tb_company/features/dynamic/auth/view/screen/signup_screen.dart';
+import 'package:tb_company/features/dynamic/auth/view/screen/otp_screen.dart';
 import 'package:tb_company/features/dynamic/drivers/screens/all_drivers.dart';
 import 'package:tb_company/features/dynamic/orders/screens/delivered_order_screen.dart';
 import 'package:tb_company/features/dynamic/orders/screens/new_order_screen.dart';
@@ -33,6 +34,12 @@ Route<dynamic> generateRoute(RouteSettings routeSettings) {
       return MaterialPageRoute(
         settings: routeSettings,
         builder: (_) => const NavigationMenu(),
+      );
+
+    case OtpScreen.routeName:
+      return MaterialPageRoute(
+        settings: routeSettings,
+        builder: (_) => const OtpScreen(),
       );
 
     case EditProfileScreen.routeName:

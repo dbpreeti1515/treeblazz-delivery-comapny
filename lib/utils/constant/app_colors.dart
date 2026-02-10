@@ -6,8 +6,8 @@ import 'package:tb_company/utils/constant/enum.dart';
 class AppColor {
   //static const rColor = Color(0xFF);
   // static const greyColor = Color(0xFFA3A3A3);
-
-  static const redColor = Color(0xFFC90921);
+  // static const redColor = Color(0xFFC90921);
+  static const redColor = Color(0xFFF40911);
   static const greyColor = Color(0xFFA3A3A3);
   static const lightBlue = Color(0xFFF2F5F9);
   static const lightBlueBg = Color(0xFFF7F9FC);

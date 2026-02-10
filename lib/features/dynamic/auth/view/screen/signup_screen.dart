@@ -17,9 +17,16 @@ import '../widgets/custom_checkbox_widget.dart';
 import '../widgets/login_with_socail_widget.dart';
 import '../widgets/signinup_heading_widget.dart';
 
-class SignUpScreen extends StatelessWidget {
+class SignUpScreen extends StatefulWidget {
   static const String routeName = '/signup';
   const SignUpScreen({super.key});
+
+  @override
+  State<SignUpScreen> createState() => _SignUpScreenState();
+}
+
+class _SignUpScreenState extends State<SignUpScreen> {
+  final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
 
   @override
   Widget build(BuildContext context) {
@@ -42,7 +49,7 @@ class SignUpScreen extends StatelessWidget {
               SizedBox(height: height * 0.03),
               // -- TextFormFields
               Form(
-                key: signupController.signUpFormKey,
+                key: _formKey,
                 autovalidateMode: AutovalidateMode.disabled,
                 child: Column(
                   children: [
@@ -52,12 +59,11 @@ class SignUpScreen extends StatelessWidget {
                       hintText: "John deo",
                       prefixIcon: Iconsax.user_copy,
                       focusNode: signupController.nameNode,
-                      validator:(value)=> Validator.validateName(value),
+                      validator: (value) => Validator.validateName(value),
                       keyboardType: TextInputType.name,
                       onChanged: (value) {
-                        signupController.signUpFormKey.currentState?.validate();
+                        _formKey.currentState?.validate();
                       },
-
                       onSubmit: (p0) {
                         Utils.fieldFocusChange(
                             context,
@@ -66,23 +72,20 @@ class SignUpScreen extends StatelessWidget {
                       },
                     ),
                     MyTextFeild(
-                      inputFormatters:  [
+                      inputFormatters: [
                         FilteringTextInputFormatter.digitsOnly,
-                        LengthLimitingTextInputFormatter(10)],
-
-
+                        LengthLimitingTextInputFormatter(10)
+                      ],
                       keyboardType: TextInputType.number,
                       controller: signupController.phoneController,
                       headingText: "Phone Number",
                       hintText: "79493**00",
-
                       prefixIcon: Iconsax.call_copy,
                       focusNode: signupController.phoneNode,
                       validator: Validator().validateContactNo,
                       onChanged: (value) {
-                        signupController.signUpFormKey.currentState?.validate();
+                        _formKey.currentState?.validate();
                       },
-
                       onSubmit: (p0) {
                         Utils.fieldFocusChange(
                             context,
@@ -104,7 +107,7 @@ class SignUpScreen extends StatelessWidget {
                             signupController.passwordNode);
                       },
                       onChanged: (value) {
-                        signupController.signUpFormKey.currentState?.validate();
+                        _formKey.currentState?.validate();
                       },
                     ),
                     PasswordTextFeild(
@@ -113,7 +116,6 @@ class SignUpScreen extends StatelessWidget {
                       hintText: "**********",
                       focusNode: signupController.passwordNode,
                       validator: Validator().validatePassword,
-
                       onSubmit: (p0) {
                         Utils.fieldFocusChange(
                             context,
@@ -121,7 +123,7 @@ class SignUpScreen extends StatelessWidget {
                             signupController.confirmPasswordNode);
                       },
                       onChanged: (value) {
-                        signupController.signUpFormKey.currentState?.validate();
+                        _formKey.currentState?.validate();
                       },
                     ),
                     PasswordTextFeild(
@@ -131,7 +133,7 @@ class SignUpScreen extends StatelessWidget {
                       prefixIcon: Iconsax.security_safe_copy,
                       focusNode: signupController.confirmPasswordNode,
                       onChanged: (value) {
-                        signupController.signUpFormKey.currentState?.validate();
+                        _formKey.currentState?.validate();
                       },
                       validator: (value) {
                         return Validator().validateConfirmPassword(
@@ -185,10 +187,10 @@ class SignUpScreen extends StatelessWidget {
                                 )
                               ],
                             ),
-                            recognizer: TapGestureRecognizer()..onTap = () {
-                              Get.toNamed(PrivacyAndPolicyScreen.routeName);
-
-                            },
+                            recognizer: TapGestureRecognizer()
+                              ..onTap = () {
+                                Get.toNamed(PrivacyAndPolicyScreen.routeName);
+                              },
                           ),
                           TextSpan(
                             text: '  and  ',
@@ -219,10 +221,10 @@ class SignUpScreen extends StatelessWidget {
                                 )
                               ],
                             ),
-                            recognizer: TapGestureRecognizer()..onTap = () {
-                              Get.toNamed(TermsAndConditionsScreen.routeName);
-
-                            },
+                            recognizer: TapGestureRecognizer()
+                              ..onTap = () {
+                                Get.toNamed(TermsAndConditionsScreen.routeName);
+                              },
                           ),
                         ],
                       ),
@@ -237,7 +239,7 @@ class SignUpScreen extends StatelessWidget {
                 fontSize: width * 0.045,
                 vspacing: height * 0.02,
                 fontWeight: FontWeight.w600,
-                onTap: () => signupController.onSignUp(context),
+                onTap: () => signupController.onSignUp(context, _formKey),
               ),
               SizedBox(height: height * 0.02),
               // -- Login With Social Options
