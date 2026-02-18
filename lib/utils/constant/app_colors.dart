@@ -45,12 +45,14 @@ class AppColor {
 
   static Map<OrderStatus, Color> statusColors = {
     OrderStatus.placed: black,
-    OrderStatus.accept: Colors.blueAccent,
-    OrderStatus.delivered: green,
-    OrderStatus.cancelled: redColor,
-    OrderStatus.preparing: golden,
-    OrderStatus.readyForPickup: Colors.purple,
-    OrderStatus.pickedUpByDriver: darkBlue,
+    OrderStatus.processed: Colors.blueAccent,
+    OrderStatus.packed: golden,
     OrderStatus.outForDelivery: Colors.teal,
+    OrderStatus.driverAssigned: darkBlue,
+    OrderStatus.delivered: green,
+    OrderStatus.cancelledByUser: redColor,
+    OrderStatus.cancelledBySeller: redColor,
+    OrderStatus.returned: Colors.orange,
+    OrderStatus.refunded: Colors.brown,
   };
 }

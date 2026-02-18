@@ -1,27 +1,19 @@
-
+import 'dart:developer';
 import 'dart:io';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_storage/firebase_storage.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
 import 'package:image_picker/image_picker.dart';
-
 import 'package:tb_company/data/exceptions/firebase_exception.dart';
 import 'package:tb_company/data/exceptions/format_exception.dart';
 import 'package:tb_company/data/exceptions/platform_exception_handler.dart';
 import 'package:tb_company/data/models/driver_model.dart';
-import 'package:tb_company/data/models/deliveryCompanyModel.dart';
 import 'package:tb_company/data/repositories/auth_repository.dart';
-
-
 
 class DriverRepository extends GetxController {
   static DriverRepository get instance => Get.find();
   final _db = FirebaseFirestore.instance;
-
-
-
 
   // Function to store user data in Firestore.
   Future<void> saveDriverRecord(DriverModel user) async {
@@ -65,7 +57,7 @@ class DriverRepository extends GetxController {
 
   Future<List<DriverModel>> fetchDrivers() async {
     try {
-       final companyId = AuthRepository.instance.authUser!.uid;
+      final companyId = AuthRepository.instance.authUser!.uid;
 
       final result = await _db
           .collection("Drivers")
@@ -79,14 +71,14 @@ class DriverRepository extends GetxController {
       throw const FormatExceptionHandler();
     } on PlatformException catch (e) {
       throw PlatformExceptionHandler(e.code).message;
-    } catch (e,stackTrace) {
-
-      print('Stack trace: $stackTrace');
+    } catch (e, stackTrace) {
+      log('Stack trace: $stackTrace');
       // rethrow;
-      print (e);
+      log(e.toString());
       throw 'Something went wrong. Please try again';
     }
   }
+
   Future<bool> isDriverExitsEmail(String email) async {
     try {
       final querySnapshot = await _db
@@ -121,9 +113,10 @@ class DriverRepository extends GetxController {
       throw 'Something wen wrong. Please try again';
     }
   }
+
   Future<void> deleteImage(String imageUrl) async {
     if (imageUrl.isEmpty) {
-      print("No image URL to delete, skipping.");
+      log("No image URL to delete, skipping.");
       return; // No image, nothing to delete
     }
 
@@ -132,7 +125,7 @@ class DriverRepository extends GetxController {
 
       final oIndex = uri.pathSegments.indexOf('o');
       if (oIndex == -1 || oIndex + 1 >= uri.pathSegments.length) {
-        print('Invalid Firebase Storage URL: $imageUrl');
+        log('Invalid Firebase Storage URL: $imageUrl');
         return;
       }
 
@@ -143,21 +136,22 @@ class DriverRepository extends GetxController {
 
       await ref.delete();
 
-      print("Deleted image at $storagePath");
+      log("Deleted image at $storagePath");
     } on FirebaseException catch (e) {
       if (e.code == 'object-not-found') {
         // File doesn't exist - treat as success and continue
-        print("File to delete not found, ignoring error: ${e.message}");
+        log("File to delete not found, ignoring error: ${e.message}");
         return;
       } else {
-        print("FirebaseException deleting image: ${e.message}");
+        log("FirebaseException deleting image: ${e.message}");
         rethrow;
       }
     } catch (e) {
-      print("Failed to delete image: $e");
+      log("Failed to delete image: $e");
       rethrow;
     }
   }
+
   Future<void> updateSingleField(productId, Map<String, dynamic> json) async {
     try {
       await _db.collection("Drivers").doc(productId).update(json);
@@ -171,10 +165,10 @@ class DriverRepository extends GetxController {
       throw 'Something wen wrong. Please try again';
     }
   }
+
   Future<void> updateDriverDetails(DriverModel driver) async {
     try {
-
-      print(driver.toJson());
+      log(driver.toJson().toString());
       await _db
           .collection("Drivers")
           .doc(driver.driverId)
@@ -189,6 +183,4 @@ class DriverRepository extends GetxController {
       throw 'Something wen wrong. Please try again';
     }
   }
-
-
 }

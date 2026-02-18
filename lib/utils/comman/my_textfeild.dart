@@ -20,8 +20,8 @@ class MyTextFeild extends StatelessWidget {
   final String? Function(String?)? validator;
   final ValueChanged<String>? onChanged;
   final bool? zeroPadding;
-  GestureTapCallback? onTap;
-   MyTextFeild({
+  final GestureTapCallback? onTap;
+  const MyTextFeild({
     super.key,
     required this.controller,
     required this.headingText,
@@ -49,14 +49,13 @@ class MyTextFeild extends StatelessWidget {
       borderRadius: BorderRadius.circular(width * 0.02),
       borderSide: BorderSide(
         width: width * 0.002,
-        color: Colors.grey.withOpacity(0.4),
+        color: Colors.grey.withValues(alpha: 0.4),
       ),
     );
 
     return Column(
       children: [
-        if (zeroPadding != true)
-        SizedBox(height: height * 0.025),
+        if (zeroPadding != true) SizedBox(height: height * 0.025),
         TextFormField(
           onTap: onTap,
           readOnly: readOnly ?? false,
@@ -71,7 +70,7 @@ class MyTextFeild extends StatelessWidget {
             suffixIcon: suffixIcon != null
                 ? Icon(
                     suffixIcon ?? Iconsax.direct_right_copy,
-                    color: AppColor.black.withOpacity(0.5),
+                    color: AppColor.black.withValues(alpha: 0.5),
                   )
                 : null,
             alignLabelWithHint: true,
@@ -83,7 +82,7 @@ class MyTextFeild extends StatelessWidget {
             labelText: headingText,
             labelStyle: TextStyle(
               fontSize: width * 0.038,
-              color: AppColor.black.withOpacity(0.6),
+              color: AppColor.black.withValues(alpha: 0.6),
               fontWeight: FontWeight.w500,
             ),
             fillColor: fillColor ?? Colors.transparent,
@@ -107,7 +106,7 @@ class MyTextFeild extends StatelessWidget {
             prefixIcon: maxLines! <= 1
                 ? Icon(
                     prefixIcon ?? Iconsax.direct_right_copy,
-                    color: AppColor.black.withOpacity(0.6),
+                    color: AppColor.black.withValues(alpha: 0.6),
                   )
                 : null,
           ),

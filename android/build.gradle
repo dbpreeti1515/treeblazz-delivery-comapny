@@ -6,9 +6,9 @@ buildscript {
     }
     dependencies {
         classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
-        classpath 'com.android.tools.build:gradle:8.2.1'
+        classpath 'com.android.tools.build:gradle:8.6.1'
         classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
-        classpath 'com.google.gms:google-services:4.3.15'  // Add this line!
+        classpath 'com.google.gms:google-services:4.4.3'
         // If you use Crashlytics, also add:
         // classpath 'com.google.firebase:firebase-crashlytics-gradle:2.9.5'
         // other classpaths...

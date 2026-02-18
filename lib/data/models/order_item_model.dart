@@ -1,4 +1,3 @@
-
 import 'package:tb_company/data/models/shipment_model.dart';
 
 import '../../utils/constant/enum.dart';
@@ -11,14 +10,14 @@ class OrderItemModel {
   final int quantity;
   List<OrderStatusHistory> statusHistory;
   ShipmentModel? shipment;
-  double rating;  // Mutable rating value
+  double rating; // Mutable rating value
 
   OrderItemModel({
     required this.product,
     required this.quantity,
     required this.statusHistory,
     this.shipment,
-    this.rating = 0.0,  // Initialize rating to 0.0
+    this.rating = 0.0, // Initialize rating to 0.0
   });
   OrderItemModel copyWith({
     CartItemProduct? product,
@@ -38,8 +37,8 @@ class OrderItemModel {
 
   bool get isCancelled {
     return statusHistory.any((s) =>
-    s.status == NewOrderStatus.cancelledByUser ||
-        s.status == NewOrderStatus.cancelledBySeller);
+        s.status == OrderStatus.cancelledByUser ||
+        s.status == OrderStatus.cancelledBySeller);
   }
 
   Map<String, dynamic> toJson() {
@@ -66,4 +65,3 @@ class OrderItemModel {
     );
   }
 }
-

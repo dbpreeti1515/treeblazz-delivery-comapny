@@ -39,7 +39,7 @@ class AddDriverController extends GetxController {
   DeliveryCompanyRepository deliveryCompanyRepository =
       Get.put(DeliveryCompanyRepository());
   RxList<VehicleLocalModel> vehiclesList = <VehicleLocalModel>[].obs;
- // RxList<VehicleInfoModel?> vehicleList = <VehicleInfoModel?>[].obs;
+  // RxList<VehicleInfoModel?> vehicleList = <VehicleInfoModel?>[].obs;
 
   RxString selectedVehicle = 'Hero Bike'.obs;
   Rx<FilePickerResult?>? driverIdentityFile = Rx<FilePickerResult?>(null);
@@ -94,8 +94,8 @@ class AddDriverController extends GetxController {
   //   }
   // }
   void updateVehicleList(int index, VehicleLocalModel vehicle) {
-    vehiclesList[index] = vehicle;  // Update the vehicle at the specified index
-    update();  // Notify the UI about the change
+    vehiclesList[index] = vehicle; // Update the vehicle at the specified index
+    update(); // Notify the UI about the change
   }
 
   void addNewVehicle() {
@@ -137,14 +137,14 @@ class AddDriverController extends GetxController {
                     profileImages.value = pickedFile;
                   }
                 },
-                child: MyTextPoppines(
+                child: const MyTextPoppines(
                   text: "Camera",
                   color: AppColor.redColor,
                   fontSize: 16,
                   fontWeight: FontWeight.w500,
                 ),
               ),
-              Divider(
+              const Divider(
                 color: AppColor.greyColor,
                 indent: 20,
                 endIndent: 20,
@@ -155,7 +155,7 @@ class AddDriverController extends GetxController {
                 style: ElevatedButton.styleFrom(
                   shadowColor: Colors.transparent,
                   backgroundColor: Colors.transparent,
-                  padding: EdgeInsets.only(bottom: 10),
+                  padding: const EdgeInsets.only(bottom: 10),
                 ),
                 onPressed: () async {
                   Get.back();
@@ -165,7 +165,7 @@ class AddDriverController extends GetxController {
                     profileImages.value = pickedFile;
                   }
                 },
-                child: MyTextPoppines(
+                child: const MyTextPoppines(
                   text: "Gallery",
                   color: AppColor.redColor,
                   fontSize: 16,
@@ -239,7 +239,8 @@ class AddDriverController extends GetxController {
         FullScreenLoader.stopLoading();
         return;
       }
-      final isDriverExits = await storeRepository.isStoreEmail(emailController.text);
+      final isDriverExits =
+          await storeRepository.isStoreEmail(emailController.text);
 
       if (isDriverExits) {
         FullScreenLoader.stopLoading();
@@ -251,12 +252,10 @@ class AddDriverController extends GetxController {
         return;
       }
 
-
-
-
       // 1. Check if user exists in deliveryCompany collection
-      final deliveryUser = await deliveryCompanyRepository.isDriverCompanyExits(emailController.text);
-      print('this deliver company ${deliveryUser}');
+      final deliveryUser = await deliveryCompanyRepository
+          .isDriverCompanyExits(emailController.text);
+      print('this deliver company $deliveryUser');
 
       if (deliveryUser) {
         FullScreenLoader.stopLoading();
@@ -268,10 +267,10 @@ class AddDriverController extends GetxController {
         return;
       }
 
-
       // 2. If not found in deliveryCompany, check store collection
-      final storeUser = await storeRepository.isStoreEmail(emailController.text);
-      print('this deliver store ${storeUser}');
+      final storeUser =
+          await storeRepository.isStoreEmail(emailController.text);
+      print('this deliver store $storeUser');
 
       if (storeUser) {
         FullScreenLoader.stopLoading();
@@ -291,7 +290,7 @@ class AddDriverController extends GetxController {
         MySnackBar.showSuccess(
           title: 'User already exists',
           message: 'Create new account with a different email address.',
-        );  
+        );
         return;
       }
 
@@ -323,7 +322,7 @@ class AddDriverController extends GetxController {
                     vehicle.vehicleRegistrationNumberController.text.trim(),
                 registrationExpiryDate:
                     vehicle.registrationExpiryDate.text.trim(),
-        vehicleNumberPlate: vehicle.vehicleNumberController.text.trim(),
+                vehicleNumberPlate: vehicle.vehicleNumberController.text.trim(),
               ))
           .toList();
 

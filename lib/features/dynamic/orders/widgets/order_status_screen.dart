@@ -1,4 +1,3 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:tb_company/utils/comman/my_appbar.dart';
 import 'package:tb_company/utils/comman/my_button.dart';
@@ -11,7 +10,7 @@ import '../../../../data/models/order.dart';
 
 class OrderStatusScreen extends StatelessWidget {
   final Orders order;
-  final NewOrderStatus? orderStatus;
+  final OrderStatus? orderStatus;
   static const String routeName = '/orderStatus';
   const OrderStatusScreen({
     super.key,
@@ -35,7 +34,7 @@ class OrderStatusScreen extends StatelessWidget {
               text: "Ordered Date",
               fontSize: width * 0.038,
               fontWeight: FontWeight.w600,
-              color: AppColor.black.withOpacity(0.7),
+              color: AppColor.black.withValues(alpha: 0.7),
             ),
             SizedBox(height: height * 0.008),
             MyTextPoppines(
@@ -51,7 +50,8 @@ class OrderStatusScreen extends StatelessWidget {
               ),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(width * 0.03),
-                border: Border.all(color: AppColor.greyColor.withOpacity(0.2)),
+                border: Border.all(
+                    color: AppColor.greyColor.withValues(alpha: 0.2)),
                 color: const Color(0xFFFBFBFB),
               ),
               child: Column(
@@ -78,14 +78,14 @@ class OrderStatusScreen extends StatelessWidget {
                   ),
                   Divider(
                     height: height * 0.04,
-                    color: AppColor.greyColor.withOpacity(0.2),
+                    color: AppColor.greyColor.withValues(alpha: 0.2),
                   ),
                   Padding(
                     padding: EdgeInsets.symmetric(horizontal: width * 0.05),
                     child: OrderTracker(
                       status: orderStatus,
                       activeColor: AppColor.redColor,
-                      inActiveColor: AppColor.greyColor.withOpacity(0.6),
+                      inActiveColor: AppColor.greyColor.withValues(alpha: 0.6),
                       subDateTextStyle: TextStyle(
                         color: AppColor.greyColor,
                         fontSize: width * 0.03,

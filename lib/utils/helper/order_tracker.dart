@@ -6,7 +6,7 @@ import 'package:tb_company/utils/comman/my_text.dart';
 import '../constant/enum.dart';
 
 class OrderTracker extends StatefulWidget {
-  final NewOrderStatus? status;
+  final OrderStatus? status;
   final Color? activeColor;
   final Color? inActiveColor;
   final TextStyle? headingTitleStyle;
@@ -48,9 +48,11 @@ class _OrderTrackerState extends State<OrderTracker>
 
   @override
   void initState() {
-    if (widget.status == NewOrderStatus.placed ||
-        widget.status == NewOrderStatus.cancelledBySeller||
-        widget.status == NewOrderStatus.cancelledByUser) {
+    if (widget.status == OrderStatus.placed ||
+        widget.status == OrderStatus.cancelledBySeller ||
+        widget.status == OrderStatus.cancelledByUser ||
+        widget.status == OrderStatus.returned ||
+        widget.status == OrderStatus.refunded) {
       ///initialize first controller
       controller = AnimationController(
         vsync: this,
@@ -61,7 +63,7 @@ class _OrderTrackerState extends State<OrderTracker>
           }
           setState(() {});
         });
-    } else if (widget.status == NewOrderStatus.packed) {
+    } else if (widget.status == OrderStatus.processed) {
       ///initialize first controller
       controller = AnimationController(
         vsync: this,
@@ -69,36 +71,6 @@ class _OrderTrackerState extends State<OrderTracker>
       )..addListener(() {
           if (controller?.value != null && controller!.value > 0.99) {
             controller?.stop();
-            //   controller2?.stop();
-            isFirst = true;
-            controller2?.forward(from: 0.0);
-            isSecond = true;
-          }
-          setState(() {});
-        });
-
-      ///initialize second controller
-      controller2 = AnimationController(
-        vsync: this,
-        duration: const Duration(seconds: 2),
-      )..addListener(() {
-          if (controller2?.value != null && controller2!.value > 0.99) {
-            controller2?.stop();
-            controller3?.stop();
-            controller3?.forward(from: 0.0);
-          }
-          setState(() {});
-        });
-    } else if (widget.status == NewOrderStatus.processed) {
-      ///initialize first controller
-      controller = AnimationController(
-        vsync: this,
-        duration: const Duration(seconds: 2),
-      )..addListener(() {
-          if (controller?.value != null && controller!.value > 0.99) {
-            controller?.stop();
-            controller2?.stop();
-            controller3?.stop();
             isFirst = true;
             controller2?.forward(from: 0.0);
           }
@@ -112,7 +84,30 @@ class _OrderTrackerState extends State<OrderTracker>
       )..addListener(() {
           if (controller2?.value != null && controller2!.value > 0.99) {
             controller2?.stop();
-            controller3?.stop();
+          }
+          setState(() {});
+        });
+    } else if (widget.status == OrderStatus.packed) {
+      ///initialize first controller
+      controller = AnimationController(
+        vsync: this,
+        duration: const Duration(seconds: 2),
+      )..addListener(() {
+          if (controller?.value != null && controller!.value > 0.99) {
+            controller?.stop();
+            isFirst = true;
+            controller2?.forward(from: 0.0);
+          }
+          setState(() {});
+        });
+
+      ///initialize second controller
+      controller2 = AnimationController(
+        vsync: this,
+        duration: const Duration(seconds: 2),
+      )..addListener(() {
+          if (controller2?.value != null && controller2!.value > 0.99) {
+            controller2?.stop();
             isSecond = true;
             controller3?.forward(from: 0.0);
           }
@@ -126,13 +121,10 @@ class _OrderTrackerState extends State<OrderTracker>
       )..addListener(() {
           if (controller3?.value != null && controller3!.value > 0.99) {
             controller3?.stop();
-            controller4?.stop();
-            isThird = true;
-            controller4?.forward(from: 0.0);
           }
           setState(() {});
         });
-    } else if (widget.status == NewOrderStatus.shipped) {
+    } else if (widget.status == OrderStatus.driverAssigned) {
       ///initialize first controller
       controller = AnimationController(
         vsync: this,
@@ -140,8 +132,6 @@ class _OrderTrackerState extends State<OrderTracker>
       )..addListener(() {
           if (controller?.value != null && controller!.value > 0.99) {
             controller?.stop();
-            //  controller2?.stop();
-            //    controller3?.stop();
             isFirst = true;
             controller2?.forward(from: 0.0);
           }
@@ -155,7 +145,6 @@ class _OrderTrackerState extends State<OrderTracker>
       )..addListener(() {
           if (controller2?.value != null && controller2!.value > 0.99) {
             controller2?.stop();
-            //   controller3?.stop();
             isSecond = true;
             controller3?.forward(from: 0.0);
           }
@@ -163,35 +152,30 @@ class _OrderTrackerState extends State<OrderTracker>
         });
 
       ///initialize third controller
-      ///initialize third controller
       controller3 = AnimationController(
         vsync: this,
         duration: const Duration(seconds: 2),
       )..addListener(() {
           if (controller3?.value != null && controller3!.value > 0.99) {
             controller3?.stop();
-            //   controller4?.stop();
             isThird = true;
             controller4?.forward(from: 0.0);
           }
           setState(() {});
         });
 
-      ///initialize forth controller
+      ///initialize fourth controller
       controller4 = AnimationController(
         vsync: this,
         duration: const Duration(seconds: 2),
       )..addListener(() {
           if (controller4?.value != null && controller4!.value > 0.99) {
             controller4?.stop();
-            //  controller5?.stop();
-            isFourth = true;
-            controller5?.forward(from: 0.0);
           }
           setState(() {});
         });
-    } else if (widget.status == NewOrderStatus.outForDelivery ||
-        widget.status == NewOrderStatus.delivered) {
+    } else if (widget.status == OrderStatus.outForDelivery ||
+        widget.status == OrderStatus.delivered) {
       ///initialize first controller
       controller = AnimationController(
         vsync: this,
@@ -199,8 +183,6 @@ class _OrderTrackerState extends State<OrderTracker>
       )..addListener(() {
           if (controller?.value != null && controller!.value > 0.99) {
             controller?.stop();
-            //  controller2?.stop();
-            //    controller3?.stop();
             isFirst = true;
             controller2?.forward(from: 0.0);
           }
@@ -214,7 +196,6 @@ class _OrderTrackerState extends State<OrderTracker>
       )..addListener(() {
           if (controller2?.value != null && controller2!.value > 0.99) {
             controller2?.stop();
-            //   controller3?.stop();
             isSecond = true;
             controller3?.forward(from: 0.0);
           }
@@ -222,28 +203,25 @@ class _OrderTrackerState extends State<OrderTracker>
         });
 
       ///initialize third controller
-      ///initialize third controller
       controller3 = AnimationController(
         vsync: this,
         duration: const Duration(seconds: 2),
       )..addListener(() {
           if (controller3?.value != null && controller3!.value > 0.99) {
             controller3?.stop();
-            //   controller4?.stop();
             isThird = true;
             controller4?.forward(from: 0.0);
           }
           setState(() {});
         });
 
-      ///initialize forth controller
+      ///initialize fourth controller
       controller4 = AnimationController(
         vsync: this,
         duration: const Duration(seconds: 2),
       )..addListener(() {
           if (controller4?.value != null && controller4!.value > 0.99) {
             controller4?.stop();
-            //  controller5?.stop();
             isFourth = true;
             controller5?.forward(from: 0.0);
           }
@@ -257,7 +235,6 @@ class _OrderTrackerState extends State<OrderTracker>
       )..addListener(() {
           if (controller5?.value != null && controller5!.value > 0.99) {
             controller5?.stop();
-            //  controller5?.stop();
             isFifth = true;
           }
           setState(() {});
@@ -297,7 +274,8 @@ class _OrderTrackerState extends State<OrderTracker>
           itemTitleAndDateList: const ["Order has been received successfully"],
         ),
         // Add Cancelled status card if order has been cancelled
-        widget.status == OrderStatus.cancelled
+        (widget.status == OrderStatus.cancelledByUser ||
+                widget.status == OrderStatus.cancelledBySeller)
             ? OrderTrackerCard(
                 title: "Cancelled",
                 status: widget.status,
@@ -374,7 +352,7 @@ class _OrderTrackerState extends State<OrderTracker>
 }
 
 class OrderTrackerCard extends StatefulWidget {
-  final NewOrderStatus? status;
+  final OrderStatus? status;
   final bool? isCompleted;
   final bool? isOrder;
   final String title;
@@ -411,13 +389,13 @@ class _OrderTrackerCardState extends State<OrderTrackerCard> {
     Color getContainerColor() {
       Color? contianerColor = widget.isOrder ?? false
           ? widget.activeColor
-          : (widget.status == OrderStatus.accept ||
-                      widget.status == OrderStatus.preparing ||
-                      widget.status == OrderStatus.readyForPickup ||
+          : (widget.status == OrderStatus.processed ||
+                      widget.status == OrderStatus.packed ||
+                      widget.status == OrderStatus.driverAssigned ||
                       widget.status == OrderStatus.outForDelivery ||
                       widget.status == OrderStatus.delivered) &&
                   (widget.isCompleted == true ||
-                      widget.status?.name == OrderStatus.delivered.name)
+                      widget.status == OrderStatus.delivered)
               ? widget.activeColor ?? Colors.green
               : Colors.grey[300];
       return contianerColor!;
@@ -507,97 +485,3 @@ class TextDto {
   String? title;
   TextDto(this.title);
 }
-
-
-  // @override
-  // void initState() {
-  //   //* Order Recevide
-  //   if (widget.status?.name == OrderStatus.received.name ||
-  //       widget.status?.name == OrderStatus.cancelled.name) {
-  //     ///initialize first controller
-  //     controller = AnimationController(
-  //       vsync: this,
-  //       duration: const Duration(seconds: 2),
-  //     )..addListener(() {
-  //         if (controller?.value != null && controller!.value > 0.99) {
-  //           controller?.stop();
-  //         }
-  //         setState(() {});
-  //       });
-  //   } else if (widget.status?.name == OrderStatus.shipped.name) {
-  //     ///initialize first controller
-  //     controller = AnimationController(
-  //       vsync: this,
-  //       duration: const Duration(seconds: 2),
-  //     )..addListener(() {
-  //         if (controller?.value != null && controller!.value > 0.99) {
-  //           controller?.stop();
-  //           controller2?.stop();
-  //           isFirst = true;
-  //           controller2?.forward(from: 0.0);
-  //         }
-  //         setState(() {});
-  //       });
-
-  //     //* initialize second controller
-  //     controller2 = AnimationController(
-  //       vsync: this,
-  //       duration: const Duration(seconds: 2),
-  //     )..addListener(() {
-  //         if (controller2?.value != null && controller2!.value > 0.99) {
-  //           controller2?.stop();
-  //           controller3?.stop();
-  //           isSecond = true;
-  //           controller3?.forward(from: 0.0);
-  //         }
-  //         setState(() {});
-  //       });
-  //   } else if (widget.status?.name == OrderStatus.outOfDelivery.name ||
-  //       widget.status?.name == OrderStatus.delivered.name) {
-  //     ///initialize first controller
-  //     controller = AnimationController(
-  //       vsync: this,
-  //       duration: const Duration(seconds: 2),
-  //     )..addListener(() {
-  //         if (controller?.value != null && controller!.value > 0.99) {
-  //           controller?.stop();
-  //           controller2?.stop();
-  //           controller3?.stop();
-  //           isFirst = true;
-  //           controller2?.forward(from: 0.0);
-  //         }
-  //         setState(() {});
-  //       });
-
-  //     //* initialize second controller
-  //     controller2 = AnimationController(
-  //       vsync: this,
-  //       duration: const Duration(seconds: 2),
-  //     )..addListener(() {
-  //         if (controller2?.value != null && controller2!.value > 0.99) {
-  //           controller2?.stop();
-  //           controller3?.stop();
-  //           isSecond = true;
-  //           controller3?.forward(from: 0.0);
-  //         }
-  //         setState(() {});
-  //       });
-
-  //     //* initialize third controller
-  //     controller3 = AnimationController(
-  //       vsync: this,
-  //       duration: const Duration(seconds: 2),
-  //     )..addListener(() {
-  //         if (controller3?.value != null && controller3!.value > 0.99) {
-  //           controller3?.stop();
-  //           isThird = true;
-  //         }
-  //         setState(() {});
-  //       });
-  //   }
-
-  //   controller?.repeat(reverse: false);
-  //   controller2?.repeat(reverse: false);
-  //   controller3?.repeat(reverse: false);
-  //   super.initState();
-  // }

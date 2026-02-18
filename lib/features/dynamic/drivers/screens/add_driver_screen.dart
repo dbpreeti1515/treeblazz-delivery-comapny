@@ -3,12 +3,10 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
 import 'package:iconsax_flutter/iconsax_flutter.dart';
 import 'package:tb_company/features/dynamic/drivers/controller/add_driver_controller.dart';
 import 'package:tb_company/features/dynamic/drivers/widgets/select_section.dart';
 import 'package:tb_company/features/dynamic/drivers/widgets/upload_vehicle_identity.dart';
-import 'package:tb_company/utils/comman/app_snackbar.dart';
 import 'package:tb_company/utils/comman/my_appbar.dart';
 import 'package:tb_company/utils/comman/my_textfeild.dart';
 import 'package:tb_company/utils/constant/app_images.dart';
@@ -213,7 +211,7 @@ class AddDriverScreen extends StatelessWidget {
                                     index: typeIndex,
                                     vehicle: vehicle,
                                     onDelete: () => controller.removeVehicle(typeIndex), // Add delete option
-                                  );;
+                                  );
                                 },
                               ),
                             ),
@@ -229,11 +227,11 @@ class AddDriverScreen extends StatelessWidget {
                                   vertical: height * 0.01,
                                 ),
                                 decoration: BoxDecoration(
-                                  color: AppColor.redColor.withOpacity(0.1),
+                                  color: AppColor.redColor.withValues(alpha: 0.1),
                                   borderRadius: BorderRadius.circular(width * 0.02),
                                   border: Border.all(
                                     width: width * 0.002,
-                                    color: AppColor.redColor.withOpacity(0.4),
+                                    color: AppColor.redColor.withValues(alpha: 0.4),
                                   ),
                                 ),
                                 child: Row(

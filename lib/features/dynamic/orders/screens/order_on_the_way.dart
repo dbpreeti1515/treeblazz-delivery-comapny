@@ -25,18 +25,18 @@ class OrderOnTheWayScreen extends StatelessWidget {
           vertical: height * 0.01,
           horizontal: width * 0.045,
         ),
-        child: Obx((){
+        child: Obx(() {
           final onTheWayOrders = orderController.filteredOrders
-              .where((order) => order.status == NewOrderStatus.outForDelivery)
+              .where((order) => order.status == OrderStatus.outForDelivery)
               .toList();
           if (onTheWayOrders.isEmpty) {
             return Center(
                 child: MyTextPoppines(
-                  text: "No Order found ..!",
-                  fontSize: width * 0.035,
-                  color: AppColor.redColor,
-                  fontWeight: FontWeight.w500,
-                ));
+              text: "No Order found ..!",
+              fontSize: width * 0.035,
+              color: AppColor.redColor,
+              fontWeight: FontWeight.w500,
+            ));
           }
           return ListView.builder(
             itemCount: onTheWayOrders.length,

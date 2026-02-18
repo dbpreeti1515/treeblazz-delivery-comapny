@@ -6,12 +6,6 @@ import 'vechicle_info_model.dart';
 
 // Define the Role enum
 
-import 'package:cloud_firestore/cloud_firestore.dart';
-import '../../utils/constant/enum.dart';
-import 'address_model.dart';
-import 'driver_delivery_history_model.dart';
-import 'vechicle_info_model.dart';
-
 class DriverModel {
   final String? driverId;
   final String? userName;
@@ -74,13 +68,13 @@ class DriverModel {
           : null,
       vehicleInfoModel: json['vehicleInfoModel'] != null
           ? (json['vehicleInfoModel'] as List)
-          .map((e) => VehicleInfoModel.fromJson(e as Map<String, dynamic>))
-          .toList()
+              .map((e) => VehicleInfoModel.fromJson(e as Map<String, dynamic>))
+              .toList()
           : null,
       deliveryHistory: json['deliveryHistory'] != null
           ? (json['deliveryHistory'] as List)
-          .map((e) => DriverDeliveryHistory.fromJson(e))
-          .toList()
+              .map((e) => DriverDeliveryHistory.fromJson(e))
+              .toList()
           : null,
       averageRating: json['averageRating'] != null
           ? (json['averageRating'] as num).toDouble()
@@ -89,19 +83,19 @@ class DriverModel {
       status: json['status'] as bool?,
       createdAt: json['createdAt'] != null
           ? (json['createdAt'] is Timestamp
-          ? (json['createdAt'] as Timestamp).toDate()
-          : DateTime.tryParse(json['createdAt'].toString()))
+              ? (json['createdAt'] as Timestamp).toDate()
+              : DateTime.tryParse(json['createdAt'].toString()))
           : null,
       updatedAt: json['updatedAt'] != null
           ? (json['updatedAt'] is Timestamp
-          ? (json['updatedAt'] as Timestamp).toDate()
-          : DateTime.tryParse(json['updatedAt'].toString()))
+              ? (json['updatedAt'] as Timestamp).toDate()
+              : DateTime.tryParse(json['updatedAt'].toString()))
           : null,
       companyId: json['companyId'] as String?,
       document: json['document'] as String?,
       role: json['role'] != null
           ? Role.values.firstWhere(
-              (e) => e.toString() == 'Role.' + (json['role'] as String))
+              (e) => e.toString() == 'Role.${json['role'] as String}')
           : null,
     );
   }
@@ -175,13 +169,13 @@ class DriverModel {
           : null,
       vehicleInfoModel: data['vehicleInfoModel'] != null
           ? (data['vehicleInfoModel'] as List)
-          .map((e) => VehicleInfoModel.fromJson(e))
-          .toList()
+              .map((e) => VehicleInfoModel.fromJson(e))
+              .toList()
           : null,
       deliveryHistory: data['deliveryHistory'] != null
           ? (data['deliveryHistory'] as List)
-          .map((e) => DriverDeliveryHistory.fromJson(e))
-          .toList()
+              .map((e) => DriverDeliveryHistory.fromJson(e))
+              .toList()
           : null,
       averageRating: data['averageRating'] != null
           ? (data['averageRating'] as num).toDouble()
@@ -190,21 +184,20 @@ class DriverModel {
       status: data['status'] as bool?,
       createdAt: data['createdAt'] != null
           ? (data['createdAt'] is Timestamp
-          ? (data['createdAt'] as Timestamp).toDate()
-          : DateTime.tryParse(data['createdAt'].toString()))
+              ? (data['createdAt'] as Timestamp).toDate()
+              : DateTime.tryParse(data['createdAt'].toString()))
           : null,
       updatedAt: data['updatedAt'] != null
           ? (data['updatedAt'] is Timestamp
-          ? (data['updatedAt'] as Timestamp).toDate()
-          : DateTime.tryParse(data['updatedAt'].toString()))
+              ? (data['updatedAt'] as Timestamp).toDate()
+              : DateTime.tryParse(data['updatedAt'].toString()))
           : null,
       companyId: data['companyId'] as String?,
       document: data['document'] as String?,
       role: data['role'] != null
           ? Role.values.firstWhere(
-              (e) => e.toString() == 'Role.' + (data['role'] as String))
+              (e) => e.toString() == 'Role.${data['role'] as String}')
           : null,
     );
   }
 }
-

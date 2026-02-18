@@ -7,8 +7,6 @@ import 'package:tb_company/utils/comman/my_appbar.dart';
 import 'package:tb_company/utils/comman/serach_textfield.dart';
 import 'package:tb_company/utils/constant/app_colors.dart';
 
-import '../../../../utils/constant/enum.dart';
-
 class OrderScreen extends StatelessWidget {
   static const String routeName = '/order';
   const OrderScreen({super.key});
@@ -46,20 +44,14 @@ class OrderScreen extends StatelessWidget {
                 },
                 child: Obx(
                   () {
+                    print(
+                        'Orders length:== ${orderController.filteredOrders.length}');
 
-                    print('Orders length:== ${orderController.filteredOrders.length}');
-
-                    final orders = orderController.filteredOrders
-                        .where((order) =>
-                            order.status == NewOrderStatus.packed ||
-                            order.status == NewOrderStatus.driverAssigned ||
-                            order.status == NewOrderStatus.outForDelivery ||
-                            order.status == NewOrderStatus.delivered)
-                        .toList();
+                    final orders = orderController.filteredOrders;
                     print('Orders length: ${orders.length}');
 
                     if (orders.isEmpty) {
-                      return Center(
+                      return const Center(
                         child: Text(
                           "No orders found !",
                           style: TextStyle(

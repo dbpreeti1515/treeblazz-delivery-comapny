@@ -3,14 +3,11 @@ import 'package:tb_company/data/models/rating_review_model.dart';
 import 'package:tb_company/data/models/sub_order_model.dart';
 import 'package:tb_company/data/models/user_model.dart';
 
-
 import '../../utils/constant/enum.dart';
 import 'address_model.dart';
 
-
 import 'order_item_model.dart';
 import 'order_status_history_model.dart';
-import 'products.dart';
 
 // class Order {
 //   final String id;
@@ -36,7 +33,7 @@ class Orders {
   final PaymentMode paymentMode;
   final List<SubOrderModel> subOrders;
   final List<OrderItemModel> products;
-  final NewOrderStatus status;
+  final OrderStatus status;
   final double subTotal;
   final double tax;
   final double deliveryCharges;
@@ -48,9 +45,9 @@ class Orders {
   final String assignedDriver;
 
   // New field
-  final String userId;      // New field
+  final String userId; // New field
 
-  Orders(   {
+  Orders({
     required this.id,
     required this.headOrderId,
     required this.assignedDriver,
@@ -69,7 +66,7 @@ class Orders {
     required this.storeId,
     required this.pickupAddress,
     // Added to constructor
-    required this.userId,       // Added to constructor
+    required this.userId, // Added to constructor
   });
 }
 
@@ -113,7 +110,6 @@ class NewOrderModel {
   });
 }
 
-
 class CartModel {
   final String userId;
   final List<String> storeId;
@@ -152,16 +148,16 @@ class CartModel {
   }
 
   static CartModel empty() => CartModel(
-    userId: '',
-    storeId: [],
-    items: [],
-    promoCode: '',
-    subTotal: 0,
-    tax: 0,
-    discount: 0,
-    shipping: 0,
-    total: 0,
-  );
+        userId: '',
+        storeId: [],
+        items: [],
+        promoCode: '',
+        subTotal: 0,
+        tax: 0,
+        discount: 0,
+        shipping: 0,
+        total: 0,
+      );
 
   factory CartModel.fromJson(Map<String, dynamic> data) {
     return CartModel(
@@ -294,6 +290,7 @@ class CartItemModel {
     return 'CartItemModel{product: $product, quantity: $quantity, rating: $rating}';
   }
 }
+
 class CartItemProduct {
   final String id;
   final String name;
@@ -321,17 +318,17 @@ class CartItemProduct {
 
   // Empty Helper Function
   static CartItemProduct empty() => CartItemProduct(
-    id: "",
-    name: "",
-    price: 0.0,
-    availableQuantity: 0,
-    thumbnailImg: "",
-    thcPercentage: 0.0,
-    cbdPercentage: 0.0,
-    storeId: "",
-    storeName: "",
-    ratingReview: RatingReviewModel.empty(),
-  );
+        id: "",
+        name: "",
+        price: 0.0,
+        availableQuantity: 0,
+        thumbnailImg: "",
+        thcPercentage: 0.0,
+        cbdPercentage: 0.0,
+        storeId: "",
+        storeName: "",
+        ratingReview: RatingReviewModel.empty(),
+      );
 
   // Conver Model to Json strucutre so that you can store data in Firestore
   Map<String, dynamic> toJson() {
@@ -350,7 +347,8 @@ class CartItemProduct {
   }
 
   // Map Json oriented document snapshot from Firesbase to CategoryModel
-  factory CartItemProduct.fromSnapshot(DocumentSnapshot<Map<String, dynamic>> json) {
+  factory CartItemProduct.fromSnapshot(
+      DocumentSnapshot<Map<String, dynamic>> json) {
     if (json.data() == null) return CartItemProduct.empty();
 
     final data = json.data()!;
@@ -371,7 +369,6 @@ class CartItemProduct {
     );
   }
 
-
   // from Json
   factory CartItemProduct.fromJson(Map<String, dynamic> data) {
     return CartItemProduct(
@@ -390,13 +387,13 @@ class CartItemProduct {
     );
   }
 
-
   // toString Method
   @override
   String toString() {
     return 'CartItemProduct{id: $id, name: $name, price: $price, availableQuantity: $availableQuantity, thumbnailImg: $thumbnailImg, thcPercentage: $thcPercentage, cbdPercentage: $cbdPercentage, storeId: $storeId, storeName: $storeName, ratingReview: $ratingReview}';
   }
 }
+
 // class CartItemProduct {
 //   final String id;
 //   final String name;
@@ -508,16 +505,16 @@ class DeliveryOptionModel {
 
   // Empty Delivery Option Model
   static DeliveryOptionModel empty() => DeliveryOptionModel(
-    deliveryOption: DeliveryOption.now,
-    deliveryTime: '',
-    deliveryDate: '',
-  );
+        deliveryOption: DeliveryOption.now,
+        deliveryTime: '',
+        deliveryDate: '',
+      );
 
   // toJson
   Map<String, dynamic> toJson() {
     return {
       'deliveryOption':
-      deliveryOption == DeliveryOption.now ? 'now' : 'schedule',
+          deliveryOption == DeliveryOption.now ? 'now' : 'schedule',
       'deliveryTime': deliveryTime,
       'deliveryDate': deliveryDate,
     };

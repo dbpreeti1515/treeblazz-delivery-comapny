@@ -28,10 +28,10 @@ class Validator {
 
   // VALIDATE CONTACT NUMBER
   String? validateContactNo(String? value) {
-    if (value!.isEmpty || value == null) {
+    if (value!.isEmpty) {
       return "Please enter contact no";
     }
-    if ( value.length < 10 || value.length > 20) {
+    if (value.length < 10 || value.length > 20) {
       return "Please enter valid contact no";
     }
     return null;
@@ -52,12 +52,13 @@ class Validator {
   }
 
   // VALIDATE NULL VALUE
-   String? nullValidator(String? value) {
+  String? nullValidator(String? value) {
     if (value == null || value.isEmpty) {
       return "Field cannot be empty";
     }
     return null;
   }
+
   static String? validateName(String? value) {
     if (value == null || value.trim().isEmpty) {
       return 'Name is required';
@@ -74,8 +75,4 @@ class Validator {
     }
     return null; // valid
   }
-
-
-
-
 }

@@ -1,4 +1,3 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:tb_company/utils/constant/enum.dart';
 
 class AppText {
@@ -28,12 +27,11 @@ class AppText {
 
   static Map<OrderStatus, String> statusTexts = {
     OrderStatus.placed: "Order Placed",
-    OrderStatus.accept: "Order Accepted",
+    OrderStatus.driverAssigned: "Order Accepted",
     OrderStatus.delivered: "Order Delivered",
-    OrderStatus.cancelled: "Order Cancelled",
-    OrderStatus.preparing: "Order Processing",
-    OrderStatus.readyForPickup: "Ready for Pickup",
-    OrderStatus.pickedUpByDriver: "Picked Up By Driver",
+    OrderStatus.cancelledBySeller: "Order Cancelled",
+    OrderStatus.cancelledByUser: "Order Cancelled",
+    OrderStatus.packed: "Order Packed",
     OrderStatus.outForDelivery: "Out for Delivery",
   };
 
