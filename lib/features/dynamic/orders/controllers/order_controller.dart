@@ -3,9 +3,7 @@ import 'dart:developer';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/src/widgets/framework.dart';
 import 'package:get/get.dart';
-import 'package:intl/intl.dart';
 import 'package:tb_company/data/models/order_item_model.dart';
 import 'package:tb_company/data/models/store_model.dart';
 import 'package:tb_company/data/models/sub_order_model.dart';
@@ -15,7 +13,6 @@ import '../../../../data/models/driver_model.dart';
 import '../../../../data/models/order.dart';
 import '../../../../data/models/order_model.dart';
 import '../../../../data/models/order_status_history_model.dart';
-import '../../../../data/repositories/auth_repository.dart';
 
 import '../../../../data/repositories/store_repository.dart';
 import '../../../../utils/comman/app_toastbar.dart';
@@ -25,7 +22,6 @@ import '../../../../utils/constant/enum.dart';
 import '../../../../utils/popups/full_screen_loader.dart';
 import '../../../static/navigation menu/view/app_navigation_menu.dart';
 import '../../../../data/repositories/driver_repository.dart';
-import '../../home/controller/home_controller.dart';
 import '../repositories/order_repository.dart';
 
 class OrderController extends GetxController {
@@ -38,6 +34,8 @@ class OrderController extends GetxController {
   final storeRepository = Get.put(StoreRepository());
   final driverRepo = Get.put(DriverRepository());
   RxList<DriverModel> drivers = <DriverModel>[].obs;
+  final Rx<DateFilter> selectedDateFilter = DateFilter.all.obs;
+
   @override
   void onInit() async {
     super.onInit();
@@ -71,6 +69,52 @@ class OrderController extends GetxController {
   //* Getters
   List<Orders> get filteredOrders => _filteredOrders;
 
+  DateTime? _getDateFilterStart(DateFilter filter) {
+    final now = DateTime.now();
+    switch (filter) {
+      case DateFilter.lastDay:
+        return now.subtract(const Duration(days: 1));
+      case DateFilter.lastWeek:
+        return now.subtract(const Duration(days: 7));
+      case DateFilter.lastMonth:
+        return now.subtract(const Duration(days: 30));
+      case DateFilter.lastYear:
+        return now.subtract(const Duration(days: 365));
+      case DateFilter.all:
+        return null;
+    }
+  }
+
+  void applyDateFilter(DateFilter filter) {
+    selectedDateFilter.value = filter;
+    final startDateRaw = _getDateFilterStart(filter);
+
+    if (startDateRaw == null) {
+      _filteredOrders.assignAll(_dummyOrders);
+    } else {
+      // Truncate time to ensure we catch orders from the start date onwards
+      final startDate =
+          DateTime(startDateRaw.year, startDateRaw.month, startDateRaw.day);
+
+      _filteredOrders.assignAll(_dummyOrders.where((order) {
+        try {
+          // Parse the order date string (YYYY-MM-DD)
+          // order.date is expected to be in YYYY-MM-DD format
+          final orderDate = DateTime.parse(order.date);
+
+          // Compare: orderDate must be on or after startDate
+          // Since orderDate is 00:00:00 (due to YYYY-MM-DD parsing) and startDate is 00:00:00,
+          // this correctly includes the start date.
+          return orderDate.isAfter(startDate) ||
+              orderDate.isAtSameMomentAs(startDate);
+        } catch (e) {
+          print("Error parsing date for order ${order.id}: ${order.date}");
+          return false;
+        }
+      }).toList());
+    }
+  }
+
   //* Methods
   // filtering the order based on there status
   void filterOrders(OrderStatus status) {
@@ -96,8 +140,8 @@ class OrderController extends GetxController {
   }
 
   // Function to filter orders based on status
-  List<Orders> filterOrdersByStatus(NewOrderStatus status) {
-    isOrderCountLoading.value = true;
+  List<Orders> filterOrdersByStatus(OrderStatus status) {
+    // isOrderCountLoading.value = true; // Removed to avoid build loops
 
     print(
         'filtered orders%%%%%%%%%%%%%: ${drivers.map((driver) => driver.driverId)}');
@@ -106,7 +150,7 @@ class OrderController extends GetxController {
         'All orders assigned driver: ${_filteredOrders.map((order) => order.assignedDriver).join(',')}');
 
     final filteredOrders;
-    if (status != NewOrderStatus.packed) {
+    if (status != OrderStatus.packed) {
       filteredOrders = _filteredOrders
           .where((order) =>
               order.status != null &&
@@ -122,12 +166,12 @@ class OrderController extends GetxController {
     }
 
     print("Filtered orders: ${filteredOrders.length} for status: $status");
-    isOrderCountLoading.value = false;
+    // isOrderCountLoading.value = false; // Removed
     return filteredOrders;
   }
 
   // Function to calculate the length of orders with a specific status
-  int getOrderLengthByStatus(NewOrderStatus status) {
+  int getOrderLengthByStatus(OrderStatus status) {
     return filterOrdersByStatus(status).length;
   }
 
@@ -183,7 +227,7 @@ class OrderController extends GetxController {
               // All items from all suborders
               status: statusHistory.isNotEmpty
                   ? statusHistory.last.status
-                  : NewOrderStatus.placed,
+                  : OrderStatus.placed,
               subTotal: subTotal,
               // You may want to recalculate based on filtered products if needed
               tax: tax,
@@ -204,8 +248,8 @@ class OrderController extends GetxController {
       // Assign the processed orders to the list
       _dummyOrders.assignAll(dynamicOrders);
 
-      // Assign to filtered orders as well
-      _filteredOrders.assignAll(dynamicOrders);
+      // Re-apply the current filter
+      applyDateFilter(selectedDateFilter.value);
       print(
           'here is all order status ${_dummyOrders.map((order) => order.status)}');
 
@@ -215,99 +259,6 @@ class OrderController extends GetxController {
       isLoading.value = false;
     }
   }
-  // Future<void> loadOrders() async {
-  //   try {
-  //     isLoading.value = true;
-  //
-  //     // Fetch all orders
-  //     List<OrderModel> orderModels =
-  //         await OrderRepository.instance.fetchOrders();
-  //
-  //
-  //     for (var order in orderModels) {
-  //       subOrders.addAll(order.subOrders);
-  //     }
-  //
-  //     final dynamicOrders = orderModels.map((order) {
-  //       List<OrderItemModel> filteredProducts = [];
-  //       String? storeId;
-  //       String? orderId;
-  //       AddressModel? deliveryAddress;
-  //       AddressModel? pickUpAddress;
-  //
-  //       for (var subOrder in order.subOrders) {
-  //         pickUpAddress = subOrder.pickUpAddress;
-  //         storeId = subOrder.storeId;
-  //         orderId = subOrder.id;
-  //         filteredProducts = [];
-  //
-  //         if (filteredProducts.length == 0) {
-  //           filteredProducts.addAll(
-  //               subOrder.items.where((e) => e.product != null).toList());
-  //         }
-  //         deliveryAddress = subOrder.deliveryAddress;
-  //       }
-  //
-  //       double subTotal = filteredProducts.fold(
-  //           0, (sum, p) => sum + (p.product.price * (p.quantity ?? 1)));
-  //       double tax = subTotal * 0.1;
-  //       double deliveryCharges = 5.0;
-  //       double discount = 0.0;
-  //
-  //       // Create the Orders object using the filtered products and the storeId
-  //       return Orders(
-  //         id: orderId ?? '',
-  //         userId: order.userId,
-  //         storeId: storeId ?? '', // Store ID is now added to the Order
-  //         date: order.placedAt.toIso8601String().split("T").first,
-  //         time:
-  //             order.placedAt.toIso8601String().split("T").last.substring(0, 5),
-  //         paymentMode: PaymentMode.paySwifter, // Assuming this is predefined
-  //         products: filteredProducts, // All items from all suborders
-  //         status: order.statusHistory.isNotEmpty
-  //             ? order.statusHistory.last.status
-  //             : NewOrderStatus.placed,
-  //         subTotal:
-  //             subTotal, // You may want to recalculate based on filtered products if needed
-  //         tax: tax, // Example 10% tax
-  //         deliveryCharges: deliveryCharges,
-  //         discount: discount,
-  //         total: subTotal +
-  //             tax +
-  //             deliveryCharges -
-  //             discount, // Total = subtotal + tax + delivery charges - discount
-  //         deliveryAddress: deliveryAddress ?? AddressModel.empty(),
-  //         pickupAddress: pickUpAddress ?? AddressModel.empty(),
-  //         subOrders: subOrders,
-  //         headOrderId: '',
-  //         assignedDriver: '',
-  //         // Use the first delivery address or an empty one
-  //       );
-  //     }).toList();
-  //     print('Number of orders: ${dynamicOrders.length}');
-  //
-  //     // Assign the processed orders to the list
-  //     _dummyOrders.assignAll(dynamicOrders);
-  //     dynamicOrders.forEach((order) {
-  //       print("Store pick up address 6: ${order.id} ${order.products.length}");
-  //     });
-  //
-  //     // Optionally filter orders based on the 'placed' status if needed
-  //     String status = NewOrderStatus.placed.toString();
-  //     print(_dummyOrders
-  //         .where((order) => order.status == status)
-  //         .toList()
-  //         .length);
-  //
-  //     // Assign to filtered orders as well
-  //     _filteredOrders.assignAll(dynamicOrders);
-  //
-  //     isLoading.value = false;
-  //   } catch (e, stackTrace) {
-  //     print('Error loading orders: $e and $stackTrace');
-  //     isLoading.value = false;
-  //   }
-  // }
 
   fetchStoreById(String storeId) async {
     StoreModel? store;
@@ -332,61 +283,7 @@ class OrderController extends GetxController {
     return store;
   }
 
-  // Future<void> loadOrders() async {
-  //   try {
-  //     isLoading.value = true;
-  //     List<OrderModel> orderModels =
-  //         await OrderRepository.instance.fetchOrders();
-  //
-  //     final dynamicOrders = orderModels.map((order) {
-  //       List<CartItemModel> filteredProducts =
-  //           order.cart.items.where((e) => e.product != null).toList();
-  //
-  //       //     .where((e) =>
-  //       // e.product.storeId == AuthRepository.instance.authUser!.uid)
-  //       //     .map((e) {
-  //       //   final product = e.product;
-  //       //   product.orderQuantity = e.quantity;
-  //       //   return product;
-  //       // }).toList();
-  //
-  //       return Orders(
-  //         id: order.id,
-  //         date: order.placedAt.toIso8601String().split("T").first,
-  //         time:
-  //             order.placedAt.toIso8601String().split("T").last.substring(0, 5),
-  //         paymentMode: PaymentMode.cod,
-  //         products: filteredProducts,
-  //         status: order.statusHistory.last.status,
-  //         subTotal: order
-  //             .cart.total, // Optional: recalculate based on filtered products
-  //         tax: order.cart.total * 0.1,
-  //         deliveryCharges: 5.0,
-  //         discount: 0.0,
-  //         total: order.cart.total + 5.0,
-  //         deliveryAddress: order.deliveryAddress,
-  //       );
-  //     }).toList();
-  //
-  //     _dummyOrders.assignAll(dynamicOrders);
-  //     String status = NewOrderStatus.placed.toString();
-  //     print(_dummyOrders
-  //         .where((order) => order.status == status)
-  //         .toList()
-  //         .length);
-  //
-  //     _filteredOrders.assignAll(dynamicOrders);
-  //
-  //     print(
-  //         'Orders loaded successfully: ${_dummyOrders.length} and ${_filteredOrders.length}');
-  //
-  //     isLoading.value = false;
-  //   } catch (e, stackTrace) {
-  //     print('Error loading orders: $e and $stackTrace');
-  //   }
-  // }
-
-  Future<void> updateStatus(BuildContext context, NewOrderStatus status,
+  Future<void> updateStatus(BuildContext context, OrderStatus status,
       String orderId, DateTime? date) async {
     try {
       FullScreenLoader.openLoadingDialog(
@@ -421,8 +318,8 @@ class OrderController extends GetxController {
 
       if (context.mounted) {
         // Show success message based on status
-        if (status == NewOrderStatus.cancelledBySeller ||
-            status == NewOrderStatus.cancelledByUser) {
+        if (status == OrderStatus.cancelledBySeller ||
+            status == OrderStatus.cancelledByUser) {
           ToastBar.show(context, "Order Cancelled Successfully");
         } else {
           ToastBar.show(context, "Order Status Updated Successfully");

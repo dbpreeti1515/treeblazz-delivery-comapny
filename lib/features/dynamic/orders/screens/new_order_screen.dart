@@ -26,18 +26,18 @@ class NewOrderScreen extends StatelessWidget {
           vertical: height * 0.01,
           horizontal: width * 0.045,
         ),
-        child: Obx((){
+        child: Obx(() {
           final newOrders = orderController.filteredOrders
-              .where((order) => order.status == NewOrderStatus.packed)
+              .where((order) => order.status == OrderStatus.packed)
               .toList();
           if (newOrders.isEmpty) {
             return Center(
                 child: MyTextPoppines(
-                  text: "No Order found ..!",
-                  fontSize: width * 0.035,
-                  color: AppColor.redColor,
-                  fontWeight: FontWeight.w500,
-                ));
+              text: "No Order found ..!",
+              fontSize: width * 0.035,
+              color: AppColor.redColor,
+              fontWeight: FontWeight.w500,
+            ));
           }
           return ListView.builder(
             itemCount: newOrders.length,

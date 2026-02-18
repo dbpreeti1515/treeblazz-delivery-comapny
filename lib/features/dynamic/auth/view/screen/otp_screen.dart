@@ -18,7 +18,7 @@ class OtpScreen extends StatelessWidget {
     final controller = Get.put(OtpController());
 
     return Scaffold(
-      appBar: MyAppBar(
+      appBar: const MyAppBar(
         text: 'Verification',
       ),
       body: Padding(
@@ -43,7 +43,8 @@ class OtpScreen extends StatelessWidget {
               SvgPicture.asset(
                 AppSvg.otp,
                 height: height * 0.1,
-                color: AppColor.redColor,
+                colorFilter:
+                    const ColorFilter.mode(AppColor.redColor, BlendMode.srcIn),
               ),
               SizedBox(height: height * 0.005),
               Obx(() => Text(
@@ -51,7 +52,7 @@ class OtpScreen extends StatelessWidget {
                     style: const TextStyle(
                         fontSize: 18, fontWeight: FontWeight.bold),
                   )),
-              SizedBox(height: 30),
+              const SizedBox(height: 30),
               Center(
                 child: Obx(() {
                   return Row(
@@ -70,22 +71,25 @@ class OtpScreen extends StatelessWidget {
                               width: isFocused ? 2 : 1),
                           borderRadius: BorderRadius.circular(8),
                         ),
-                        child: TextField(
-                          controller: controller.controllers[index],
-                          onChanged: (value) =>
-                              controller.handleChange(value, index, context),
-                          textAlign: TextAlign.center,
-                          keyboardType: TextInputType.number,
-                          maxLength: 1,
-                          decoration: const InputDecoration(
-                            counterText: '',
-                            border: InputBorder.none,
+                        child: Center(
+                          child: TextField(
+                            controller: controller.controllers[index],
+                            onChanged: (value) =>
+                                controller.handleChange(value, index, context),
+                            textAlign: TextAlign.center,
+                            keyboardType: TextInputType.number,
+                            maxLength: 1,
+                            decoration: const InputDecoration(
+                                counterText: '',
+                                border: InputBorder.none,
+                                isCollapsed: true),
+                            style: TextStyle(
+                                fontSize: 18,
+                                fontWeight: FontWeight.bold,
+                                color: isFocused
+                                    ? AppColor.redColor
+                                    : Colors.black),
                           ),
-                          style: TextStyle(
-                              fontSize: 18,
-                              fontWeight: FontWeight.bold,
-                              color:
-                                  isFocused ? AppColor.redColor : Colors.black),
                         ),
                       );
                     }),

@@ -1,7 +1,3 @@
-
-
-import 'dart:developer';
-
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:get/get.dart';
 import 'package:tb_company/data/models/deliveryCompanyModel.dart';
@@ -19,7 +15,7 @@ class UserController extends GetxController {
   final RxBool userLoading = false.obs;
   final userRepository = Get.put(DeliveryCompanyRepository());
   final filePicker = Get.put(FilePickerController());
-   Rx<DeliveryCompanyModel> user = DeliveryCompanyModel.empty().obs;
+  Rx<DeliveryCompanyModel> user = DeliveryCompanyModel.empty().obs;
   RxBool updateProfilePictureLoading = false.obs;
   // Save user Record from any Registration provider
   Future<void> saveUserRecord(UserCredential? userCredential) async {
@@ -27,7 +23,6 @@ class UserController extends GetxController {
       if (userCredential != null) {
         // Map Data
         final user = DeliveryCompanyModel(
-
           id: userCredential.user!.uid,
           userName: userCredential.user!.displayName ?? "",
           email: userCredential.user!.email ?? "",
@@ -61,11 +56,12 @@ class UserController extends GetxController {
         return;
       }
 
-      final user = await userRepository.fetchDeliveryCompanyDetails(FirebaseAuth.instance.currentUser!.uid);
+      final user = await userRepository
+          .fetchDeliveryCompanyDetails(FirebaseAuth.instance.currentUser!.uid);
       print(user.toString());
       this.user(user);
       this.user.refresh();
-    } catch (e,stackTrace) {
+    } catch (e, stackTrace) {
       user(DeliveryCompanyModel.empty());
       MySnackBar.showError(title: e.toString());
       print('Error: $e');

@@ -9,11 +9,11 @@ enum ProductCategory {
   edibles,
   smoking,
 }
-enum NewOrderStatus {
+
+enum OrderStatus {
   placed,
   processed,
   packed,
-  shipped,
   outForDelivery,
   driverAssigned,
   delivered,
@@ -22,8 +22,11 @@ enum NewOrderStatus {
   returned,
   refunded,
 }
-enum PaymentMode { paySwifter,cod, creditCard, debitCard, stripe }
+
+enum PaymentMode { paySwifter, cod, creditCard, debitCard, stripe }
+
 enum DeliveryOption { now, schedule }
+
 enum ProductCategories {
   cannabis,
   vegitable,
@@ -31,64 +34,49 @@ enum ProductCategories {
   homeCare,
   drinks,
 }
+
 enum Role {
   user,
   driver,
   partner,
   deliveryCompany,
 }
+
 // Extension to help with converting the enum to string and vice versa
 extension RoleExtension on Role {
   String get name => this.toString().split('.').last;
 
   static Role fromString(String roleString) {
     return Role.values.firstWhere(
-          (role) => role.name == roleString,
-      orElse: () => Role.deliveryCompany, // Default to 'user' if no match is found
+      (role) => role.name == roleString,
+      orElse: () =>
+          Role.deliveryCompany, // Default to 'user' if no match is found
     );
   }
 }
+
 enum SnackbarType { success, error, warning, info }
-// enum UserOrderStatus {
-//   pending,
-//   order,
-//   cancelled,
-//   processing,
-//   outOfDelivery,
-//   delivered,
-//   rate
+
+// enum OrderStatus {
+//   // User app statuses
+//   placed, // Order placed by user
+//   cancelled, // Order cancelled by the user
+
+//   // Partner app statuses
+//   accept,
+//   preparing, // Order is being prepared by the partner
+//   readyForPickup, // Order is ready for pickup by the driver --> show order to delivery company
+//   pickedUpByDriver, // Order picked up by the driver from the partner
+
+//   // Driver app statuses
+//   outForDelivery, // Driver is en route for delivery
+//   delivered, // Order has been delivered by the driver
 // }
 
-// enum DriverDeliveryStatus {
-//   pending,
-//   accepted,
-//   pickup,
-//   delivered,
-//   cancelled,
-// }
-
-// enum PartnerOrderStatus {
-//   received,
-//   accepted,
-//   processing,
-//   readyForPickup,
-//   outForDelivery,
-//   delivered,
-//   cancelled,
-// }
-
-enum OrderStatus {
-  // User app statuses
-  placed, // Order placed by user
-  cancelled, // Order cancelled by the user
-
-  // Partner app statuses
-  accept,
-  preparing, // Order is being prepared by the partner
-  readyForPickup, // Order is ready for pickup by the driver --> show order to delivery company
-  pickedUpByDriver, // Order picked up by the driver from the partner
-
-  // Driver app statuses
-  outForDelivery, // Driver is en route for delivery
-  delivered, // Order has been delivered by the driver
+enum DateFilter {
+  all,
+  lastDay,
+  lastWeek,
+  lastMonth,
+  lastYear,
 }

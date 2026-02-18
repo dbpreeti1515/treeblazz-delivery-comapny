@@ -1,20 +1,16 @@
-import 'dart:developer' as log;
-import 'dart:math';
+// ignore_for_file: collection_methods_unrelated_type
 
+import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-import 'package:tb_company/data/models/order.dart';
 import 'package:tb_company/data/models/products.dart';
 import 'package:tb_company/utils/comman/my_text.dart';
 import 'package:tb_company/utils/constant/appList.dart';
 import 'package:tb_company/utils/constant/app_colors.dart';
 import 'package:tb_company/utils/constant/app_images.dart';
-import 'package:tb_company/utils/constant/app_text.dart';
 import 'package:tb_company/utils/constant/enum.dart';
 import 'package:tb_company/utils/extensions/extensions.dart';
-
-import '../data/models/address_model.dart';
 
 class Utils {
   // Private constructor
@@ -37,11 +33,13 @@ class Utils {
       highlightColor: Colors.transparent,
     );
   }
+
   static String capitalizeEachWord(String value) {
     return value
         .split(' ')
-        .map((word) =>
-    word.isNotEmpty ? '${word[0].toUpperCase()}${word.substring(1).toLowerCase()}' : '')
+        .map((word) => word.isNotEmpty
+            ? '${word[0].toUpperCase()}${word.substring(1).toLowerCase()}'
+            : '')
         .join(' ');
   }
 
@@ -65,8 +63,6 @@ class Utils {
         return "Edibles";
       case ProductCategory.smoking:
         return "Smoking Accessories";
-      default:
-        return "Unknown";
     }
   }
 
@@ -88,17 +84,28 @@ class Utils {
 
   // Fuction take orderStatus enum and return  string
   static String getOrderStatusString(OrderStatus status) {
-    List<String> orderStatus = [
-      "Placed",
-      "Cancelled",
-      "Accepted",
-      "Preparing",
-      "Ready For Pickup",
-      "Picked Up By Driver",
-      "Out For Delivery",
-      "Delivered",
-    ];
-    return orderStatus[status.index];
+    switch (status) {
+      case OrderStatus.placed:
+        return "Placed";
+      case OrderStatus.processed:
+        return "Processed";
+      case OrderStatus.packed:
+        return "Packed";
+      case OrderStatus.outForDelivery:
+        return "Out For Delivery";
+      case OrderStatus.driverAssigned:
+        return "Driver Assigned";
+      case OrderStatus.delivered:
+        return "Delivered";
+      case OrderStatus.cancelledByUser:
+        return "Cancelled By User";
+      case OrderStatus.cancelledBySeller:
+        return "Cancelled By Seller";
+      case OrderStatus.returned:
+        return "Returned";
+      case OrderStatus.refunded:
+        return "Refunded";
+    }
   }
 
   // Function generating 100 products
@@ -176,7 +183,7 @@ class Utils {
   //         products: orderCartItems,
   //
   //         status:
-  //             NewOrderStatus.values[random.nextInt(OrderStatus.values.length)],
+  //             OrderStatus.values[random.nextInt(OrderStatus.values.length)],
   //         // storeName: "CBD VEG STORE",
   //         subTotal: double.parse(subTotal.toStringAsFixed(2)),
   //         tax: double.parse(tax.toStringAsFixed(2)),
@@ -194,11 +201,11 @@ class Utils {
   // }
 
   // Checking the order status and on based of it its returing row
-  static Row checkOrderStatus(NewOrderStatus status, double width) {
+  static Row checkOrderStatus(OrderStatus status, double width) {
     Color statusColor = AppColor.statusColors[status] != null
         ? AppColor.statusColors[status]!
         : AppColor.darkBlue;
-    String statusText = status!=null ? status.name : "Order Pending";
+    String statusText = getOrderStatusString(status);
 
     return Row(
       children: [
@@ -216,10 +223,11 @@ class Utils {
       ],
     );
   }
+
   static void onErrorHandler(
-      Object? error,
-      StackTrace stackTrace,
-      ) {
+    Object? error,
+    StackTrace stackTrace,
+  ) {
     ("$error $stackTrace").log.log();
   }
 }

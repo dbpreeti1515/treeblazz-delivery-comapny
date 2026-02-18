@@ -14,7 +14,7 @@
 // import '../../utils/constants/enum.dart';
 //
 // class OrderStatusHistory {
-//   final NewOrderStatus status;
+//   final OrderStatus status;
 //   final DateTime startDate;
 //   final DateTime? endDate;
 //   final String? reason;
@@ -39,8 +39,8 @@
 //   // fromJson
 //   factory OrderStatusHistory.fromJson(Map<String, dynamic> data) {
 //     return OrderStatusHistory(
-//       status: NewOrderStatus.values.firstWhere(
-//               (e) => e.toString() == 'NewOrderStatus.${data['status']}'),
+//       status: OrderStatus.values.firstWhere(
+//               (e) => e.toString() == 'OrderStatus.${data['status']}'),
 //       startDate: data['startDate'].toDate(),
 //       endDate: data['endDate']?.toDate(),
 //       reason: data['reason'],
@@ -57,9 +57,8 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 
 import '../../utils/constant/enum.dart';
 
-
 class OrderStatusHistory {
-  final NewOrderStatus status;
+  final OrderStatus status;
   final DateTime startDate;
   final DateTime? endDate;
   final String? reason;
@@ -95,9 +94,9 @@ class OrderStatusHistory {
     }
 
     return OrderStatusHistory(
-      status: NewOrderStatus.values.firstWhere(
-            (e) => e.toString() == 'NewOrderStatus.${data['status']}',
-        orElse: () => NewOrderStatus.placed,
+      status: OrderStatus.values.firstWhere(
+        (e) => e.toString() == 'OrderStatus.${data['status']}',
+        orElse: () => OrderStatus.placed,
       ),
       startDate: parseDate(data['startDate']),
       endDate: data['endDate'] != null ? parseDate(data['endDate']) : null,

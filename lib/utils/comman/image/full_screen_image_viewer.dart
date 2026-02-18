@@ -1,96 +1,233 @@
-// ignore_for_file: public_member_api_docs, sort_constructors_first
-import 'package:cached_network_image/cached_network_image.dart';
-
 import 'package:flutter/material.dart';
+import 'package:tb_company/utils/constant/app_colors.dart';
 
-import '../../constant/app_colors.dart';
-import '../../constant/app_images.dart';
-import '../my_text.dart';
+class ImageView {
+  static void showImageView({
+    required BuildContext context,
+    required String image,
+  }) {
+    showDialog(
+      context: context,
+      barrierDismissible: true,
+      barrierColor: Colors.black.withAlpha(200),
+      builder: (_) {
+        return Stack(
+          children: [
+            // Full screen image
+            SizedBox.expand(
+              child: InteractiveViewer(
+                minScale: 1,
+                maxScale: 4,
+                child: Image.network(
+                  image,
+                  fit: BoxFit.contain,
+                ),
+              ),
+            ),
 
+            // Close button
+            Positioned(
+              top: 12,
+              right: 16,
+              child: Container(
+                width: 50,
+                height: 50,
+                decoration: BoxDecoration(
+                  color: AppColor.white,
+                  borderRadius: BorderRadius.circular(100),
+                ),
+                clipBehavior: Clip.antiAlias,
+                child: IconButton(
+                  icon:
+                      const Icon(Icons.close, color: AppColor.black, size: 25),
+                  onPressed: () => Navigator.pop(context),
+                ),
+              ),
+            ),
+          ],
+        );
+      },
+    );
+  }
 
-class FullScreenImageView extends StatefulWidget {
-  final List images;
-  final int currentIndex;
-
-  const FullScreenImageView({
-    super.key,
-    required this.images,
-    required this.currentIndex,
-  });
-
-  @override
-  // ignore: library_private_types_in_public_api
-  _FullScreenImageViewState createState() => _FullScreenImageViewState();
+  /// Show image gallery with zoom and swipe functionality
+  static void showImageGallery({
+    required BuildContext context,
+    required List<String> images,
+    int initialIndex = 0,
+  }) {
+    showDialog(
+      context: context,
+      barrierDismissible: true,
+      barrierColor: Colors.black.withAlpha(200),
+      builder: (_) {
+        return _ImageGalleryViewer(images: images, initialIndex: initialIndex);
+      },
+    );
+  }
 }
 
-class _FullScreenImageViewState extends State<FullScreenImageView> {
-  int activeIndex = 0;
+class _ImageGalleryViewer extends StatefulWidget {
+  final List<String> images;
+  final int initialIndex;
+
+  const _ImageGalleryViewer({required this.images, this.initialIndex = 0});
+
+  @override
+  State<_ImageGalleryViewer> createState() => _ImageGalleryViewerState();
+}
+
+class _ImageGalleryViewerState extends State<_ImageGalleryViewer> {
+  late PageController _pageController;
+  late int _currentIndex;
+  final TransformationController _transformationController =
+      TransformationController();
 
   @override
   void initState() {
     super.initState();
-    activeIndex = widget.currentIndex;
+    _currentIndex = widget.initialIndex;
+    _pageController = PageController(initialPage: widget.initialIndex);
+  }
+
+  @override
+  void dispose() {
+    _pageController.dispose();
+    _transformationController.dispose();
+    super.dispose();
+  }
+
+  void _onPageChanged(int index) {
+    setState(() {
+      _currentIndex = index;
+      // Reset zoom when changing pages
+      _transformationController.value = Matrix4.identity();
+    });
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        backgroundColor: Colors.black,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back),
-          color: Colors.white,
-          onPressed: () => Navigator.pop(context),
-        ),
-      ),
-      backgroundColor: Colors.black,
-      // body: CarouselSlider.builder(
-      //   options: CarouselOptions(
-      //     height: double.infinity,
-      //     viewportFraction: 1,
-      //     initialPage: widget.currentIndex,
-      //     enableInfiniteScroll: false,
-      //     onPageChanged: (index, reason) {
-      //       setState(() {
-      //         activeIndex = index;
-      //       });
-      //     },
-      //   ),
-      //   itemCount: widget.images.length,
-      //   itemBuilder: (context, index, realIndex) {
-      //     final image = widget.images[index];
-      //     return InteractiveViewer(
-      //       // boundary of image
-      //       boundaryMargin: const EdgeInsets.all(50),
-      //       minScale: 0.05,
-      //       maxScale: 10,
-      //       child: CachedNetworkImage(
-      //         imageUrl: image,
-      //         fit: BoxFit.contain,
-      //         errorListener: (value) => const Icon(Icons.error),
-      //         errorWidget: (_, __, ___) => Image.asset(AppImages.imageNotFound),
-      //         placeholder: (context, url) => const Center(
-      //           child: CircularProgressIndicator(
-      //             color: AppColor.white,
-      //           ),
-      //         ),
-      //       ),
-      //     );
-      //   },
-      // ),
-      bottomNavigationBar: widget.images.length != 1
-          ? Container(
-              color: AppColor.white.withOpacity(0.3),
-              margin: const EdgeInsets.symmetric(horizontal: 50, vertical: 30),
-              padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 4),
-              child: MyTextPoppines(
-                text: "${activeIndex + 1}/${widget.images.length}",
-                color: AppColor.white,
-                fontWeight: FontWeight.w600,
-                textAlign: TextAlign.center,
+      backgroundColor: Colors.transparent,
+      body: Stack(
+        children: [
+          // Image gallery with PageView
+          PageView.builder(
+            controller: _pageController,
+            itemCount: widget.images.length,
+            onPageChanged: _onPageChanged,
+            itemBuilder: (context, index) {
+              return InteractiveViewer(
+                transformationController: _transformationController,
+                minScale: 0.5,
+                maxScale: 4.0,
+                panEnabled: true,
+                scaleEnabled: true,
+                child: Center(
+                  child: Image.network(
+                    widget.images[index],
+                    fit: BoxFit.contain,
+                    width: double.infinity,
+                    height: double.infinity,
+                  ),
+                ),
+              );
+            },
+          ),
+
+          // Close button
+          Positioned(
+            top: MediaQuery.of(context).padding.top + 12,
+            right: 16,
+            child: Container(
+              width: 50,
+              height: 50,
+              decoration: BoxDecoration(
+                color: AppColor.black,
+                borderRadius: BorderRadius.circular(100),
               ),
-            )
-          : const SizedBox(),
+              child: IconButton(
+                icon: const Icon(Icons.close, color: AppColor.white, size: 28),
+                onPressed: () => Navigator.pop(context),
+              ),
+            ),
+          ),
+
+          // Image counter indicator (only show if more than 1 image)
+          if (widget.images.length > 1)
+            Positioned(
+              top: MediaQuery.of(context).padding.top + 12,
+              left: 16,
+              child: Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 6,
+                ),
+                decoration: BoxDecoration(
+                  color: Colors.black.withValues(alpha: 0.5),
+                  borderRadius: BorderRadius.circular(20),
+                ),
+                child: Text(
+                  '${_currentIndex + 1} / ${widget.images.length}',
+                  style: const TextStyle(
+                    color: AppColor.white,
+                    fontSize: 14,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+              ),
+            ),
+
+          // Navigation arrows (only show if more than 1 image)
+          if (widget.images.length > 1) ...[
+            // Previous button
+            if (_currentIndex > 0)
+              Positioned(
+                left: 16,
+                top: 0,
+                bottom: 0,
+                child: Center(
+                  child: IconButton(
+                    icon: const Icon(
+                      Icons.chevron_left,
+                      color: AppColor.white,
+                      size: 32,
+                    ),
+                    onPressed: () {
+                      _pageController.previousPage(
+                        duration: const Duration(milliseconds: 300),
+                        curve: Curves.easeInOut,
+                      );
+                    },
+                  ),
+                ),
+              ),
+
+            // Next button
+            if (_currentIndex < widget.images.length - 1)
+              Positioned(
+                right: 16,
+                top: 0,
+                bottom: 0,
+                child: Center(
+                  child: IconButton(
+                    icon: const Icon(
+                      Icons.chevron_right,
+                      color: AppColor.white,
+                      size: 32,
+                    ),
+                    onPressed: () {
+                      _pageController.nextPage(
+                        duration: const Duration(milliseconds: 300),
+                        curve: Curves.easeInOut,
+                      );
+                    },
+                  ),
+                ),
+              ),
+          ],
+        ],
+      ),
     );
   }
 }

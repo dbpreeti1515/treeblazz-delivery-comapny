@@ -1,11 +1,9 @@
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../../constant/app_colors.dart';
 import '../../constant/app_images.dart';
 import '../shimmer/app_shimmer_effect.dart';
-
 
 class AppCircularImage extends StatelessWidget {
   const AppCircularImage({

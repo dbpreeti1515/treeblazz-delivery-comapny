@@ -6,7 +6,7 @@ class ShipmentModel {
   final String trackingNumber;
   final String driverId;
   final String vehicleInfo;
-  final NewOrderStatus currentStatus;
+  final OrderStatus currentStatus;
   final DateTime estimatedDeliveryTime;
   final List<OrderStatusHistory> statusHistory;
 
@@ -38,8 +38,10 @@ class ShipmentModel {
       trackingNumber: json['trackingNumber'] ?? '',
       driverId: json['driverId'] ?? '',
       vehicleInfo: json['vehicleInfo'] ?? '',
-      currentStatus: NewOrderStatus.values.firstWhere(
-              (e) => e.toString() == 'NewOrderStatus.${json['currentStatus']}'),
+      currentStatus: OrderStatus.values.firstWhere(
+        (e) => e.toString() == 'OrderStatus.${json['currentStatus']}',
+        orElse: () => OrderStatus.placed,
+      ),
       estimatedDeliveryTime: DateTime.parse(json['estimatedDeliveryTime']),
       statusHistory: (json['statusHistory'] as List? ?? [])
           .map((e) => OrderStatusHistory.fromJson(e))
