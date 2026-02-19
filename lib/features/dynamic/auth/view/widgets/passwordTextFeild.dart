@@ -36,7 +36,7 @@ class _PasswordTextFeildState extends State<PasswordTextFeild> {
       borderRadius: BorderRadius.circular(width * 0.02),
       borderSide: BorderSide(
         width: width * 0.002,
-        color: Colors.grey.withOpacity(0.4),
+        color: Colors.grey.withValues(alpha: 0.4),
       ),
     );
     return Column(
@@ -46,7 +46,7 @@ class _PasswordTextFeildState extends State<PasswordTextFeild> {
         // MyTextPoppines(
         //   text: widget.headingText,
         //   fontSize: width * 0.04,
-        //   color: Colors.black.withOpacity(0.4),
+        //   color: Colors.black.withValues(alpha :0.4),
         //   fontWeight: FontWeight.w600,
         // ),
         // SizedBox(height: height * 0.01),
@@ -68,7 +68,7 @@ class _PasswordTextFeildState extends State<PasswordTextFeild> {
             labelText: widget.headingText,
             labelStyle: TextStyle(
               fontSize: width * 0.038,
-              color: AppColor.black.withOpacity(0.6),
+              color: AppColor.black.withValues(alpha: 0.6),
               fontWeight: FontWeight.w500,
             ),
             // hintStyle: TextStyle(
@@ -94,17 +94,17 @@ class _PasswordTextFeildState extends State<PasswordTextFeild> {
             ),
             prefixIcon: Icon(
               widget.prefixIcon ?? Iconsax.password_check_copy,
-              color: AppColor.black.withOpacity(0.6),
+              color: AppColor.black.withValues(alpha: 0.6),
             ),
             suffixIcon: IconButton(
               icon: _passVisibility
                   ? Icon(
                       Iconsax.eye_copy,
-                      color: AppColor.black.withOpacity(0.5),
+                      color: AppColor.black.withValues(alpha: 0.5),
                     )
                   : Icon(
                       Iconsax.eye_slash_copy,
-                      color: AppColor.black.withOpacity(0.6),
+                      color: AppColor.black.withValues(alpha: 0.6),
                     ),
               onPressed: () {
                 _passVisibility = !_passVisibility;

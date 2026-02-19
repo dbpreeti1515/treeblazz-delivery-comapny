@@ -30,13 +30,12 @@ class VehicleSection extends StatelessWidget {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
 
-
     return Obx(() {
       return
-      //   controller.vehicleLocalList.isEmpty?
-      // Center(child: Text('No vehicles available.'))
-      //     :
-      Column(
+          //   controller.vehicleLocalList.isEmpty?
+          // Center(child: Text('No vehicles available.'))
+          //     :
+          Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisAlignment: MainAxisAlignment.start,
         children: [
@@ -57,7 +56,7 @@ class VehicleSection extends StatelessWidget {
               borderRadius: BorderRadius.circular(width * 0.02),
               border: Border.all(
                 width: width * 0.002,
-                color: Colors.grey.withOpacity(0.4),
+                color: Colors.grey.withValues(alpha: 0.4),
               ),
             ),
             child: Column(
@@ -74,7 +73,7 @@ class VehicleSection extends StatelessWidget {
                     vehicle.vehicleNameController.text = value;
                     // addDriverController.updateVehicleList(
                     //     index, vehicle); // Update vehicle in the list
-                    addDriverController.driverFormKey.currentState!.validate();
+                    addDriverController.driverFormKey.currentState?.validate();
                   },
                 ),
 
@@ -86,7 +85,7 @@ class VehicleSection extends StatelessWidget {
                   keyboardType: TextInputType.text,
                   validator: Validator().nullValidator,
                   onChanged: (value) {
-                   // addDriverController.driverFormKey.currentState!.validate();
+                    // addDriverController.driverFormKey.currentState!.validate();
                   },
                 ),
                 SizedBox(height: height * 0.015),
@@ -94,7 +93,7 @@ class VehicleSection extends StatelessWidget {
                 MyTextPoppines(
                   text: "Vehicle Type",
                   fontSize: width * 0.038,
-                  color: Colors.black.withOpacity(0.4),
+                  color: Colors.black.withValues(alpha: 0.4),
                   fontWeight: FontWeight.w600,
                 ),
                 SizedBox(height: height * 0.005),
@@ -107,7 +106,7 @@ class VehicleSection extends StatelessWidget {
                     borderRadius: BorderRadius.circular(width * 0.02),
                     border: Border.all(
                       width: width * 0.002,
-                      color: Colors.grey.withOpacity(0.4),
+                      color: Colors.grey.withValues(alpha: 0.4),
                     ),
                   ),
                   child: Row(
@@ -118,7 +117,7 @@ class VehicleSection extends StatelessWidget {
                             value: vehicle.selectedVehicleType.value,
                             icon: Icon(
                               CupertinoIcons.chevron_down,
-                              color: AppColor.black.withOpacity(0.6),
+                              color: AppColor.black.withValues(alpha: 0.6),
                             ),
                             iconSize: width * 0.05,
                             onChanged: (String? newValue) {
@@ -132,7 +131,8 @@ class VehicleSection extends StatelessWidget {
                                   child: MyTextPoppines(
                                     text: value,
                                     fontSize: width * 0.038,
-                                    color: AppColor.black.withOpacity(0.6),
+                                    color:
+                                        AppColor.black.withValues(alpha: 0.6),
                                     fontWeight: FontWeight.w500,
                                   ),
                                 );
@@ -148,7 +148,7 @@ class VehicleSection extends StatelessWidget {
                 MyTextPoppines(
                   text: "License Details",
                   fontSize: width * 0.038,
-                  color: Colors.black.withOpacity(0.4),
+                  color: Colors.black.withValues(alpha: 0.4),
                   fontWeight: FontWeight.w600,
                 ),
                 SizedBox(height: height * 0.005),
@@ -201,7 +201,7 @@ class VehicleSection extends StatelessWidget {
                 MyTextPoppines(
                   text: "Registration Details",
                   fontSize: width * 0.038,
-                  color: Colors.black.withOpacity(0.4),
+                  color: Colors.black.withValues(alpha: 0.4),
                   fontWeight: FontWeight.w600,
                 ),
                 SizedBox(height: height * 0.005),
@@ -222,8 +222,8 @@ class VehicleSection extends StatelessWidget {
                           keyboardType: TextInputType.name,
                           validator: Validator().nullValidator,
                           onChanged: (value) {
-                            addDriverController.driverFormKey.currentState!
-                                .validate();
+                            addDriverController.driverFormKey.currentState
+                                ?.validate();
                           },
                         ),
                       ),
@@ -256,7 +256,7 @@ class VehicleSection extends StatelessWidget {
                 MyTextPoppines(
                   text: "Insurance Details",
                   fontSize: width * 0.038,
-                  color: Colors.black.withOpacity(0.4),
+                  color: Colors.black.withValues(alpha: 0.4),
                   fontWeight: FontWeight.w600,
                 ),
                 SizedBox(height: height * 0.005),
@@ -367,7 +367,7 @@ class VehicleSection extends StatelessWidget {
 //               borderRadius: BorderRadius.circular(width * 0.02),
 //               border: Border.all(
 //                 width: width * 0.002,
-//                 color: Colors.grey.withOpacity(0.4),
+//                 color: Colors.grey.withValues(alpha :0.4),
 //               ),
 //             ),
 //             child: Column(
@@ -427,7 +427,7 @@ class VehicleSection extends StatelessWidget {
 //               borderRadius: BorderRadius.circular(width * 0.02),
 //               border: Border.all(
 //                 width: width * 0.002,
-//                 color: Colors.grey.withOpacity(0.4),
+//                 color: Colors.grey.withValues(alpha :0.4),
 //               ),
 //             ),
 //             child: Padding(
@@ -459,7 +459,7 @@ class VehicleSection extends StatelessWidget {
 //                   MyTextPoppines(
 //                     text: "Vehicle Type",
 //                     fontSize: width * 0.038,
-//                     color: Colors.black.withOpacity(0.4),
+//                     color: Colors.black.withValues(alpha :0.4),
 //                     fontWeight: FontWeight.w600,
 //                   ),
 //                   SizedBox(height: height * 0.005),
@@ -472,7 +472,7 @@ class VehicleSection extends StatelessWidget {
 //                       borderRadius: BorderRadius.circular(width * 0.02),
 //                       border: Border.all(
 //                         width: width * 0.002,
-//                         color: Colors.grey.withOpacity(0.4),
+//                         color: Colors.grey.withValues(alpha :0.4),
 //                       ),
 //                     ),
 //                     child: Row(
@@ -483,7 +483,7 @@ class VehicleSection extends StatelessWidget {
 //                               value: addDriverController.selectedVehicle.value,
 //                               icon: Icon(
 //                                 CupertinoIcons.chevron_down,
-//                                 color: AppColor.black.withOpacity(0.6),
+//                                 color: AppColor.black.withValues(alpha :0.6),
 //                               ),
 //                               iconSize: width * 0.05,
 //                               onChanged: (String? newValue) {
@@ -496,7 +496,7 @@ class VehicleSection extends StatelessWidget {
 //                                     child: MyTextPoppines(
 //                                       text: value,
 //                                       fontSize: width * 0.038,
-//                                       color: AppColor.black.withOpacity(0.6),
+//                                       color: AppColor.black.withValues(alpha :0.6),
 //                                       fontWeight: FontWeight.w500,
 //                                     ),
 //                                   );
@@ -524,7 +524,7 @@ class VehicleSection extends StatelessWidget {
 //                   MyTextPoppines(
 //                     text: "License Details",
 //                     fontSize: width * 0.038,
-//                     color: Colors.black.withOpacity(0.4),
+//                     color: Colors.black.withValues(alpha :0.4),
 //                     fontWeight: FontWeight.w600,
 //                   ),
 //                   SizedBox(height: height * 0.005),
@@ -578,7 +578,7 @@ class VehicleSection extends StatelessWidget {
 //                   MyTextPoppines(
 //                     text: "Registration Details",
 //                     fontSize: width * 0.038,
-//                     color: Colors.black.withOpacity(0.4),
+//                     color: Colors.black.withValues(alpha :0.4),
 //                     fontWeight: FontWeight.w600,
 //                   ),
 //                   SizedBox(height: height * 0.005),
@@ -631,7 +631,7 @@ class VehicleSection extends StatelessWidget {
 //                   MyTextPoppines(
 //                     text: "Insurance Details",
 //                     fontSize: width * 0.038,
-//                     color: Colors.black.withOpacity(0.4),
+//                     color: Colors.black.withValues(alpha :0.4),
 //                     fontWeight: FontWeight.w600,
 //                   ),
 //                   SizedBox(height: height * 0.005),
@@ -696,12 +696,12 @@ class VehicleSection extends StatelessWidget {
 //                 vertical: height * 0.01,
 //               ),
 //               decoration: BoxDecoration(
-//                 color: AppColor.redColor.withOpacity(0.1),
+//                 color: AppColor.redColor.withValues(alpha :0.1),
 //
 //                 borderRadius: BorderRadius.circular(width * 0.02),
 //                 border: Border.all(
 //                   width: width * 0.002,
-//                   color: AppColor.redColor.withOpacity(0.4),
+//                   color: AppColor.redColor.withValues(alpha :0.4),
 //                 ),
 //               ),
 //               child: Row(

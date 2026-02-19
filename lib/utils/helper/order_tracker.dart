@@ -444,7 +444,7 @@ class _OrderTrackerCardState extends State<OrderTrackerCard> {
                     fontSize: width * 0.033,
                     maxLines: 1,
                     fontWeight: FontWeight.w500,
-                    color: AppColor.black.withOpacity(0.5),
+                    color: AppColor.black.withValues(alpha: 0.5),
                   ),
                 ),
               ],
@@ -468,7 +468,8 @@ class _OrderTrackerCardState extends State<OrderTrackerCard> {
                         quarterTurns: 1,
                         child: LinearProgressIndicator(
                           value: widget.controller?.value ?? 0.0,
-                          backgroundColor: AppColor.greyColor.withOpacity(0.8),
+                          backgroundColor:
+                              AppColor.greyColor.withValues(alpha: 0.8),
                           color: widget.activeColor ?? Colors.green,
                         ),
                       ),

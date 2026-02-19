@@ -26,7 +26,7 @@ class DriverRepository extends GetxController {
     } on PlatformException catch (e) {
       throw PlatformExceptionHandler(e.code).message;
     } catch (e) {
-      throw 'Something wen wrong. Please try again';
+      throw 'Something went wrong. Please try again';
     }
   }
 
@@ -110,7 +110,7 @@ class DriverRepository extends GetxController {
     } on PlatformException catch (e) {
       throw PlatformExceptionHandler(e.code).message;
     } catch (e) {
-      throw 'Something wen wrong. Please try again';
+      throw 'Something went wrong. Please try again';
     }
   }
 
@@ -152,9 +152,10 @@ class DriverRepository extends GetxController {
     }
   }
 
-  Future<void> updateSingleField(productId, Map<String, dynamic> json) async {
+  Future<void> updateSingleField(
+      String driverId, Map<String, dynamic> json) async {
     try {
-      await _db.collection("Drivers").doc(productId).update(json);
+      await _db.collection("Drivers").doc(driverId).update(json);
     } on FirebaseException catch (e) {
       throw AppFirebaseException(e.code).message;
     } on FormatException catch (_) {
@@ -162,7 +163,7 @@ class DriverRepository extends GetxController {
     } on PlatformException catch (e) {
       throw PlatformExceptionHandler(e.code).message;
     } catch (e) {
-      throw 'Something wen wrong. Please try again';
+      throw 'Something went wrong. Please try again';
     }
   }
 
@@ -171,7 +172,7 @@ class DriverRepository extends GetxController {
       log(driver.toJson().toString());
       await _db
           .collection("Drivers")
-          .doc(driver.driverId)
+          .doc(driver.driverId!)
           .update(driver.toJson());
     } on FirebaseException catch (e) {
       throw AppFirebaseException(e.code).message;
@@ -180,7 +181,7 @@ class DriverRepository extends GetxController {
     } on PlatformException catch (e) {
       throw PlatformExceptionHandler(e.code).message;
     } catch (e) {
-      throw 'Something wen wrong. Please try again';
+      throw 'Something went wrong. Please try again';
     }
   }
 }

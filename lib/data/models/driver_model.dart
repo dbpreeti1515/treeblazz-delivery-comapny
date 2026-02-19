@@ -49,6 +49,50 @@ class DriverModel {
     this.role,
   });
 
+  DriverModel copyWith({
+    String? driverId,
+    String? userName,
+    String? name,
+    String? email,
+    String? phoneNumber,
+    String? profilePicture,
+    AddressModel? address,
+    double? latitude,
+    double? longitude,
+    List<VehicleInfoModel>? vehicleInfoModel,
+    List<DriverDeliveryHistory>? deliveryHistory,
+    double? averageRating,
+    bool? assignedOrders,
+    bool? status,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+    String? companyId,
+    String? document,
+    Role? role,
+  }) {
+    return DriverModel(
+      driverId: driverId ?? this.driverId,
+      userName: userName ?? this.userName,
+      name: name ?? this.name,
+      email: email ?? this.email,
+      phoneNumber: phoneNumber ?? this.phoneNumber,
+      profilePicture: profilePicture ?? this.profilePicture,
+      address: address ?? this.address,
+      latitude: latitude ?? this.latitude,
+      longitude: longitude ?? this.longitude,
+      vehicleInfoModel: vehicleInfoModel ?? this.vehicleInfoModel,
+      deliveryHistory: deliveryHistory ?? this.deliveryHistory,
+      averageRating: averageRating ?? this.averageRating,
+      assignedOrders: assignedOrders ?? this.assignedOrders,
+      status: status ?? this.status,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      companyId: companyId ?? this.companyId,
+      document: document ?? this.document,
+      role: role ?? this.role,
+    );
+  }
+
   factory DriverModel.fromJson(Map<String, dynamic> json) {
     return DriverModel(
       driverId: json['driverId'] as String?,
@@ -152,7 +196,8 @@ class DriverModel {
     final data = doc.data() as Map<String, dynamic>;
 
     return DriverModel(
-      driverId: data['driverId'], // ✅ get from document field, not doc.id
+      driverId: data['driverId'] ??
+          doc.id, // ✅ get from document field, or fallback to doc.id
       userName: data['userName'],
       name: data['name'],
       email: data['email'],

@@ -1,4 +1,3 @@
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:tb_company/features/dynamic/drivers/controller/driver_controller.dart';
@@ -155,7 +154,7 @@ class EditDriverController extends GetxController {
 
       // Update User Image Record
       Map<String, dynamic> data = {"profilePicture": imageUrl};
-      await driverRepository.updateSingleField(driver.value.driverId, data);
+      await driverRepository.updateSingleField(driver.value.driverId!, data);
       driver.value.profilePicture = imageUrl;
       DriverProfileCard driverProfileCard = DriverProfileCard(
         driver: driver,
@@ -235,7 +234,7 @@ class EditDriverController extends GetxController {
 
       // Update Firestore product document
       await driverRepository.updateSingleField(
-        driver.value.driverId,
+        driver.value.driverId!,
         data,
       );
 
@@ -312,15 +311,23 @@ class EditDriverController extends GetxController {
           var newVehicle = vehicleLocalList[i];
 
           // Compare relevant fields for each vehicle
-          if (oldVehicle.vehicleName != newVehicle?.vehicleNameController.text ||
-              oldVehicle.vehicleNumberPlate != newVehicle?.vehicleNumberController.text ||
+          if (oldVehicle.vehicleName !=
+                  newVehicle?.vehicleNameController.text ||
+              oldVehicle.vehicleNumberPlate !=
+                  newVehicle?.vehicleNumberController.text ||
               oldVehicle.vehicleType != newVehicle?.selectedVehicleType.value ||
-              oldVehicle.licenseNumber != newVehicle?.vehicleLicenseNumberController.text ||
-              oldVehicle.licenseExpiryDate != newVehicle?.licenseExpiryDate.text ||
-              oldVehicle.registrationExpiryDate != newVehicle?.registrationExpiryDate.text ||
-              oldVehicle.insuranceExpiryDate != newVehicle?.insuranceExpiryDate.text ||
-              oldVehicle.vehicleInsuranceNumber != newVehicle?.vehicleInsuranceNumberController.text ||
-              oldVehicle.registrationNumber != newVehicle?.vehicleRegistrationNumberController.text) {
+              oldVehicle.licenseNumber !=
+                  newVehicle?.vehicleLicenseNumberController.text ||
+              oldVehicle.licenseExpiryDate !=
+                  newVehicle?.licenseExpiryDate.text ||
+              oldVehicle.registrationExpiryDate !=
+                  newVehicle?.registrationExpiryDate.text ||
+              oldVehicle.insuranceExpiryDate !=
+                  newVehicle?.insuranceExpiryDate.text ||
+              oldVehicle.vehicleInsuranceNumber !=
+                  newVehicle?.vehicleInsuranceNumberController.text ||
+              oldVehicle.registrationNumber !=
+                  newVehicle?.vehicleRegistrationNumberController.text) {
             vehicleInfoChanged = true; // Vehicle information has changed
             break;
           }
@@ -337,8 +344,7 @@ class EditDriverController extends GetxController {
         return;
       }
 
-      final driverModel = DriverModel(
-        driverId: driver.value.driverId,
+      final updatedDriver = driver.value.copyWith(
         name: nameController.text.trim(),
         phoneNumber: phoneController.text.trim(),
         email: emailController.text.trim(),
@@ -348,15 +354,7 @@ class EditDriverController extends GetxController {
           city: cityController.text.trim(),
           state: stateController.text.trim(),
         ),
-        status: true,
         updatedAt: DateTime.now(),
-        createdAt: driver.value.createdAt,
-        assignedOrders: driver.value.assignedOrders,
-        averageRating: 0,
-        document: driver.value.document,
-        latitude: 0,
-        longitude: 0,
-        companyId: FirebaseAuth.instance.currentUser!.uid,
         vehicleInfoModel: vehicleLocalList.map((vehicle) {
           return VehicleInfoModel(
             vehicleType: vehicle?.selectedVehicleType.value,
@@ -372,39 +370,36 @@ class EditDriverController extends GetxController {
             licenseNumber: vehicle?.vehicleLicenseNumberController.text.trim(),
           );
         }).toList(),
-        deliveryHistory: [],
-        profilePicture: driver.value.profilePicture,
       );
 
-      // Create Product Model
+      // Save Driver to Firebase Firestore
+      await driverRepository.updateDriverDetails(updatedDriver);
 
-      // Save Product to Firebase Firestore
-      await driverRepository.updateDriverDetails(driverModel);
+      // Clear All Controllers (Optional: you might want to keep some if you stay on screen)
+      // clearAll();
 
-      // Clear All Controllers
-      clearAll();
-
-      // Fetch Products Again
+      // Fetch Drivers Again
       await driverRepository.fetchDrivers();
 
       FullScreenLoader.stopLoading(); // Remove Loader
       allDriverController.refreshDrivers();
       driverController.refreshDrivers();
+
       // Show Success Message
       MySnackBar.showSuccess(
-        title: "Product Updated",
-        message: "Product has been updated successfully.",
+        title: "Driver Updated",
+        message: "Driver details have been updated successfully.",
       );
 
       // Redirect to Back Screen
       Navigator.of(Get.context!).pop();
     } catch (e, stackTrace) {
-      print('Error updating product: $e and stack trace: $stackTrace');
+      print('Error updating driver: $e and stack trace: $stackTrace');
       FullScreenLoader.stopLoading(); // Remove Loader
       MySnackBar.showWarning(
         title: "Oh snap!",
         message:
-            "Something went wrong while updating product. Please try again later.",
+            "Something went wrong while updating driver. Please try again later. Error: $e",
       );
     }
   }

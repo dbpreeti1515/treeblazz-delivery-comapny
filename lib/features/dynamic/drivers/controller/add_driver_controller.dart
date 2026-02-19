@@ -68,7 +68,7 @@ class AddDriverController extends GetxController {
     );
     if (driverIdentityFile?.value != null) {
       Get.snackbar(
-        backgroundColor: Colors.white.withOpacity(0.8),
+        backgroundColor: Colors.white.withValues(alpha: 0.8),
         "File Selected",
         driverIdentityFile?.value?.files.first.name ?? '',
         snackPosition: SnackPosition.BOTTOM,

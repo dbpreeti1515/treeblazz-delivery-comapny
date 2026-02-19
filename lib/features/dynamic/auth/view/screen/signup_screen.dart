@@ -165,7 +165,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                               color: Colors.transparent,
                               shadows: [
                                 Shadow(
-                                  color: Colors.black.withOpacity(0.6),
+                                  color: Colors.black.withValues(alpha: 0.6),
                                   offset: const Offset(0, -2),
                                 )
                               ],
@@ -199,7 +199,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                               color: Colors.transparent,
                               shadows: [
                                 Shadow(
-                                  color: Colors.black.withOpacity(0.6),
+                                  color: Colors.black.withValues(alpha: 0.6),
                                   offset: const Offset(0, -2),
                                 )
                               ],
