@@ -112,8 +112,14 @@ class AppFirebaseException implements Exception {
         return 'The action code is invalid. Please check the code and try again.';
       case 'credential-already-in-use':
         return 'This credential is already associated with a different user account.';
+      case 'permission-denied':
+        return 'Permission denied. Please check your permissions.';
+      case 'not-found':
+        return 'The requested document was not found.';
+      case 'already-exists':
+        return 'The document already exists.';
       default:
-        return 'An unexpected Firebase error occurred. Please try again.';
+        return 'An unexpected Firebase error occurred ($code). Please try again.';
     }
   }
 }

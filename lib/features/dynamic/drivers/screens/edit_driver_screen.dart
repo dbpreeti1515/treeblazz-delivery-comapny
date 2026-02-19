@@ -230,8 +230,9 @@ class EditDriverScreen extends GetView<EditDriverController> {
                         );
                       }
                     }),
+                    SizedBox(height: height * 0.025),
                     CustomButton(
-                      buttonColor: AppColor.redColor.withOpacity(0.8),
+                      buttonColor: AppColor.redColor.withValues(alpha: 0.8),
                       hspacing: width * 0.06,
                       text: "Change Document",
                       onTap: () => controller.changeDocumentImage(),
@@ -284,11 +285,11 @@ class EditDriverScreen extends GetView<EditDriverController> {
                   padding: EdgeInsets.symmetric(
                       horizontal: width * 0.02, vertical: height * 0.01),
                   decoration: BoxDecoration(
-                    color: AppColor.redColor.withOpacity(0.1),
+                    color: AppColor.redColor.withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(width * 0.02),
                     border: Border.all(
                         width: width * 0.002,
-                        color: AppColor.redColor.withOpacity(0.4)),
+                        color: AppColor.redColor.withValues(alpha: 0.4)),
                   ),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,

@@ -16,13 +16,12 @@ class OrderDetailsOrderCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
-    final orderDetailsController = Get.put(OrderDetailsController(order: order));
+    final orderDetailsController =
+        Get.put(OrderDetailsController(order: order));
 
-
-    return Obx((){
+    return Obx(() {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.end,
-
         children: [
           SizedBox(height: height * 0.02),
           Row(
@@ -46,17 +45,16 @@ class OrderDetailsOrderCard extends StatelessWidget {
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(width * 0.015),
               border: Border.all(
-                color: AppColor.greyColor.withOpacity(0.4),
+                color: AppColor.greyColor.withValues(alpha: 0.4),
               ),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-
-
                 buildDetailes(context, "Order Number", order.id),
                 buildDetailes(context, "Placed Date", order.date),
-                buildDetailes(context, "Store Name", orderDetailsController.store.value.storeName??''),
+                buildDetailes(context, "Store Name",
+                    orderDetailsController.store.value.storeName ?? ''),
 
                 // SizedBox(height: height * 0.005),
                 // MyTextSansPro(
@@ -104,5 +102,3 @@ class OrderDetailsOrderCard extends StatelessWidget {
     );
   }
 }
-
-

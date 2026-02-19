@@ -8,7 +8,9 @@ import '../constant/app_sizer.dart';
 import '../constant/enum.dart';
 import '../helper/debouncing.dart';
 import 'my_text.dart';
+
 final AppDebouncer _debouncer = AppDebouncer(milliseconds: 500);
+
 class MySnackBar {
   static void show(BuildContext context, String content) {
     final snackBar = SnackBar(
@@ -101,7 +103,7 @@ class MySnackBar {
         content: Container(
           padding: const EdgeInsets.all(10.0),
           decoration: BoxDecoration(
-            color: Colors.black.withOpacity(0.8),
+            color: Colors.black.withValues(alpha: 0.8),
             borderRadius: BorderRadius.circular(8),
           ),
           child: Center(
@@ -124,6 +126,7 @@ class MySnackBar {
       ),
     );
   }
+
   static void showSnackbar({
     required BuildContext context,
     required String title,

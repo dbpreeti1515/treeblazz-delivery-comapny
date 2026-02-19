@@ -148,7 +148,7 @@ class MyTextFeild extends StatelessWidget {
 //     OutlineInputBorder lineBorder = OutlineInputBorder(
 //       borderSide: BorderSide(
 //         width: width * 0.002,
-//         color: Colors.black.withOpacity(0.3),
+//         color: Colors.black.withValues(alpha :0.3),
 //       ),
 //     );
 
@@ -159,7 +159,7 @@ class MyTextFeild extends StatelessWidget {
 //         MyTextPoppines(
 //           text: headingText,
 //           fontSize: width * 0.040,
-//           color: Colors.black.withOpacity(0.4),
+//           color: Colors.black.withValues(alpha :0.4),
 //           fontWeight: FontWeight.w600,
 //         ),
 //         SizedBox(height: height * 0.01),

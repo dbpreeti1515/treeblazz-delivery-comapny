@@ -15,58 +15,59 @@ class VehicleUploadIdentity extends StatelessWidget {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
     final controller = Get.put(AddDriverController());
-    return Obx((){
-      return controller.isLoading.value ?
-      const Center(child: CircularProgressIndicator(),) :
-      Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          SizedBox(height: height * 0.025),
-          MyTextPoppines(
-            text: "Upload identity",
-            fontSize: width * 0.038,
-            color: Colors.black.withOpacity(0.4),
-            fontWeight: FontWeight.w600,
-          ),
-          SizedBox(height: height * 0.015),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Row(
-                children: [
-                  SizedBox(width: width * 0.02),
-                  Icon(
-                    CupertinoIcons.link,
-                    size: width * 0.05,
-                  ),
-                  SizedBox(width: width * 0.02),
-                  SizedBox(
-                    width: width * 0.34,
-                    child: MyTextPoppines(
-
-                      text: controller.driverIdentityFile?.value?.files.first.name
-                          ?? "No file selected",
-                      fontSize: width * 0.034,
-                      color: Colors.black.withOpacity(0.4),
-                      fontWeight: FontWeight.w600,
+    return Obx(() {
+      return controller.isLoading.value
+          ? const Center(
+              child: CircularProgressIndicator(),
+            )
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                SizedBox(height: height * 0.025),
+                MyTextPoppines(
+                  text: "Upload identity",
+                  fontSize: width * 0.038,
+                  color: Colors.black.withValues(alpha: 0.4),
+                  fontWeight: FontWeight.w600,
+                ),
+                SizedBox(height: height * 0.015),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Row(
+                      children: [
+                        SizedBox(width: width * 0.02),
+                        Icon(
+                          CupertinoIcons.link,
+                          size: width * 0.05,
+                        ),
+                        SizedBox(width: width * 0.02),
+                        SizedBox(
+                          width: width * 0.34,
+                          child: MyTextPoppines(
+                            text: controller.driverIdentityFile?.value?.files
+                                    .first.name ??
+                                "No file selected",
+                            fontSize: width * 0.034,
+                            color: Colors.black.withValues(alpha: 0.4),
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ],
                     ),
-                  ),
-                ],
-              ),
-              CustomButton(
-                text: "Choose file",
-                hspacing: width * 0.09,
-                vspacing: height * 0.016,
-                buttonColor: AppColor.black,
-                onTap: () {
-                  controller.uploadDocument();
-
-                },
-              )
-            ],
-          ),
-        ],
-      );
+                    CustomButton(
+                      text: "Choose file",
+                      hspacing: width * 0.09,
+                      vspacing: height * 0.016,
+                      buttonColor: AppColor.black,
+                      onTap: () {
+                        controller.uploadDocument();
+                      },
+                    )
+                  ],
+                ),
+              ],
+            );
     });
   }
 }

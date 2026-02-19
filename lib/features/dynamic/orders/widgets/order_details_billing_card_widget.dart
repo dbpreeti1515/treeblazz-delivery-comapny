@@ -22,7 +22,7 @@ class OrderDetailsBillingCard extends StatelessWidget {
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(width * 0.015),
             border: Border.all(
-              color: AppColor.greyColor.withOpacity(0.4),
+              color: AppColor.greyColor.withValues(alpha: 0.4),
             ),
           ),
           child: Column(
@@ -56,7 +56,7 @@ class OrderDetailsBillingCard extends StatelessWidget {
           ),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(width * 0.015),
-            color: AppColor.greyColor.withOpacity(0.4),
+            color: AppColor.greyColor.withValues(alpha: 0.4),
           ),
           child: buildDetailes(
             context,

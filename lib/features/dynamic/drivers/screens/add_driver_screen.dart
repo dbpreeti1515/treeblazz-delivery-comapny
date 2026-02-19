@@ -197,20 +197,22 @@ class AddDriverScreen extends StatelessWidget {
                                 LengthLimitingTextInputFormatter(6)
                               ],
                             ),
+                            
                             SizedBox(height: height * 0.025),
-
                             Obx(
-                                  () => ListView.builder(
+                              () => ListView.builder(
                                 shrinkWrap: true,
                                 physics: const NeverScrollableScrollPhysics(),
                                 itemCount: controller.vehiclesList.length,
                                 itemBuilder: (context, typeIndex) {
                                   //controller.ensureVehicleListLength(typeIndex);
-                                  var vehicle = controller.vehiclesList[typeIndex];
-                                  return  VehicleSection(
+                                  var vehicle =
+                                      controller.vehiclesList[typeIndex];
+                                  return VehicleSection(
                                     index: typeIndex,
                                     vehicle: vehicle,
-                                    onDelete: () => controller.removeVehicle(typeIndex), // Add delete option
+                                    onDelete: () => controller.removeVehicle(
+                                        typeIndex), // Add delete option
                                   );
                                 },
                               ),
@@ -227,17 +229,22 @@ class AddDriverScreen extends StatelessWidget {
                                   vertical: height * 0.01,
                                 ),
                                 decoration: BoxDecoration(
-                                  color: AppColor.redColor.withValues(alpha: 0.1),
-                                  borderRadius: BorderRadius.circular(width * 0.02),
+                                  color:
+                                      AppColor.redColor.withValues(alpha: 0.1),
+                                  borderRadius:
+                                      BorderRadius.circular(width * 0.02),
                                   border: Border.all(
                                     width: width * 0.002,
-                                    color: AppColor.redColor.withValues(alpha: 0.4),
+                                    color: AppColor.redColor
+                                        .withValues(alpha: 0.4),
                                   ),
                                 ),
                                 child: Row(
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   children: [
-                                    Icon(Icons.add_circle, color: AppColor.redColor, size: width * 0.05),
+                                    Icon(Icons.add_circle,
+                                        color: AppColor.redColor,
+                                        size: width * 0.05),
                                     SizedBox(width: width * 0.01),
                                     MyTextPoppines(
                                       text: "Add more Vehicle",
@@ -252,7 +259,6 @@ class AddDriverScreen extends StatelessWidget {
                           ],
                         ),
                       ),
-
 
                       // Upload identity
                       const VehicleUploadIdentity(),

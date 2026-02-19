@@ -27,7 +27,7 @@ class AppColor {
   static const textDarkBlue = Color(0xFF596F79);
 
   // Border color
-  static final containerGreyBorder = greyColor.withOpacity(0.3);
+  static final containerGreyBorder = greyColor.withValues(alpha: 0.3);
   static const transparent = Colors.transparent;
 
   // State colors
