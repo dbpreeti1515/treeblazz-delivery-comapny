@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:tb_company/features/dynamic/auth/controller/signin_controller.dart';
 import 'package:tb_company/features/dynamic/auth/view/screen/forget_password_screen.dart';
-import 'package:tb_company/features/static/navigation%20menu/view/app_navigation_menu.dart';
 import 'package:tb_company/utils/comman/my_button.dart';
 import 'package:tb_company/utils/comman/my_text.dart';
 import 'package:tb_company/utils/comman/my_textfeild.dart';

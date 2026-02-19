@@ -1,6 +1,4 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:iconsax_flutter/iconsax_flutter.dart';
 import 'package:tb_company/data/models/driver_model.dart';
@@ -9,7 +7,6 @@ import 'package:tb_company/features/dynamic/drivers/screens/edit_driver_screen.d
 import 'package:tb_company/utils/comman/my_appbar.dart';
 import 'package:tb_company/utils/comman/my_text.dart';
 import 'package:tb_company/utils/constant/app_colors.dart';
-import 'package:tb_company/utils/constant/app_images.dart';
 
 import '../../../../utils/comman/image/app_cache_image.dart';
 import '../controller/driver_controller.dart';
@@ -89,9 +86,8 @@ class DriversScreen extends StatelessWidget {
                       else
                         Expanded(
                           child: ListView.builder(
-                            padding: EdgeInsets.symmetric(
-                                vertical: height * 0.01),
-
+                            padding:
+                                EdgeInsets.symmetric(vertical: height * 0.01),
                             itemCount: controller.drivers.length,
                             itemBuilder: (context, index) {
                               return DriverProfileCard(
@@ -109,8 +105,8 @@ class DriversScreen extends StatelessWidget {
 }
 
 class DriverProfileCard extends StatelessWidget {
-  DriverProfileCard({super.key, required this.driver});
-  Rx<DriverModel> driver = DriverModel.empty().obs;
+  const DriverProfileCard({super.key, required this.driver});
+  final Rx<DriverModel> driver;
 
   @override
   Widget build(BuildContext context) {
@@ -128,6 +124,14 @@ class DriverProfileCard extends StatelessWidget {
           decoration: BoxDecoration(
             color: AppColor.containerGreyBg,
             borderRadius: BorderRadius.circular(width * 0.02),
+            border: Border.all(width: 1, color: AppColor.lightGrey),
+            // boxShadow: [
+            //   BoxShadow(
+            //     color: AppColor.black.withValues(alpha: 0.1),
+            //     blurRadius: 2,
+            //     offset: const Offset(0, 2),
+            //   ),
+            // ],
           ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -135,11 +139,20 @@ class DriverProfileCard extends StatelessWidget {
               // Driver Image
               Row(
                 children: [
-                  AppCacheImage(
-                    image: driver.value.profilePicture ?? '',
-                    width: width * 0.3,
-                    height: height * 0.12,
-                    isNetworkImage: driver.value.profilePicture!.isNotEmpty,
+                  Padding(
+                    padding: EdgeInsets.all(width * 0.005),
+                    child: AppCacheImage(
+                      image: driver.value.profilePicture ?? '',
+                      width: width * 0.23,
+                      height: width * 0.23,
+                      isNetworkImage: driver.value.profilePicture!.isNotEmpty,
+                      borderRadius: BorderRadius.only(
+                        topLeft: Radius.circular(width * 0.02),
+                        bottomLeft: Radius.circular(width * 0.02),
+                        topRight: Radius.circular(width * 0.005),
+                        bottomRight: Radius.circular(width * 0.005),
+                      ),
+                    ),
                   ),
 
                   SizedBox(width: width * 0.05),

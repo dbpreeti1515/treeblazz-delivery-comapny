@@ -18,6 +18,7 @@ class AppColor {
   static const golden = Color(0xFFFF8C00);
   static const scaffoldBg = Color(0xFFF7F9FC);
   static const green = Color(0xFF29AE61);
+  static const lightGrey = Color(0xFFEFEFEF);
 
   // background
   static const containerGreyBg = Color(0xFFF8F8F8);

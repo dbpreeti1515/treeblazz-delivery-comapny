@@ -31,33 +31,35 @@ class AppCircularImage extends StatelessWidget {
   Widget build(BuildContext context) {
     final h = MediaQuery.sizeOf(context).height;
     final w = MediaQuery.sizeOf(context).width;
-    return CircleAvatar(
-      radius: width,
-      backgroundColor: backgroundColor ?? AppColor.greyColor,
+    return Container(
+      width: height,
+      height: height,
+      decoration: BoxDecoration(
+          color: backgroundColor ?? AppColor.greyColor,
+          borderRadius: BorderRadius.circular(100),
+          border: Border.all(width: 1, color: AppColor.lightGrey)),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(100),
-        child: Center(
-          child: isNetworkImage
-              ? CachedNetworkImage(
-                  height: height,
-                  fit: fit,
-                  color: overlayColor,
-                  imageUrl: image,
-                  progressIndicatorBuilder: (context, url, progress) =>
-                      AppShimerEffect(
-                    width: w * 0.24,
-                    height: h * 0.12,
-                    radius: 200,
-                  ),
-                  errorWidget: (context, url, error) => const Icon(Icons.error),
-                )
-              : Image(
-                  fit: fit,
-                  image: AssetImage(assestImage ?? AppImages.user),
-                  color: overlayColor,
-                  height: height,
+        child: isNetworkImage
+            ? CachedNetworkImage(
+                height: height,
+                fit: fit,
+                color: overlayColor,
+                imageUrl: image,
+                progressIndicatorBuilder: (context, url, progress) =>
+                    AppShimerEffect(
+                  width: w * 0.24,
+                  height: h * 0.12,
+                  radius: 200,
                 ),
-        ),
+                errorWidget: (context, url, error) => const Icon(Icons.error),
+              )
+            : Image(
+                fit: fit,
+                image: AssetImage(assestImage ?? AppImages.user),
+                color: overlayColor,
+                height: height,
+              ),
       ),
     );
   }

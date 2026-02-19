@@ -1,27 +1,23 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
 import 'package:iconsax_flutter/iconsax_flutter.dart';
 import 'package:tb_company/features/dynamic/drivers/widgets/select_section.dart';
-import 'package:tb_company/features/dynamic/drivers/widgets/upload_vehicle_identity.dart';
-import 'package:tb_company/utils/comman/app_snackbar.dart';
 import 'package:tb_company/utils/comman/my_appbar.dart';
 import 'package:tb_company/utils/comman/my_textfeild.dart';
 import 'package:tb_company/utils/constant/app_colors.dart';
 import 'package:tb_company/utils/constant/app_images.dart';
 
-import '../../../../data/models/driver_model.dart';
 import '../../../../utils/comman/image/app_cache_image.dart';
 import '../../../../utils/comman/image/app_circular_image.dart';
 import '../../../../utils/comman/my_button.dart';
 import '../../../../utils/comman/my_text.dart';
-import '../../../../utils/comman/shimmer/app_shimmer_effect.dart';
 import '../../../../utils/utils.dart';
 import '../../../../utils/validators/validators.dart';
 import '../controller/edit_driver_controller.dart';
 
 class EditDriverScreen extends GetView<EditDriverController> {
+  @override
   final controller = Get.put(EditDriverController());
 //final DriverModel driverModel;
   EditDriverScreen({
@@ -52,7 +48,7 @@ class EditDriverScreen extends GetView<EditDriverController> {
                           true) {
                         return Container(
                           width: width * 0.24,
-                          height: height * 0.12,
+                          height: width * 0.24,
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(100),
                             color: Colors.grey[200],
@@ -70,18 +66,13 @@ class EditDriverScreen extends GetView<EditDriverController> {
                       }
                       return GestureDetector(
                         onTap: () {},
-                        //() => Get.to(
-                        //() => FullScreenImageView()
-                        //   images: [userController.user.value.profilePicture],
-                        //   currentIndex: 0,
-                        // ),
-                        // ),
                         child: AppCircularImage(
                           width: width * 0.12,
                           height: height * 0.12,
                           image: controller.driver.value.profilePicture ?? '',
                           isNetworkImage: controller
                               .driver.value.profilePicture!.isNotEmpty,
+                          fit: BoxFit.cover,
                         ),
                       );
                     }),
@@ -219,7 +210,7 @@ class EditDriverScreen extends GetView<EditDriverController> {
                         return SizedBox(
                           width: width,
                           height: height * 0.2,
-                          child: Center(
+                          child: const Center(
                             child: CircularProgressIndicator(
                               color: AppColor.redColor,
                             ),
@@ -249,8 +240,8 @@ class EditDriverScreen extends GetView<EditDriverController> {
                     ),
                     SizedBox(height: height * 0.01),
                     Obx(() {
-                      return controller.vehicleLocalList.length == 0
-                          ? Center(
+                      return controller.vehicleLocalList.isEmpty
+                          ? const Center(
                               child: Text("No vehicle added yet"),
                             )
                           : ListView.builder(
@@ -270,7 +261,7 @@ class EditDriverScreen extends GetView<EditDriverController> {
                                         index), // Add delete option
                                   );
                                 } else {
-                                  return SizedBox(); // Or a message that says "No vehicle"
+                                  return const SizedBox(); // Or a message that says "No vehicle"
                                 }
                                 // var vehicle = controller.vehicleLocalList[index];
                                 // return VehicleSelection(

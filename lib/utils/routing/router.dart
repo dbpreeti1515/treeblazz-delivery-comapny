@@ -68,7 +68,7 @@ Route<dynamic> generateRoute(RouteSettings routeSettings) {
     case FAQScreen.routeName:
       return MaterialPageRoute(
         settings: routeSettings,
-        builder: (_) => FAQScreen(),
+        builder: (_) => const FAQScreen(),
       );
 
     case NotificationScreen.routeName:

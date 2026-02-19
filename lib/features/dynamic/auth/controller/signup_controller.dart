@@ -151,7 +151,7 @@ class SignupController extends GetxController {
       // Show some Generic Error to the user'
       MySnackBar.showWarning(title: e.toString());
       FullScreenLoader.stopLoading();
-      throw e;
+      rethrow;
     }
   }
 }

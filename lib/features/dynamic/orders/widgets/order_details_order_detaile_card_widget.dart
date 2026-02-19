@@ -1,18 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
 import 'package:tb_company/data/models/order.dart';
 import 'package:tb_company/utils/comman/my_text.dart';
 import 'package:tb_company/utils/constant/app_colors.dart';
-import 'package:tb_company/utils/extensions/extensions.dart';
 
-import '../../../../data/models/store_model.dart';
-import '../../../../data/models/sub_order_model.dart';
-import '../../../../data/repositories/store_repository.dart';
-import '../../../../utils/constant/enum.dart';
 import '../../../../utils/utils.dart';
 import '../controllers/card_details_controller.dart';
-import '../controllers/order_controller.dart';
 
 class OrderDetailsOrderCard extends StatelessWidget {
   final Orders order;
@@ -61,9 +54,9 @@ class OrderDetailsOrderCard extends StatelessWidget {
               children: [
 
 
-                buildDetailes(context, "Order Number", "${order.id}"),
-                buildDetailes(context, "Placed Date", "${order.date}"),
-                buildDetailes(context, "Store Name", "${orderDetailsController.store.value.storeName??''}"),
+                buildDetailes(context, "Order Number", order.id),
+                buildDetailes(context, "Placed Date", order.date),
+                buildDetailes(context, "Store Name", orderDetailsController.store.value.storeName??''),
 
                 // SizedBox(height: height * 0.005),
                 // MyTextSansPro(

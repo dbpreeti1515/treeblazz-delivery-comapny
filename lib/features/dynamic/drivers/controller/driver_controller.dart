@@ -1,6 +1,4 @@
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
-import 'package:get/get_state_manager/src/simple/get_controllers.dart';
 import 'package:tb_company/data/models/driver_model.dart';
 
 import '../../../../controllers/network_controller.dart';
@@ -44,7 +42,7 @@ class DriverController extends GetxController{
 
 
       drivers.value = await driverRepo.fetchDrivers();
-      print('+++++++++ here is drivers ${drivers.length} and ${drivers}');
+      print('+++++++++ here is drivers ${drivers.length} and $drivers');
       isLoading.value = false;
     } catch (e,stackTrace) {
      print('Error: $e');

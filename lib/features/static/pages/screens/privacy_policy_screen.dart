@@ -24,7 +24,7 @@ class PrivacyAndPolicyScreen extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 if (controller.isPrivacyPolicyLoading.value)
-                  Center(
+                  const Center(
                     child: CircularProgressIndicator(
                       color: AppColor.redColor,
                     ),

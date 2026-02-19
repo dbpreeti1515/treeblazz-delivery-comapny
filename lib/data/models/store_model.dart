@@ -211,8 +211,8 @@ class StoreModel {
       'averageRating': averageRating,
       'pushNotifications': pushNotifications,
       'role': role.name,
-      'createdAt': createdAt != null ? createdAt!.toUtc() : null,
-      'updatedAt': updatedAt != null ? updatedAt!.toUtc() : null,
+      'createdAt': createdAt?.toUtc(),
+      'updatedAt': updatedAt?.toUtc(),
     };
   }
 

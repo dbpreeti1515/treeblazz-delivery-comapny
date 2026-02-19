@@ -1,9 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 
-
-
-import '../../constant/app_colors.dart';
 import '../../constant/app_images.dart';
 import '../shimmer/app_shimmer_effect.dart';
 
@@ -18,6 +15,9 @@ class AppCacheImage extends StatelessWidget {
     this.fit = BoxFit.cover,
     this.onDoubleTap,
     this.errorWidget,
+    this.padding,
+    this.isCircle = false,
+    this.borderRadius,
   });
 
   final BoxFit? fit;
@@ -28,42 +28,44 @@ class AppCacheImage extends StatelessWidget {
   final double height;
   final VoidCallback? onDoubleTap;
   final Widget? errorWidget;
+  final EdgeInsetsGeometry? padding;
+  final bool isCircle;
+  final BorderRadiusGeometry? borderRadius;
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onDoubleTap: onDoubleTap ?? () {},
-      child: Container(
-        width: width,
-        height: height,
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(12),
-          color: AppColor.containerGreyBg,
-        ),
-        child: isNetworkImage
-            ? CachedNetworkImage(
-                height: height,
-                fit: fit,
-                color: overlayColor,
-                imageUrl: image,
-                filterQuality: FilterQuality.high,
+    Widget img = isNetworkImage
+        ? CachedNetworkImage(
+            imageUrl: image,
+            width: width,
+            height: height,
+            fit: fit,
+            color: overlayColor,
+            progressIndicatorBuilder: (_, __, ___) => AppShimerEffect(
+              width: width,
+              height: height,
+              radius: 0,
+            ),
+            errorWidget: (_, __, ___) =>
+                errorWidget ?? Image.asset(AppImages.user),
+          )
+        : Image.asset(
+            AppImages.user,
+            width: width,
+            height: height,
+            fit: fit,
+            color: overlayColor,
+          );
 
-                progressIndicatorBuilder: (context, url, progress) =>
-                    AppShimerEffect(
-                  width: width,
-                  height: height,
-                  radius: 1,
-                ),
-                errorListener: (value) => const Icon(Icons.error),
-                errorWidget: (_, __, ___) =>
-                    errorWidget ?? Image.asset(AppImages.imageNotFound),
-                // const Icon(Icons.error),
-              )
-            : Image(
-                fit: fit,
-                image: const AssetImage(AppImages.man),
-                color: overlayColor,
-                height: height,
+    return GestureDetector(
+      onDoubleTap: onDoubleTap,
+      child: Padding(
+        padding: padding ?? EdgeInsets.zero,
+        child: isCircle
+            ? ClipOval(child: img)
+            : ClipRRect(
+                borderRadius: borderRadius ?? BorderRadius.circular(12),
+                child: img,
               ),
       ),
     );
