@@ -1,14 +1,10 @@
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
-import 'package:get/get_rx/src/rx_types/rx_types.dart';
-import 'package:get/get_state_manager/src/simple/get_controllers.dart';
 import 'package:tb_company/data/models/store_model.dart';
 import 'package:tb_company/data/repositories/driver_repository.dart';
 
 import '../../../../data/models/driver_model.dart';
 import '../../../../data/models/order.dart';
 import '../../../../data/repositories/store_repository.dart';
-import '../repositories/order_repository.dart';
 import 'order_controller.dart';
 
 class OrderDetailsController extends GetxController {
@@ -47,7 +43,7 @@ class OrderDetailsController extends GetxController {
     }
   }
   Future<DriverModel> fetchDriverById(String id)async{
-    print('here is order driver id ${id}');
+    print('here is order driver id $id');
 
     driver.value = await driverRepository.fetchDriverDetailsId(id);
     print('here is assigned driver ${driver.value.toJson()}');

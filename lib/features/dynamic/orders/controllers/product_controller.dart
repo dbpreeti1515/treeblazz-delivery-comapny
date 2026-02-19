@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:tb_company/data/models/products.dart';
-import 'package:tb_company/utils/constant/enum.dart';
 import 'package:tb_company/utils/utils.dart';
 
 class ProductController extends GetxController {

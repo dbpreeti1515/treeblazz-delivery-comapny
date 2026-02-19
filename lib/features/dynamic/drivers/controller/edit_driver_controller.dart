@@ -1,8 +1,6 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
-import 'package:get/get_state_manager/src/simple/get_controllers.dart';
 import 'package:tb_company/features/dynamic/drivers/controller/driver_controller.dart';
 import 'package:tb_company/data/repositories/driver_repository.dart';
 
@@ -17,7 +15,6 @@ import '../../../../utils/comman/app_snackbar.dart';
 import '../../../../utils/constant/app_images.dart';
 import '../../../../utils/popups/full_screen_loader.dart';
 import '../screens/drivers_screen.dart';
-import '../widgets/select_section.dart';
 import 'add_driver_controller.dart';
 import 'all_driver_controller.dart';
 

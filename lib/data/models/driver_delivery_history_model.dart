@@ -30,7 +30,7 @@ class DriverDeliveryHistory {
           ? DateTime.parse(json['deliveryTime'] as String)
           : null,
       deliveryStatus: OrderStatus.values.firstWhere(
-              (e) => e.toString() == 'OrderStatus.' + (json['deliveryStatus'] as String)),
+              (e) => e.toString() == 'OrderStatus.${json['deliveryStatus'] as String}'),
       deliveryAddress: AddressModel.fromJson(json['deliveryAddress'] as Map<String, dynamic>),
       recipientName: json['recipientName'] as String,
       recipientPhoneNumber: json['recipientPhoneNumber'] as String,

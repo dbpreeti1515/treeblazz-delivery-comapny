@@ -1,7 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:tb_company/features/dynamic/auth/view/screen/reset_password_screen.dart';
 import 'package:tb_company/features/dynamic/auth/view/screen/signin_screen.dart';
 import 'package:tb_company/utils/comman/my_button.dart';
 import 'package:tb_company/utils/comman/my_text.dart';

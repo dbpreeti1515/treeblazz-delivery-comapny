@@ -3,18 +3,13 @@ import 'package:file_picker/file_picker.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
-import 'package:get/get_state_manager/src/simple/get_controllers.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
 import 'package:tb_company/data/models/driver_model.dart';
-import 'package:tb_company/data/models/deliveryCompanyModel.dart';
-import 'package:tb_company/utils/comman/my_textfeild.dart';
 
 import '../../../../controllers/network_controller.dart';
 import '../../../../data/models/address_model.dart';
 import '../../../../data/models/vechicle_info_model.dart';
-import '../../../../data/repositories/auth_repository.dart';
 import '../../../../data/repositories/delivery_company_repository.dart';
 
 import '../../../../data/repositories/store_repository.dart';
@@ -82,6 +77,7 @@ class AddDriverController extends GetxController {
     isLoading.value = false;
   }
 
+  @override
   onInit() {
     super.onInit();
     // Initialize vehicle list with one empty vehicle

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:iconsax_flutter/iconsax_flutter.dart';
-import 'package:tb_company/utils/comman/my_text.dart';
 import 'package:tb_company/utils/constant/app_colors.dart';
 
 class PasswordTextFeild extends StatefulWidget {

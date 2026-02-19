@@ -139,7 +139,7 @@ class OrderDetailsScreen extends StatelessWidget {
                                   ),
                                 ],
                               )
-                            : SizedBox();
+                            : const SizedBox();
                       }),
 
                       SizedBox(height: height * 0.02),

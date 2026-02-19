@@ -1,4 +1,3 @@
-import 'dart:developer';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -149,11 +148,10 @@ class OrderController extends GetxController {
     print(
         'All orders assigned driver: ${_filteredOrders.map((order) => order.assignedDriver).join(',')}');
 
-    final filteredOrders;
+    final List<Orders> filteredOrders;
     if (status != OrderStatus.packed) {
       filteredOrders = _filteredOrders
           .where((order) =>
-              order.status != null &&
               order.status == status &&
               drivers
                   .where((driver) => driver.driverId == order.assignedDriver)
@@ -161,7 +159,7 @@ class OrderController extends GetxController {
           .toList();
     } else {
       filteredOrders = _filteredOrders
-          .where((order) => order.status != null && order.status == status)
+          .where((order) => order.status == status)
           .toList();
     }
 
@@ -273,13 +271,9 @@ class OrderController extends GetxController {
       print("Error fetching store: $e");
       isLoading.value = false;
     }
-    if (store == null) {
-      print("Store fetched: ${store!.toJson()}");
-      return StoreModel.empty();
-    } else {
-      print("No store found with ID: $storeId");
-    }
-    isLoading.value = false;
+    print("Store fetched: ${store!.toJson()}");
+    return StoreModel.empty();
+      isLoading.value = false;
     return store;
   }
 
@@ -298,7 +292,7 @@ class OrderController extends GetxController {
       final endDate =
           date ?? DateTime.now(); // Use the passed date or today's date
 
-      print('Status History: ${status} end date: ${endDate}');
+      print('Status History: $status end date: $endDate');
       statusHistory.add(
         OrderStatusHistory(
           status: status,

@@ -5,7 +5,6 @@ import 'package:get/get.dart';
 import '../../../../data/exceptions/firebase_exception.dart';
 import '../../../../data/exceptions/format_exception.dart';
 import '../../../../data/exceptions/platform_exception_handler.dart';
-import '../../../../data/models/order.dart';
 import '../../../../data/models/order_item_model.dart';
 import '../../../../data/models/order_model.dart';
 import '../../../../data/models/sub_order_model.dart';
@@ -115,7 +114,7 @@ class OrderRepository extends GetxController {
     } on PlatformException catch (e) {
       throw PlatformExceptionHandler(e.code).message;
     } catch (e,stackTrace) {
-      throw 'Something wen wrong. Please try again ${e} and ${stackTrace}';
+      throw 'Something wen wrong. Please try again $e and $stackTrace';
     }
   }
 

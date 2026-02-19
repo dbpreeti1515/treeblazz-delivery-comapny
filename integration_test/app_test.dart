@@ -7,11 +7,11 @@ void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
   testWidgets('Counter increments test', (WidgetTester tester) async {
-    await tester.pumpWidget(MyApp());
+    await tester.pumpWidget(const MyApp());
 
     expect(find.text('Count: 0'), findsOneWidget);
 
-    await tester.tap(find.byKey(Key('incrementButton')));
+    await tester.tap(find.byKey(const Key('incrementButton')));
     await tester.pumpAndSettle();
 
     expect(find.text('Count: 1'), findsOneWidget);

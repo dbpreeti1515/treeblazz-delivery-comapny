@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
 import 'package:iconsax_flutter/iconsax_flutter.dart';
 import 'package:tb_company/features/dynamic/auth/view/widgets/passwordTextFeild.dart';
 import 'package:tb_company/utils/comman/my_appbar.dart';

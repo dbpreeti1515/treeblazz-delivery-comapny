@@ -1,14 +1,8 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
-import 'package:get/get_rx/src/rx_types/rx_types.dart';
-import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
 import 'package:iconsax_flutter/iconsax_flutter.dart';
-import 'package:intl/intl.dart';
 
-import '../../../../data/models/vechicle_info_model.dart';
 import '../../../../utils/comman/my_text.dart';
 import '../../../../utils/comman/my_textfeild.dart';
 import '../../../../utils/comman/shimmer/my_app_list.dart';
@@ -322,7 +316,7 @@ class VehicleSection extends StatelessWidget {
                       onPressed: () {
                         onDelete();
                       },
-                      icon: Icon(Icons.delete, color: Colors.red),
+                      icon: const Icon(Icons.delete, color: Colors.red),
                     ),
                   ),
               ],

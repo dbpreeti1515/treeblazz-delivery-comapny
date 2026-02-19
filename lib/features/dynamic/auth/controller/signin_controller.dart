@@ -169,7 +169,7 @@ class SignInController extends GetxController {
 
       // 1. Check if user exists in deliveryCompany collection
       final deliveryUser = await deliveryRepository.fetchDeliveryCompanyDetailsByEmail(email);
-      if (deliveryUser != null && deliveryUser.id.isNotEmpty) {
+      if (deliveryUser.id.isNotEmpty) {
         // DeliveryCompany account exists — check role and login
         if (deliveryUser.role == Role.deliveryCompany) {
           print("DeliveryCompany user found: $deliveryUser");
