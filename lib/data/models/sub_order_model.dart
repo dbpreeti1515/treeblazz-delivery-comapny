@@ -1,4 +1,5 @@
 import 'package:tb_company/data/models/shipment_model.dart';
+import 'package:tb_company/data/models/vechicle_info_model.dart';
 
 import 'address_model.dart';
 
@@ -18,6 +19,7 @@ class SubOrderModel {
   final List<OrderStatusHistory> statusHistory;
   final ShipmentModel? shipment;
   final String? assignedDriverId;
+  final VehicleInfoModel? vehicleInfo;
 
   SubOrderModel({
     required this.id,
@@ -31,6 +33,7 @@ class SubOrderModel {
     required this.statusHistory,
     this.shipment,
     this.assignedDriverId,
+    this.vehicleInfo,
   });
 
   SubOrderModel copyWith({
@@ -45,6 +48,7 @@ class SubOrderModel {
     List<OrderStatusHistory>? statusHistory,
     ShipmentModel? shipment,
     String? assignedDriverId,
+    VehicleInfoModel? vehicleInfo,
   }) {
     return SubOrderModel(
       id: id ?? this.id,
@@ -58,6 +62,7 @@ class SubOrderModel {
       statusHistory: statusHistory ?? this.statusHistory,
       shipment: shipment ?? this.shipment,
       assignedDriverId: assignedDriverId ?? this.assignedDriverId,
+      vehicleInfo: vehicleInfo ?? this.vehicleInfo,
     );
   }
 
@@ -74,6 +79,7 @@ class SubOrderModel {
       'statusHistory': statusHistory.map((e) => e.toJson()).toList(),
       'shipment': shipment?.toJson(),
       'assignedDriverId': assignedDriverId,
+      'vehicleInfo': vehicleInfo?.toJson(),
     };
   }
 
@@ -84,7 +90,8 @@ class SubOrderModel {
       items: (json['items'] as List? ?? [])
           .map((e) => OrderItemModel.fromJson(e))
           .toList(),
-      deliveryOption: DeliveryOptionModel.fromJson(json['deliveryOption'] ?? {}),
+      deliveryOption:
+          DeliveryOptionModel.fromJson(json['deliveryOption'] ?? {}),
       deliveryAddress: AddressModel.fromJson(json['deliveryAddress'] ?? {}),
       pickUpAddress: AddressModel.fromJson(json['pickUpAddress'] ?? {}),
       paymentId: json['paymentId'] ?? '',
@@ -96,6 +103,9 @@ class SubOrderModel {
           ? ShipmentModel.fromJson(json['shipment'])
           : null,
       assignedDriverId: json['assignedDriverId'],
+      vehicleInfo: json['vehicleInfo'] != null
+          ? VehicleInfoModel.fromJson(json['vehicleInfo'])
+          : null,
     );
   }
 }

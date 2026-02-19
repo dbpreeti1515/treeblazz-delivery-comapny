@@ -54,7 +54,7 @@ class OrderDetailsOrderCard extends StatelessWidget {
                 buildDetailes(context, "Order Number", order.id),
                 buildDetailes(context, "Placed Date", order.date),
                 buildDetailes(context, "Store Name",
-                    orderDetailsController.store.value.storeName ?? ''),
+                    orderDetailsController.store.value.storeName),
 
                 // SizedBox(height: height * 0.005),
                 // MyTextSansPro(

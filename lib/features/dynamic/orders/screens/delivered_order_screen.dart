@@ -27,7 +27,7 @@ class DeliveredOrdersScreen extends StatelessWidget {
         ),
         child: Obx(() {
           final onTheWayOrders = orderController.filteredOrders
-              .where((order) => order.status == OrderStatus.outForDelivery)
+              .where((order) => order.status == OrderStatus.delivered)
               .toList();
 
           if (onTheWayOrders.isEmpty) {
