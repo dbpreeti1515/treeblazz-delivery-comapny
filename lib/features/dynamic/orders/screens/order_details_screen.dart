@@ -5,6 +5,7 @@ import 'package:tb_company/features/dynamic/orders/widgets/order_details_billing
 import 'package:tb_company/features/dynamic/drivers/screens/drivers_screen.dart';
 import 'package:tb_company/features/dynamic/orders/widgets/order_status_screen.dart';
 import 'package:tb_company/utils/comman/my_appbar.dart';
+import 'package:tb_company/utils/constant/enum.dart';
 import 'package:tb_company/utils/extensions/extensions.dart';
 
 import '../../../../utils/constant/app_colors.dart';
@@ -13,6 +14,7 @@ import '../../../../utils/comman/my_text.dart';
 import '../controllers/card_details_controller.dart';
 import '../widgets/order_details_order_detaile_card_widget.dart';
 import '../widgets/order_details_product_card_widget.dart';
+import '../widgets/order_details_vehicle_card_widget.dart';
 
 class OrderDetailsScreen extends StatelessWidget {
   static const String routeName = '/orderDetails';
@@ -142,18 +144,32 @@ class OrderDetailsScreen extends StatelessWidget {
                             : const SizedBox();
                       }),
 
+                      if (order.status != OrderStatus.packed &&
+                          order.subOrders.isNotEmpty &&
+                          order.subOrders.first.vehicleInfo != null) ...[
+                        SizedBox(height: height * 0.02),
+                        buildHeading(context, "Vehicle Details"),
+                        SizedBox(height: height * 0.02),
+                        OrderDetailsVehicleCard(
+                          vehicle: order.subOrders.first.vehicleInfo!,
+                        ),
+                      ],
+
                       SizedBox(height: height * 0.02),
                       // -- Order Tracking Button
-                      CustomButton(
-                        text: "Track Order",
-                        onTap: () {
-                          Navigator.of(context).pushScreen(
-                            OrderStatusScreen(
-                              orderStatus: order.status,
-                              order: order, // Replace with actual order status
-                            ),
-                          );
-                        },
+                      SafeArea(
+                        child: CustomButton(
+                          text: "Track Order",
+                          onTap: () {
+                            Navigator.of(context).pushScreen(
+                              OrderStatusScreen(
+                                orderStatus: order.status,
+                                order:
+                                    order, // Replace with actual order status
+                              ),
+                            );
+                          },
+                        ),
                       ),
                       SizedBox(height: height * 0.025),
                     ],
