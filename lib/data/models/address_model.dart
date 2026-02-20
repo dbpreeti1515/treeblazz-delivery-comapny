@@ -20,7 +20,6 @@ class AddressModel {
     );
   }
 
-
   Map<String, dynamic> toJson() {
     return {
       'streetAddress': streetAddress,
@@ -29,6 +28,7 @@ class AddressModel {
       'zipCode': zipCode,
     };
   }
+
   static AddressModel empty() {
     return AddressModel(
       streetAddress: '',

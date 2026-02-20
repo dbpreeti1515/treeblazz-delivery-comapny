@@ -80,3 +80,9 @@ enum DateFilter {
   lastMonth,
   lastYear,
 }
+
+enum AddressType {
+  home,
+  work,
+  other,
+}

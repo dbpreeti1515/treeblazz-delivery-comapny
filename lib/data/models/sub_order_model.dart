@@ -1,8 +1,6 @@
+import 'package:tb_company/data/models/order_address_model.dart';
 import 'package:tb_company/data/models/shipment_model.dart';
 import 'package:tb_company/data/models/vechicle_info_model.dart';
-
-import 'address_model.dart';
-
 import 'order.dart';
 import 'order_item_model.dart';
 import 'order_status_history_model.dart';
@@ -12,8 +10,8 @@ class SubOrderModel {
   final String storeId;
   final List<OrderItemModel> items;
   final DeliveryOptionModel deliveryOption;
-  final AddressModel deliveryAddress;
-  final AddressModel pickUpAddress;
+  final OrderAddressModel deliveryAddress;
+  final OrderAddressModel pickUpAddress;
   final String paymentId;
   final String userId;
   final List<OrderStatusHistory> statusHistory;
@@ -41,8 +39,8 @@ class SubOrderModel {
     String? storeId,
     List<OrderItemModel>? items,
     DeliveryOptionModel? deliveryOption,
-    AddressModel? deliveryAddress,
-    AddressModel? pickUpAddress,
+    OrderAddressModel? deliveryAddress,
+    OrderAddressModel? pickUpAddress,
     String? paymentId,
     String? userId,
     List<OrderStatusHistory>? statusHistory,
@@ -92,8 +90,9 @@ class SubOrderModel {
           .toList(),
       deliveryOption:
           DeliveryOptionModel.fromJson(json['deliveryOption'] ?? {}),
-      deliveryAddress: AddressModel.fromJson(json['deliveryAddress'] ?? {}),
-      pickUpAddress: AddressModel.fromJson(json['pickUpAddress'] ?? {}),
+      deliveryAddress:
+          OrderAddressModel.fromJson(json['deliveryAddress'] ?? {}),
+      pickUpAddress: OrderAddressModel.fromJson(json['pickUpAddress'] ?? {}),
       paymentId: json['paymentId'] ?? '',
       userId: json['userId'] ?? '',
       statusHistory: (json['statusHistory'] as List? ?? [])
