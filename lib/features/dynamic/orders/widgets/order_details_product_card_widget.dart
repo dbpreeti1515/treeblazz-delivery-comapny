@@ -31,7 +31,6 @@ class OrderDetailsProductsCard extends StatelessWidget {
             margin: EdgeInsets.symmetric(
               vertical: height * 0.005,
             ),
-            padding: EdgeInsets.symmetric(vertical: height * 0.004),
             decoration: BoxDecoration(
               border: Border.all(
                 color: AppColor.greyColor.withValues(alpha: 0.4),

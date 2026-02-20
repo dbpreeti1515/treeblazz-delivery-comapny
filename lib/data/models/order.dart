@@ -1,11 +1,10 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:tb_company/data/models/order_address_model.dart';
 import 'package:tb_company/data/models/rating_review_model.dart';
 import 'package:tb_company/data/models/sub_order_model.dart';
 import 'package:tb_company/data/models/user_model.dart';
 
 import '../../utils/constant/enum.dart';
-import 'address_model.dart';
-
 import 'order_item_model.dart';
 import 'order_status_history_model.dart';
 
@@ -39,8 +38,8 @@ class Orders {
   final double deliveryCharges;
   final double discount;
   final double total;
-  final AddressModel deliveryAddress;
-  final AddressModel pickupAddress;
+  final OrderAddressModel deliveryAddress;
+  final OrderAddressModel pickupAddress;
   final String storeId;
   final String assignedDriver;
 

@@ -75,7 +75,7 @@ class OrderDetailsScreen extends StatelessWidget {
                             SizedBox(height: height * 0.008),
                             MyTextSansPro(
                               text:
-                                  "${orderDetailsController.store.value.userName} ${"  (${orderDetailsController.store.value.mobile})".removeAllWhitespace}",
+                                  "${orderDetailsController.store.value.storeName} ${orderDetailsController.store.value.mobile}",
                               fontSize: width * 0.036,
                               color: AppColor.greyColor,
                               fontWeight: FontWeight.w500,
@@ -83,7 +83,7 @@ class OrderDetailsScreen extends StatelessWidget {
                             SizedBox(height: height * 0.005),
                             MyTextSansPro(
                               text:
-                                  "${order.pickupAddress.streetAddress} ${order.pickupAddress.city} ${order.pickupAddress.state} ${" ${order.pickupAddress.zipCode}".removeAllWhitespace}",
+                                  "${order.pickupAddress.address} ${order.pickupAddress.city} ${order.pickupAddress.state}",
                               fontSize: width * 0.036,
                               color: AppColor.greyColor,
                               fontWeight: FontWeight.w500,
@@ -96,16 +96,17 @@ class OrderDetailsScreen extends StatelessWidget {
                             ),
                             SizedBox(height: height * 0.008),
                             MyTextSansPro(
-                              text: "Amber Person (+98304934)",
+                              text:
+                                  "${order.deliveryAddress.userName} (${order.deliveryAddress.phoneNumber})",
                               fontSize: width * 0.036,
                               color: AppColor.greyColor,
                               fontWeight: FontWeight.w500,
                             ),
                             SizedBox(height: height * 0.005),
                             MyTextSansPro(
-                              text: order.deliveryAddress.streetAddress +
+                              text: order.deliveryAddress.address +
                                   " ${order.deliveryAddress.city} "
-                                          "${order.deliveryAddress.state} ${order.deliveryAddress.zipCode}"
+                                          "${order.deliveryAddress.state}"
                                       .removeAllWhitespace,
                               fontSize: width * 0.036,
                               color: AppColor.greyColor,

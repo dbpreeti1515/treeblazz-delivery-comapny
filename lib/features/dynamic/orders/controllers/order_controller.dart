@@ -3,6 +3,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:tb_company/data/models/order_address_model.dart';
 import 'package:tb_company/data/models/order_item_model.dart';
 import 'package:tb_company/data/models/store_model.dart';
 import 'package:tb_company/data/models/sub_order_model.dart';
@@ -190,8 +191,8 @@ class OrderController extends GetxController {
           String? storeId = subOrder.storeId;
           String? orderId = subOrder.id;
           String? assignedDriverId = subOrder.assignedDriverId;
-          AddressModel? deliveryAddress = subOrder.deliveryAddress;
-          AddressModel? pickUpAddress = subOrder.pickUpAddress;
+          OrderAddressModel? deliveryAddress = subOrder.deliveryAddress;
+          OrderAddressModel? pickUpAddress = subOrder.pickUpAddress;
           List<OrderStatusHistory> statusHistory = [];
 
           // Filter products from suborder
@@ -234,8 +235,8 @@ class OrderController extends GetxController {
               discount: discount,
               total: subTotal + tax + deliveryCharges - discount,
               // Total = subtotal + tax + delivery charges - discount
-              deliveryAddress: deliveryAddress ?? AddressModel.empty(),
-              pickupAddress: pickUpAddress ?? AddressModel.empty(),
+              deliveryAddress: deliveryAddress ,
+              pickupAddress: pickUpAddress ,
               subOrders: [subOrder],
               assignedDriver:
                   assignedDriverId ?? '' // Add the suborder as a separate item
