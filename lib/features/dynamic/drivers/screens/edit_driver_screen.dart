@@ -71,7 +71,8 @@ class EditDriverScreen extends GetView<EditDriverController> {
                           height: height * 0.12,
                           image: controller.driver.value.profilePicture ?? '',
                           isNetworkImage: controller
-                              .driver.value.profilePicture!.isNotEmpty,
+                                  .driver.value.profilePicture?.isNotEmpty ??
+                              false,
                           fit: BoxFit.cover,
                         ),
                       );
@@ -221,7 +222,9 @@ class EditDriverScreen extends GetView<EditDriverController> {
                           width: width,
                           height: height * 0.2,
                           image: controller.driver.value.document ?? '',
-                          isNetworkImage: true,
+                          isNetworkImage:
+                              controller.driver.value.document?.isNotEmpty ??
+                                  false,
                           fit: BoxFit.contain,
                           errorWidget: Image.asset(
                             AppImages.imageNotFound,

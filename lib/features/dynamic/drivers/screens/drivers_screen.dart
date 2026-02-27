@@ -145,7 +145,8 @@ class DriverProfileCard extends StatelessWidget {
                       image: driver.value.profilePicture ?? '',
                       width: width * 0.23,
                       height: width * 0.23,
-                      isNetworkImage: driver.value.profilePicture!.isNotEmpty,
+                      isNetworkImage:
+                          (driver.value.profilePicture?.isNotEmpty ?? false),
                       borderRadius: BorderRadius.only(
                         topLeft: Radius.circular(width * 0.02),
                         bottomLeft: Radius.circular(width * 0.02),

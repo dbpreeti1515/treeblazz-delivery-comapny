@@ -25,7 +25,7 @@ class HomeDashboardContainers extends StatelessWidget {
       onTap: onTap,
       child: Container(
         padding: EdgeInsets.symmetric(
-          vertical: height * 0.01,
+          vertical: height * 0.005,
           horizontal: width * 0.025,
         ),
         decoration: BoxDecoration(
