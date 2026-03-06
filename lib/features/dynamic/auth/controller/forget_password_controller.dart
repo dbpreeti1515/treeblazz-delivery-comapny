@@ -105,4 +105,14 @@ class ForgetPasswordController extends GetxController {
       MySnackBar.showError(title: "Oh Snap", message: e.toString());
     }
   }
+
+  void clearFields() {
+    this.email.clear();
+  }
+
+  @override
+  void onClose() {
+    clearFields();
+    super.onClose();
+  }
 }

@@ -1,4 +1,3 @@
-
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
@@ -8,7 +7,6 @@ import 'package:tb_company/data/models/order_item_model.dart';
 import 'package:tb_company/data/models/store_model.dart';
 import 'package:tb_company/data/models/sub_order_model.dart';
 
-import '../../../../data/models/address_model.dart';
 import '../../../../data/models/driver_model.dart';
 import '../../../../data/models/order.dart';
 import '../../../../data/models/order_model.dart';
@@ -159,9 +157,8 @@ class OrderController extends GetxController {
                   .isNotEmpty)
           .toList();
     } else {
-      filteredOrders = _filteredOrders
-          .where((order) => order.status == status)
-          .toList();
+      filteredOrders =
+          _filteredOrders.where((order) => order.status == status).toList();
     }
 
     print("Filtered orders: ${filteredOrders.length} for status: $status");
@@ -202,7 +199,7 @@ class OrderController extends GetxController {
 
           // Calculate totals
           double subTotal = filteredProducts.fold(
-              0, (sum, p) => sum + (p.product.price * (p.quantity ?? 1)));
+              0, (acc, p) => acc + (p.product.price * (p.quantity ?? 1)));
           double tax = subTotal * 0.1;
           double deliveryCharges = 5.0;
           double discount = 0.0;
@@ -235,8 +232,8 @@ class OrderController extends GetxController {
               discount: discount,
               total: subTotal + tax + deliveryCharges - discount,
               // Total = subtotal + tax + delivery charges - discount
-              deliveryAddress: deliveryAddress ,
-              pickupAddress: pickUpAddress ,
+              deliveryAddress: deliveryAddress,
+              pickupAddress: pickUpAddress,
               subOrders: [subOrder],
               assignedDriver:
                   assignedDriverId ?? '' // Add the suborder as a separate item
@@ -274,7 +271,7 @@ class OrderController extends GetxController {
     }
     print("Store fetched: ${store!.toJson()}");
     return StoreModel.empty();
-      isLoading.value = false;
+    isLoading.value = false;
     return store;
   }
 

@@ -57,8 +57,6 @@ class EditDriverController extends GetxController {
   FocusNode cityNode = FocusNode();
   FocusNode zipNode = FocusNode();
 
-  final _driverRepository = DriverRepository.instance;
-
   @override
   Future<void> onInit() async {
     super.onInit();
@@ -97,7 +95,7 @@ class EditDriverController extends GetxController {
           return vehicleLocal;
         }).toList(),
       );
-      print('vehicleLocalList: ${vehicleLocalList.value}');
+      print('vehicleLocalList: $vehicleLocalList');
     }
   }
 

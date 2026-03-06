@@ -154,4 +154,19 @@ class SignupController extends GetxController {
       rethrow;
     }
   }
+
+  void clearFields() {
+    nameController.clear();
+    phoneController.clear();
+    emailController.clear();
+    passwordController.clear();
+    confrimPasswordController.clear();
+    addressController.clear();
+  }
+
+  @override
+  void onClose() {
+    clearFields();
+    super.onClose();
+  }
 }

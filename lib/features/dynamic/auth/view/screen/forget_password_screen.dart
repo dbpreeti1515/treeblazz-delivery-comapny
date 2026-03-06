@@ -26,7 +26,10 @@ class ForgetPasswordScreen extends StatelessWidget {
         automaticallyImplyLeading: false,
         actions: [
           IconButton(
-            onPressed: () => Get.offAll(() => const SignInScreen()),
+            onPressed: () {
+              controller.clearFields();
+              Get.offAll(() => const SignInScreen());
+            },
             icon: const Icon(CupertinoIcons.clear),
           )
         ],

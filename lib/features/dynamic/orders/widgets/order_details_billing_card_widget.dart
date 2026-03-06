@@ -30,17 +30,17 @@ class OrderDetailsBillingCard extends StatelessWidget {
               buildDetailes(
                 context,
                 "Sub Total",
-                order.subTotal.toString(),
+                order.subTotal.toStringAsFixed(2),
               ),
               buildDetailes(
                 context,
                 "Tax",
-                order.tax.toString(),
+                order.tax.toStringAsFixed(2),
               ),
               buildDetailes(
                 context,
                 "Delivery Charge",
-                order.deliveryCharges.toString(),
+                order.deliveryCharges.toStringAsFixed(2),
               ),
             ],
           ),
@@ -61,7 +61,7 @@ class OrderDetailsBillingCard extends StatelessWidget {
           child: buildDetailes(
             context,
             "Total Paid",
-            order.total.toString(),
+            order.total.toStringAsFixed(2),
             isTotal: true,
           ),
         ),

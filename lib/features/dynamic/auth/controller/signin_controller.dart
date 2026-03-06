@@ -105,7 +105,6 @@ class SignInController extends GetxController {
 
       // Role-based validation: Check user's role
       if (user.role == Role.deliveryCompany) {
-
         MySnackBar.showSuccess(
           title: 'Logged in successfully',
           message: 'Welcome ${user.userName}',
@@ -113,10 +112,7 @@ class SignInController extends GetxController {
         userController.fetchDeliveryCompanyData();
         FullScreenLoader.stopLoading();
         AuthRepository.instance.screenRedirect();
-
-
       } else {
-
         MySnackBar.showError(
           title: 'Role mismatch',
           message: 'Please create an account with the correct role.',
@@ -131,7 +127,7 @@ class SignInController extends GetxController {
       passwordController.clear();
 
       // Move to Verify Email Screen
-     // Get.to(() => const NavigationMenu());
+      // Get.to(() => const NavigationMenu());
     } catch (e, stackTrace) {
       // Show some Generic Error to the user'
       MySnackBar.showError(title: e.toString());
@@ -168,7 +164,8 @@ class SignInController extends GetxController {
       print('Google User Email: $email');
 
       // 1. Check if user exists in deliveryCompany collection
-      final deliveryUser = await deliveryRepository.fetchDeliveryCompanyDetailsByEmail(email);
+      final deliveryUser =
+          await deliveryRepository.fetchDeliveryCompanyDetailsByEmail(email);
       if (deliveryUser.id.isNotEmpty) {
         // DeliveryCompany account exists — check role and login
         if (deliveryUser.role == Role.deliveryCompany) {
@@ -203,7 +200,8 @@ class SignInController extends GetxController {
         FullScreenLoader.stopLoading();
         MySnackBar.showError(
           title: "Account Exists",
-          message: "An account with this email exists. Please create a new DeliveryCompany account.",
+          message:
+              "An account with this email exists. Please create a new DeliveryCompany account.",
         );
         await FirebaseAuth.instance.signOut();
         await GoogleSignIn().signOut();
@@ -217,7 +215,8 @@ class SignInController extends GetxController {
         FullScreenLoader.stopLoading();
         MySnackBar.showError(
           title: "Account Exists",
-          message: "An account with this email exists. Please create a new DeliveryCompany account.",
+          message:
+              "An account with this email exists. Please create a new DeliveryCompany account.",
         );
         await FirebaseAuth.instance.signOut();
         await GoogleSignIn().signOut();
@@ -229,7 +228,8 @@ class SignInController extends GetxController {
         FullScreenLoader.stopLoading();
         MySnackBar.showError(
           title: "Account Exists",
-          message: "An account with this email exists. Please create a new DeliveryCompany account.",
+          message:
+              "An account with this email exists. Please create a new DeliveryCompany account.",
         );
         await FirebaseAuth.instance.signOut();
         await GoogleSignIn().signOut();
@@ -259,7 +259,6 @@ class SignInController extends GetxController {
         message: 'Your account has been created.',
       );
 
-
       AuthRepository.instance.screenRedirect();
     } catch (e, stackTrace) {
       FullScreenLoader.stopLoading();
@@ -268,8 +267,14 @@ class SignInController extends GetxController {
     }
   }
 
+  void clearFields() {
+    emailController.clear();
+    passwordController.clear();
+  }
 
-
-
-
+  @override
+  void onClose() {
+    clearFields();
+    super.onClose();
+  }
 }

@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:tb_company/features/dynamic/auth/view/screen/signin_screen.dart';
 import 'package:tb_company/features/dynamic/auth/view/screen/signup_screen.dart';
+import 'package:tb_company/features/dynamic/auth/controller/signin_controller.dart';
+import 'package:tb_company/features/dynamic/auth/controller/signup_controller.dart';
 import 'package:tb_company/utils/constant/app_colors.dart';
 import 'package:tb_company/utils/constant/app_images.dart';
 
@@ -34,9 +36,17 @@ class SignInUpHeading extends StatelessWidget {
             // ),
             CustomButton(
               onTap: () {
-                isSignIn
-                    ? Get.off(() => const SignUpScreen())
-                    : Get.off(() => const SignInScreen());
+                if (isSignIn) {
+                  if (Get.isRegistered<SignInController>()) {
+                    Get.find<SignInController>().clearFields();
+                  }
+                  Get.off(() => const SignUpScreen());
+                } else {
+                  if (Get.isRegistered<SignupController>()) {
+                    Get.find<SignupController>().clearFields();
+                  }
+                  Get.off(() => const SignInScreen());
+                }
               },
               hspacing: width * 0.05,
               text: isSignIn ? "Sign up" : "Sign in",

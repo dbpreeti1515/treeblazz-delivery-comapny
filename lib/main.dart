@@ -40,12 +40,9 @@ void main() async {
   /// Activate App Check
   // Now we are 100% sure Firebase is initialized, so we can run this safely.
   await FirebaseAppCheck.instance.activate(
-    androidProvider: kDebugMode
-        ? AndroidProvider.debug
-        : AndroidProvider.playIntegrity,
-    appleProvider: kDebugMode
-        ? AppleProvider.debug
-        : AppleProvider.appAttest,
+    androidProvider:
+        kDebugMode ? AndroidProvider.debug : AndroidProvider.playIntegrity,
+    appleProvider: kDebugMode ? AppleProvider.debug : AppleProvider.appAttest,
   );
 
   /// UI Settings
@@ -66,7 +63,6 @@ void main() async {
 
   runApp(const MyApp());
 }
-
 
 final navigatorKey = GlobalKey<NavigatorState>();
 
