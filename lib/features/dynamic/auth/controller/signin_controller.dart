@@ -10,7 +10,6 @@ import 'package:tb_company/data/repositories/driver_repository.dart';
 import 'package:tb_company/utils/comman/app_snackbar.dart';
 import 'package:tb_company/utils/constant/app_images.dart';
 
-import '../../../../data/models/deliveryCompanyModel.dart';
 import '../../../../data/repositories/delivery_company_repository.dart';
 import '../../../../data/repositories/store_repository.dart';
 import '../../../../data/repositories/user_repository.dart';
@@ -224,7 +223,7 @@ class SignInController extends GetxController {
       }
       final driver = await driverRepository.isDriverExitsEmail(email);
       print("Driver: $driver");
-      if (normalUser) {
+      if (driver) {
         FullScreenLoader.stopLoading();
         MySnackBar.showError(
           title: "Account Exists",
@@ -236,30 +235,16 @@ class SignInController extends GetxController {
         return;
       }
 
-      // 4. If email not found anywhere, create new deliveryCompany user
-      final newUser = DeliveryCompanyModel(
-        id: uid,
-        userName: userCredential.user!.displayName ?? '',
-        email: email,
-        phone: userCredential.user!.phoneNumber ?? '',
-        profilePicture: userCredential.user!.photoURL ?? '',
-        role: Role.deliveryCompany,
-        createdAt: DateTime.now(),
-        updatedAt: DateTime.now(),
-        status: true,
-      );
-      print('Creating new deliveryCompany user: ${newUser.toJson()}');
-
-      await deliveryRepository.saveDeliverCompanyRecord(newUser);
-      userController.fetchDeliveryCompanyData();
-
+      // 4. If email not found anywhere, redirect to signup screen with pre-filled details
       FullScreenLoader.stopLoading();
-      MySnackBar.showSuccess(
-        title: 'Congratulations',
-        message: 'Your account has been created.',
-      );
-
-      AuthRepository.instance.screenRedirect();
+      
+      Get.toNamed('/signup', arguments: {
+        'name': userCredential.user!.displayName ?? '',
+        'email': email,
+        'uid': uid,
+        'profilePicture': userCredential.user!.photoURL ?? '',
+        'isSocialAuth': true,
+      });
     } catch (e, stackTrace) {
       FullScreenLoader.stopLoading();
       print("Error: $e and $stackTrace");

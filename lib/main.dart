@@ -78,9 +78,14 @@ class MyApp extends StatelessWidget {
       // builder: DevicePreview.appBuilder,
       title: 'TB User',
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+        colorScheme: ColorScheme.fromSeed(seedColor: AppColor.redColor),
         useMaterial3: true,
         scaffoldBackgroundColor: AppColor.white,
+        textSelectionTheme: TextSelectionThemeData(
+          cursorColor: AppColor.redColor,
+          selectionColor: AppColor.redColor.withValues(alpha: 0.3),
+          selectionHandleColor: AppColor.redColor,
+        ),
         appBarTheme: const AppBarTheme(
           backgroundColor: Colors.white,
           foregroundColor: Colors.black, // Title/icon color

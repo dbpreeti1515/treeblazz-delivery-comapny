@@ -26,6 +26,25 @@ class SignupController extends GetxController {
   TextEditingController confrimPasswordController = TextEditingController();
   TextEditingController addressController = TextEditingController();
 
+  var isSocialAuth = false.obs;
+  String socialUid = '';
+  String socialProfilePicture = '';
+
+  @override
+  void onInit() {
+    super.onInit();
+    if (Get.arguments != null) {
+      final args = Get.arguments as Map<String, dynamic>;
+      if (args['isSocialAuth'] == true) {
+        isSocialAuth.value = true;
+        nameController.text = args['name'] ?? '';
+        emailController.text = args['email'] ?? '';
+        socialUid = args['uid'] ?? '';
+        socialProfilePicture = args['profilePicture'] ?? '';
+      }
+    }
+  }
+
   FocusNode nameNode = FocusNode();
   FocusNode phoneNode = FocusNode();
   FocusNode emailNode = FocusNode();
@@ -68,6 +87,15 @@ class SignupController extends GetxController {
         return;
       }
 
+      // Check passwords if not social auth
+      if (!isSocialAuth.value) {
+        if (passwordController.text.trim().isEmpty) {
+          FullScreenLoader.stopLoading();
+          MySnackBar.showWarning(title: "Password is required");
+          return;
+        }
+      }
+
       // Privacy Policy Check
       if (!_isTNCAccepted.value) {
         // Remove Loader
@@ -81,11 +109,20 @@ class SignupController extends GetxController {
       }
 
       // Register user in the Firebase Authentication & Save user data in the Firebase
-      final userCredential =
-          await AuthRepository.instance.registerWithEmailAndPassword(
-        emailController.text.trim(),
-        passwordController.text.trim(),
-      );
+      UserCredential? userCredential;
+      String uidToUse;
+      
+      if (isSocialAuth.value) {
+        // For social authentication, we already have the authenticated user uid
+        uidToUse = socialUid;
+      } else {
+        userCredential =
+            await AuthRepository.instance.registerWithEmailAndPassword(
+          emailController.text.trim(),
+          passwordController.text.trim(),
+        );
+        uidToUse = userCredential.user!.uid;
+      }
 
       // Format phone number to E.164
       String phoneNumber = phoneController.text.trim();
@@ -95,10 +132,11 @@ class SignupController extends GetxController {
         phoneNumber = '+91$phoneNumber';
       }
 
-      print('auth user id: ${userCredential.user!.uid}');
+      // print('auth user id: ${userCredential?.user?.uid}');
+      print('auth user id: $uidToUse');
       // Save Authenticated user data in the Firebase Firestore
       final newUser = DeliveryCompanyModel(
-        id: userCredential.user!.uid,
+        id: uidToUse,
         userName: Utils.capitalizeEachWord(nameController.text.trim()),
         email: emailController.text.trim(),
         phone: phoneNumber, // Use formatted phone number

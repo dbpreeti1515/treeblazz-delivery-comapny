@@ -110,39 +110,45 @@ class _SignUpScreenState extends State<SignUpScreen> {
                         _formKey.currentState?.validate();
                       },
                     ),
-                    PasswordTextFeild(
-                      controller: signupController.passwordController,
-                      headingText: "Password",
-                      hintText: "**********",
-                      focusNode: signupController.passwordNode,
-                      validator: Validator().validatePassword,
-                      onSubmit: (p0) {
-                        Utils.fieldFocusChange(
-                            context,
-                            signupController.passwordNode,
-                            signupController.confirmPasswordNode);
-                      },
-                      onChanged: (value) {
-                        _formKey.currentState?.validate();
-                      },
-                    ),
-                    PasswordTextFeild(
-                      controller: signupController.confrimPasswordController,
-                      headingText: "Confirm Password",
-                      hintText: "***********",
-                      prefixIcon: Iconsax.security_safe_copy,
-                      focusNode: signupController.confirmPasswordNode,
-                      onChanged: (value) {
-                        _formKey.currentState?.validate();
-                      },
-                      validator: (value) {
-                        return Validator().validateConfirmPassword(
-                          value: value,
-                          valController:
-                              signupController.passwordController.text,
-                        );
-                      },
-                    ),
+                    Obx(() => signupController.isSocialAuth.value
+                        ? const SizedBox.shrink()
+                        : Column(
+                            children: [
+                              PasswordTextFeild(
+                                controller: signupController.passwordController,
+                                headingText: "Password",
+                                hintText: "**********",
+                                focusNode: signupController.passwordNode,
+                                validator: Validator().validatePassword,
+                                onSubmit: (p0) {
+                                  Utils.fieldFocusChange(
+                                      context,
+                                      signupController.passwordNode,
+                                      signupController.confirmPasswordNode);
+                                },
+                                onChanged: (value) {
+                                  _formKey.currentState?.validate();
+                                },
+                              ),
+                              PasswordTextFeild(
+                                controller: signupController.confrimPasswordController,
+                                headingText: "Confirm Password",
+                                hintText: "***********",
+                                prefixIcon: Iconsax.security_safe_copy,
+                                focusNode: signupController.confirmPasswordNode,
+                                onChanged: (value) {
+                                  _formKey.currentState?.validate();
+                                },
+                                validator: (value) {
+                                  return Validator().validateConfirmPassword(
+                                    value: value,
+                                    valController:
+                                        signupController.passwordController.text,
+                                  );
+                                },
+                              ),
+                            ],
+                          )),
                   ],
                 ),
               ),

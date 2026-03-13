@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:google_sign_in/google_sign_in.dart';
+import 'package:flutter_facebook_auth/flutter_facebook_auth.dart';
 import 'package:tb_company/data/exceptions/firebase_auth_exception.dart';
 import 'package:tb_company/data/exceptions/firebase_exception.dart';
 import 'package:tb_company/data/exceptions/format_exception.dart';
@@ -167,6 +168,36 @@ class AuthRepository extends GetxController {
 
 
   // [Facebook Authentication] - FACEBOOK
+  Future<UserCredential?> signInWithFacebook() async {
+    try {
+      final LoginResult result = await FacebookAuth.instance.login(
+        permissions: ['email', 'public_profile'],
+      );
+
+      if (result.status == LoginStatus.success) {
+        final OAuthCredential credential = FacebookAuthProvider.credential(result.accessToken!.tokenString);
+        return await FirebaseAuth.instance.signInWithCredential(credential);
+      } else if (result.status == LoginStatus.cancelled) {
+        throw Exception('Facebook sign-in cancelled');
+      } else {
+        throw Exception('Facebook sign-in failed: ${result.message}');
+      }
+    } on FirebaseAuthException catch (e, stackTrace) {
+      print("FirebaseAuthException: $e and $stackTrace");
+      throw AppFirebaseAuthException(e.code).message;
+    } on FirebaseException catch (e, stackTrace) {
+      print("FirebaseException: $e and $stackTrace");
+      throw AppFirebaseException(e.code).message;
+    } on FormatException catch (_, stackTrace) {
+      print("FormatException: $stackTrace");
+      throw const FormatExceptionHandler();
+    } on PlatformException catch (e, stackTrace) {
+      print("PlatformException: $e and $stackTrace");
+      throw PlatformExceptionHandler(e.code).message;
+    } catch (e) {
+      throw 'An unknown error occurred: $e';
+    }
+  }
 
   /*------------------------ END sign-in ---------------------------------------------------*/
 
