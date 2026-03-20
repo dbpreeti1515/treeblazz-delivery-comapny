@@ -1,40 +1,103 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import '../../utils/constant/enum.dart';
+import 'address_model.dart';
+import 'document_verification_model.dart';
+import 'order.dart';
 
 class UserModel {
   final String id;
-  final String userName;
+  String userName;
   final String email;
-  final String phone;
-  final String profilePicture;
+  final String? phone;
+  String profilePicture;
+  List<AddressModel> address;
+  List<DocumentStatus> userDocuments;
+  CartModel cart;
+  List<String> ordersId;
+  bool isEmailVerified;
+  bool isPhoneVerified;
+  bool isBlocked;
+  final DateTime createdAt;
+  DateTime updatedAt;
+  Role role;
+  String aeropayUserId;
+  List<String> fcmTokens;
 
   UserModel({
     required this.id,
     required this.userName,
     required this.email,
-    required this.phone,
+    this.phone,
     required this.profilePicture,
+    required this.address,
+    required this.userDocuments,
+    required this.cart,
+    this.ordersId = const [],
+    this.isEmailVerified = false,
+    this.isPhoneVerified = false,
+    this.isBlocked = false,
+    required this.createdAt,
+    required this.updatedAt,
+    this.role = Role.user,
+    this.aeropayUserId = '',
+    this.fcmTokens = const [],
   });
 
-  // Static function to split full name into first and last name.
-  static List<String> nameParts(fullName) => fullName.split(' ');
-
-  // static function to create an empty user model
   static UserModel empty() => UserModel(
-        id: '',
-        userName: '',
-        email: '',
-        phone: '',
-        profilePicture: '',
-      );
+    id: '',
+    userName: '',
+    email: '',
+    phone: '',
+    profilePicture: '',
+    address: [],
+    userDocuments: [],
+    cart: CartModel.empty(),
+    ordersId: [],
+    createdAt: DateTime.now(),
+    updatedAt: DateTime.now(),
+    role: Role.user,
+    aeropayUserId: '',
+    fcmTokens: [],
+  );
 
   factory UserModel.fromFirestore(DocumentSnapshot doc) {
-    Map<String, dynamic> data = doc.data() as Map<String, dynamic>;
+    final rawData = doc.data();
+    if (rawData == null) {
+      return UserModel.empty();
+    }
+
+    final data = rawData as Map<String, dynamic>;
+
     return UserModel(
       id: doc.id,
       userName: data['userName'] ?? '',
       email: data['email'] ?? '',
-      phone: data['phone'] ?? '',
+      phone: data['phone'],
       profilePicture: data['profilePicture'] ?? '',
+      address: (data['address'] as List<dynamic>? ?? [])
+          .map((e) => AddressModel.fromJson(e))
+          .toList(),
+      userDocuments: (data['userDocuments'] as List<dynamic>? ?? [])
+          .map((e) => DocumentStatus.fromJson(e))
+          .toList(),
+      cart: data['cart'] != null
+          ? CartModel.fromJson(data['cart'])
+          : CartModel.empty(),
+      ordersId: (data['ordersId'] as List<dynamic>? ?? [])
+          .map((e) => e.toString())
+          .toList(),
+      isEmailVerified: data['isEmailVerified'] ?? false,
+      isPhoneVerified: data['isPhoneVerified'] ?? false,
+      isBlocked: data['isBlocked'] ?? false,
+      createdAt: data['createdAt'] != null
+          ? (data['createdAt'] as Timestamp).toDate()
+          : DateTime.now(),
+      updatedAt: data['updatedAt'] != null
+          ? (data['updatedAt'] as Timestamp).toDate()
+          : DateTime.now(),
+      role: RoleExtension.fromString(data['role'] ?? 'user'),
+      aeropayUserId: data['aeropayUserId'] ?? '',
+      fcmTokens: List<String>.from(data['fcmTokens'] ?? []),
     );
   }
 
@@ -44,6 +107,46 @@ class UserModel {
       'email': email,
       'phone': phone,
       'profilePicture': profilePicture,
+      'address': address.map((e) => e.toJson()).toList(),
+      'userDocuments': userDocuments.map((e) => e.toJson()).toList(),
+      'cart': cart.toJson(),
+      'ordersId': ordersId,
+      'isEmailVerified': isEmailVerified,
+      'isPhoneVerified': isPhoneVerified,
+      'isBlocked': isBlocked,
+      'createdAt': createdAt,
+      'updatedAt': updatedAt,
+      'role': role.name,
+      'aeropayUserId': aeropayUserId,
+      'fcmTokens': fcmTokens,
     };
+  }
+
+  factory UserModel.fromJson(Map<String, dynamic> data) {
+    return UserModel(
+      id: data['id'] ?? '',
+      userName: data['userName'] ?? '',
+      email: data['email'] ?? '',
+      phone: data['phone'],
+      profilePicture: data['profilePicture'] ?? '',
+      address: (data['address'] as List<dynamic>? ?? [])
+          .map((e) => AddressModel.fromJson(e))
+          .toList(),
+      userDocuments: (data['userDocuments'] as List<dynamic>? ?? [])
+          .map((e) => DocumentStatus.fromJson(e))
+          .toList(),
+      cart: CartModel.fromJson(data['cart']),
+      ordersId: (data['ordersId'] as List<dynamic>? ?? [])
+          .map((e) => e.toString())
+          .toList(),
+      isEmailVerified: data['isEmailVerified'] ?? false,
+      isPhoneVerified: data['isPhoneVerified'] ?? false,
+      isBlocked: data['isBlocked'] ?? false,
+      createdAt: (data['createdAt'] as Timestamp).toDate(),
+      updatedAt: (data['updatedAt'] as Timestamp).toDate(),
+      role: RoleExtension.fromString(data['role'] ?? 'user'),
+      aeropayUserId: data['aeropayUserId'] ?? '',
+      fcmTokens: List<String>.from(data['fcmTokens'] ?? []),
+    );
   }
 }

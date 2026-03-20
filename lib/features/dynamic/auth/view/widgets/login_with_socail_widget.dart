@@ -45,10 +45,10 @@ class LoginWithSocialWidget extends StatelessWidget {
                 AppImages.googleLogo,
                 () => signinController.googleSignIn(),
               ),
-              buildIcons(context, AppImages.facebookLogo, () {
-                Get.toNamed('/otp');
-              }),
-              buildIcons(context, AppImages.twitterLogo, () {})
+              // buildIcons(context, AppImages.facebookLogo, () {
+              //   Get.toNamed('/otp');
+              // }),
+             // buildIcons(context, AppImages.twitterLogo, () {})
             ],
           ),
         ],

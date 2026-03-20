@@ -3,14 +3,17 @@ import '../../utils/constant/enum.dart';
 
 class DeliveryCompanyModel {
   final String id;
-   String userName;
+  String userName;
   final String email;
-   String phone;
-   String profilePicture;
-  final Role role; // Using Role enum for role field
-  final bool status; // New status field
-  final DateTime createdAt; // New createdAt field
-  final DateTime updatedAt; // New updatedAt field
+  String phone;
+  String profilePicture;
+  final Role role;
+  final bool status;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+
+  /// ✅ FCM Tokens
+  final List<String> fcmTokens;
 
   DeliveryCompanyModel({
     required this.id,
@@ -18,31 +21,39 @@ class DeliveryCompanyModel {
     required this.email,
     required this.phone,
     required this.profilePicture,
-    this.role = Role.user, // Default to 'user' role
-    this.status = true, // Default to active (true)
-    required this.createdAt, // Required createdAt
-    required this.updatedAt, // Required updatedAt
+    this.role = Role.user,
+    this.status = true,
+    required this.createdAt,
+    required this.updatedAt,
+    this.fcmTokens = const [],
   });
 
-  // Static function to split full name into first and last name.
-  static List<String> nameParts(fullName) => fullName.split(' ');
+  static List<String> nameParts(String fullName) => fullName.split(' ');
 
-  // Static function to create an empty delivery model
   static DeliveryCompanyModel empty() => DeliveryCompanyModel(
     id: '',
     userName: '',
     email: '',
     phone: '',
     profilePicture: '',
-    role: Role.deliveryCompany, // Default empty role as 'user'
-    status: true, // Default empty status as true
-    createdAt: DateTime.now(), // Default current DateTime
-    updatedAt: DateTime.now(), // Default current DateTime
+    role: Role.deliveryCompany,
+    status: true,
+    createdAt: DateTime.now(),
+    updatedAt: DateTime.now(),
+    fcmTokens: [],
   );
 
-  // Factory to create DeliveryCompanyModel from Firestore DocumentSnapshot
   factory DeliveryCompanyModel.fromFirestore(DocumentSnapshot doc) {
-    Map<String, dynamic> data = doc.data() as Map<String, dynamic>;
+    final rawData = doc.data();
+
+    if (rawData == null) {
+      return DeliveryCompanyModel.empty();
+    }
+
+    final data = rawData as Map<String, dynamic>;
+
+    Timestamp? createdTimestamp = data['createdAt'];
+    Timestamp? updatedTimestamp = data['updatedAt'];
 
     return DeliveryCompanyModel(
       id: doc.id,
@@ -50,26 +61,67 @@ class DeliveryCompanyModel {
       email: data['email'] ?? '',
       phone: data['phone'] ?? '',
       profilePicture: data['profilePicture'] ?? '',
-      role: RoleExtension.fromString(data['role'] ?? 'user'), // Convert string to Role enum
-      status: data['status'] ?? true, // Default to true if status is missing
-      createdAt: (data['createdAt'] as Timestamp).toDate(), // Convert Firestore Timestamp to DateTime
-      updatedAt: (data['updatedAt'] as Timestamp).toDate(), // Convert Firestore Timestamp to DateTime
+      role: RoleExtension.fromString(data['role'] ?? 'user'),
+      status: data['status'] ?? true,
+      createdAt: createdTimestamp?.toDate() ?? DateTime.now(),
+      updatedAt: updatedTimestamp?.toDate() ?? DateTime.now(),
+      fcmTokens: List<String>.from(data['fcmTokens'] ?? []),
     );
   }
 
-// Convert DeliveryCompanyModel to JSON for Firestore storage
   Map<String, dynamic> toJson() {
     return {
-      'id': id,  // Add 'id' to the JSON map
+      'id': id,
       'userName': userName,
       'email': email,
       'phone': phone,
       'profilePicture': profilePicture,
-      'role': role.name, // Convert Role enum to string
-      'status': status, // Include status in JSON
-      'createdAt': Timestamp.fromDate(createdAt), // Convert DateTime to Firestore Timestamp
-      'updatedAt': Timestamp.fromDate(updatedAt), // Convert DateTime to Firestore Timestamp
+      'role': role.name,
+      'status': status,
+      'createdAt': Timestamp.fromDate(createdAt),
+      'updatedAt': Timestamp.fromDate(updatedAt),
+      'fcmTokens': fcmTokens,
     };
   }
 
+  factory DeliveryCompanyModel.fromJson(Map<String, dynamic> data) {
+    return DeliveryCompanyModel(
+      id: data['id'] ?? '',
+      userName: data['userName'] ?? '',
+      email: data['email'] ?? '',
+      phone: data['phone'] ?? '',
+      profilePicture: data['profilePicture'] ?? '',
+      role: RoleExtension.fromString(data['role'] ?? 'user'),
+      status: data['status'] ?? true,
+      createdAt: data['createdAt'] != null
+          ? (data['createdAt'] is Timestamp
+          ? (data['createdAt'] as Timestamp).toDate()
+          : DateTime.tryParse(data['createdAt'].toString()) ??
+          DateTime.now())
+          : DateTime.now(),
+      updatedAt: data['updatedAt'] != null
+          ? (data['updatedAt'] is Timestamp
+          ? (data['updatedAt'] as Timestamp).toDate()
+          : DateTime.tryParse(data['updatedAt'].toString()) ??
+          DateTime.now())
+          : DateTime.now(),
+      fcmTokens: List<String>.from(data['fcmTokens'] ?? []),
+    );
+  }
+
+  @override
+  String toString() {
+    return 'DeliveryCompanyModel('
+        'id: $id, '
+        'userName: $userName, '
+        'email: $email, '
+        'phone: $phone, '
+        'profilePicture: $profilePicture, '
+        'role: $role, '
+        'status: $status, '
+        'createdAt: $createdAt, '
+        'updatedAt: $updatedAt, '
+        'fcmTokens: $fcmTokens'
+        ')';
+  }
 }

@@ -4,8 +4,6 @@ import 'address_model.dart';
 import 'driver_delivery_history_model.dart';
 import 'vechicle_info_model.dart';
 
-// Define the Role enum
-
 class DriverModel {
   final String? driverId;
   final String? userName;
@@ -26,6 +24,7 @@ class DriverModel {
   final String? companyId;
   String? document;
   final Role? role;
+  final List<String>? fcmTokens;
 
   DriverModel({
     this.driverId,
@@ -47,6 +46,7 @@ class DriverModel {
     this.companyId,
     this.document,
     this.role,
+    this.fcmTokens,
   });
 
   DriverModel copyWith({
@@ -69,6 +69,7 @@ class DriverModel {
     String? companyId,
     String? document,
     Role? role,
+    List<String>? fcmTokens,
   }) {
     return DriverModel(
       driverId: driverId ?? this.driverId,
@@ -90,57 +91,54 @@ class DriverModel {
       companyId: companyId ?? this.companyId,
       document: document ?? this.document,
       role: role ?? this.role,
+      fcmTokens: fcmTokens ?? this.fcmTokens,
     );
   }
 
   factory DriverModel.fromJson(Map<String, dynamic> json) {
     return DriverModel(
-      driverId: json['driverId'] as String?,
-      userName: json['userName'] as String?,
-      name: json['name'] as String?,
-      email: json['email'] as String?,
-      phoneNumber: json['phoneNumber'] as String?,
-      profilePicture: json['profilePicture'] as String?,
+      driverId: json['driverId'],
+      userName: json['userName'],
+      name: json['name'],
+      email: json['email'],
+      phoneNumber: json['phoneNumber'],
+      profilePicture: json['profilePicture'],
       address: json['address'] != null
-          ? AddressModel.fromJson(json['address'] as Map<String, dynamic>)
+          ? AddressModel.fromJson(json['address'])
           : null,
-      latitude: json['latitude'] != null
-          ? (json['latitude'] as num).toDouble()
-          : null,
+      latitude:
+      json['latitude'] != null ? (json['latitude'] as num).toDouble() : null,
       longitude: json['longitude'] != null
           ? (json['longitude'] as num).toDouble()
           : null,
-      vehicleInfoModel: json['vehicleInfoModel'] != null
-          ? (json['vehicleInfoModel'] as List)
-              .map((e) => VehicleInfoModel.fromJson(e as Map<String, dynamic>))
-              .toList()
-          : null,
-      deliveryHistory: json['deliveryHistory'] != null
-          ? (json['deliveryHistory'] as List)
-              .map((e) => DriverDeliveryHistory.fromJson(e))
-              .toList()
-          : null,
+      vehicleInfoModel: (json['vehicleInfoModel'] as List<dynamic>? ?? [])
+          .map((e) => VehicleInfoModel.fromJson(e))
+          .toList(),
+      deliveryHistory: (json['deliveryHistory'] as List<dynamic>? ?? [])
+          .map((e) => DriverDeliveryHistory.fromJson(e))
+          .toList(),
       averageRating: json['averageRating'] != null
           ? (json['averageRating'] as num).toDouble()
           : null,
-      assignedOrders: json['assignedOrders'] as bool?,
-      status: json['status'] as bool?,
+      assignedOrders: json['assignedOrders'],
+      status: json['status'],
       createdAt: json['createdAt'] != null
           ? (json['createdAt'] is Timestamp
-              ? (json['createdAt'] as Timestamp).toDate()
-              : DateTime.tryParse(json['createdAt'].toString()))
+          ? (json['createdAt'] as Timestamp).toDate()
+          : DateTime.tryParse(json['createdAt'].toString()))
           : null,
       updatedAt: json['updatedAt'] != null
           ? (json['updatedAt'] is Timestamp
-              ? (json['updatedAt'] as Timestamp).toDate()
-              : DateTime.tryParse(json['updatedAt'].toString()))
+          ? (json['updatedAt'] as Timestamp).toDate()
+          : DateTime.tryParse(json['updatedAt'].toString()))
           : null,
-      companyId: json['companyId'] as String?,
-      document: json['document'] as String?,
+      companyId: json['companyId'],
+      document: json['document'],
       role: json['role'] != null
           ? Role.values.firstWhere(
-              (e) => e.toString() == 'Role.${json['role'] as String}')
+              (e) => e.toString() == 'Role.${json['role']}')
           : null,
+      fcmTokens: List<String>.from(json['fcmTokens'] ?? []),
     );
   }
 
@@ -164,7 +162,8 @@ class DriverModel {
       'updatedAt': updatedAt != null ? Timestamp.fromDate(updatedAt!) : null,
       'companyId': companyId,
       'document': document,
-      'role': role?.toString().split('.').last,
+      'role': role?.name,
+      'fcmTokens': fcmTokens,
     };
   }
 
@@ -189,60 +188,57 @@ class DriverModel {
       companyId: '',
       document: '',
       role: Role.driver,
+      fcmTokens: [],
     );
   }
 
   factory DriverModel.fromSnapshot(DocumentSnapshot doc) {
-    final data = doc.data() as Map<String, dynamic>;
+    final data = doc.data() as Map<String, dynamic>?;
+
+    if (data == null) return DriverModel.empty();
 
     return DriverModel(
-      driverId: data['driverId'] ??
-          doc.id, // ✅ get from document field, or fallback to doc.id
+      driverId: data['driverId'] ?? doc.id,
       userName: data['userName'],
       name: data['name'],
       email: data['email'],
       phoneNumber: data['phoneNumber'],
       profilePicture: data['profilePicture'],
-      address: data['address'] != null
-          ? AddressModel.fromJson(data['address'])
-          : null,
-      latitude: data['latitude'] != null
-          ? (data['latitude'] as num).toDouble()
-          : null,
+      address:
+      data['address'] != null ? AddressModel.fromJson(data['address']) : null,
+      latitude:
+      data['latitude'] != null ? (data['latitude'] as num).toDouble() : null,
       longitude: data['longitude'] != null
           ? (data['longitude'] as num).toDouble()
           : null,
-      vehicleInfoModel: data['vehicleInfoModel'] != null
-          ? (data['vehicleInfoModel'] as List)
-              .map((e) => VehicleInfoModel.fromJson(e))
-              .toList()
-          : null,
-      deliveryHistory: data['deliveryHistory'] != null
-          ? (data['deliveryHistory'] as List)
-              .map((e) => DriverDeliveryHistory.fromJson(e))
-              .toList()
-          : null,
+      vehicleInfoModel: (data['vehicleInfoModel'] as List<dynamic>? ?? [])
+          .map((e) => VehicleInfoModel.fromJson(e))
+          .toList(),
+      deliveryHistory: (data['deliveryHistory'] as List<dynamic>? ?? [])
+          .map((e) => DriverDeliveryHistory.fromJson(e))
+          .toList(),
       averageRating: data['averageRating'] != null
           ? (data['averageRating'] as num).toDouble()
           : null,
-      assignedOrders: data['assignedOrders'] as bool?,
-      status: data['status'] as bool?,
+      assignedOrders: data['assignedOrders'],
+      status: data['status'],
       createdAt: data['createdAt'] != null
           ? (data['createdAt'] is Timestamp
-              ? (data['createdAt'] as Timestamp).toDate()
-              : DateTime.tryParse(data['createdAt'].toString()))
+          ? (data['createdAt'] as Timestamp).toDate()
+          : DateTime.tryParse(data['createdAt'].toString()))
           : null,
       updatedAt: data['updatedAt'] != null
           ? (data['updatedAt'] is Timestamp
-              ? (data['updatedAt'] as Timestamp).toDate()
-              : DateTime.tryParse(data['updatedAt'].toString()))
+          ? (data['updatedAt'] as Timestamp).toDate()
+          : DateTime.tryParse(data['updatedAt'].toString()))
           : null,
-      companyId: data['companyId'] as String?,
-      document: data['document'] as String?,
+      companyId: data['companyId'],
+      document: data['document'],
       role: data['role'] != null
           ? Role.values.firstWhere(
-              (e) => e.toString() == 'Role.${data['role'] as String}')
+              (e) => e.toString() == 'Role.${data['role']}')
           : null,
+      fcmTokens: List<String>.from(data['fcmTokens'] ?? []),
     );
   }
 }
