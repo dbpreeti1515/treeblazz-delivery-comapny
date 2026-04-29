@@ -3,11 +3,11 @@
 <plist version="1.0">
 <dict>
 	<key>CLIENT_ID</key>
-	<string>170460970342-8pjqcm104qiotmua5o3qalt3t3o9q1dt.apps.googleusercontent.com</string>
+	<string>170460970342-11qlq08enul8urgslmtisebkhqjop4fb.apps.googleusercontent.com</string>
 	<key>REVERSED_CLIENT_ID</key>
-	<string>com.googleusercontent.apps.170460970342-8pjqcm104qiotmua5o3qalt3t3o9q1dt</string>
+	<string>com.googleusercontent.apps.170460970342-11qlq08enul8urgslmtisebkhqjop4fb</string>
 	<key>ANDROID_CLIENT_ID</key>
-	<string>170460970342-b59celscpmo810lklsvgc95h6lathrm3.apps.googleusercontent.com</string>
+	<string>170460970342-163fvuu9ljm194d3q53od7bfolam9c51.apps.googleusercontent.com</string>
 	<key>API_KEY</key>
 	<string>AIzaSyChPMZG4Uv8GXfdd_w9rCYfG-mnQyL8WFw</string>
 	<key>GCM_SENDER_ID</key>
@@ -15,7 +15,7 @@
 	<key>PLIST_VERSION</key>
 	<string>1</string>
 	<key>BUNDLE_ID</key>
-	<string>com.example.tbCompany</string>
+	<string>com.app.tb-delivery-company</string>
 	<key>PROJECT_ID</key>
 	<string>treeblazz-680ae</string>
 	<key>STORAGE_BUCKET</key>
@@ -31,6 +31,6 @@
 	<key>IS_SIGNIN_ENABLED</key>
 	<true></true>
 	<key>GOOGLE_APP_ID</key>
-	<string>1:170460970342:ios:aca9598afd0911b4c49ca7</string>
+	<string>1:170460970342:ios:73c396ab0b217d91c49ca7</string>
 </dict>
 </plist>

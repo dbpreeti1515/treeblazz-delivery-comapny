@@ -121,6 +121,7 @@ class HomeScreen extends StatelessWidget {
                           return RefreshIndicator(
                             onRefresh: () async {
                               await Future.delayed(const Duration(seconds: 1));
+                              await orderController.fetchDrivers();
                               orderController.loadOrders();
                             },
                             child: GridView.builder(
@@ -143,9 +144,11 @@ class HomeScreen extends StatelessWidget {
                                         child: CircularProgressIndicator(),
                                       )
                                     : HomeDashboardContainers(
-                                        quantity: orderController
-                                            .getOrderLengthByStatus(
-                                                order.orderStatus),
+                                        quantity: order.title == "Drivers"
+                                            ? orderController.drivers.length
+                                            : orderController
+                                                .getOrderLengthByStatus(
+                                                    order.orderStatus),
                                         title: order.title,
                                         boxColor: order.boxColor,
                                         isNewOrder: order.orderStatus ==

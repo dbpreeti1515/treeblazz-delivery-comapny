@@ -1,4 +1,5 @@
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
@@ -75,29 +76,35 @@ class SignInController extends GetxController {
       }
 
       // Signin user using Email & Password Authentication
-      final userCredential =
-          await AuthRepository.instance.signinWithEmailAndPassword(
-        emailController.text.trim(),
-        passwordController.text.trim(),
-      );
-      print(
-          "UserCredential: $userCredential and ${userCredential.user?.email} and ${userCredential.user?.uid}");
-      // Fetch user data from Firestore (check if user exists)
-      final user = await deliveryRepository
-          .fetchDeliveryCompanyDetails(userCredential.user!.uid);
+       final userCredential =
+           await AuthRepository.instance.signinWithEmailAndPassword(
+         emailController.text.trim(),
+         passwordController.text.trim(),
+       );
+       if (kDebugMode) {
+         print(
+             "UserCredential: $userCredential and ${userCredential.user?.email} and ${userCredential.user?.uid}");
+       }
+       // Fetch user data from Firestore (check if user exists)
+       final user = await deliveryRepository
+           .fetchDeliveryCompanyDetails(userCredential.user!.uid);
 
-      print('here is the userid ${user.id} and ${user.toJson()}');
+       if (kDebugMode) {
+         print('here is the userid ${user.id} and ${user.toJson()}');
+       }
 
       // If the user does not exist or the user document is empty, show error
-      if (user.id.isEmpty) {
-        await GoogleSignIn().signOut();
-        // Remove the user data from the local storage
-        //  await AppLocalStorage.reset();
-        await FirebaseAuth.instance.signOut();
-        print("User not found");
+       if (user.id.isEmpty) {
+         await GoogleSignIn().signOut();
+         // Remove the user data from the local storage
+         //  await AppLocalStorage.reset();
+         await FirebaseAuth.instance.signOut();
+         if (kDebugMode) {
+           print("User not found");
+         }
 
-        MySnackBar.showError(
-            title: 'User not found.', message: 'Please create an account.');
+         MySnackBar.showError(
+             title: 'User not found.', message: 'Please create an account.');
         FullScreenLoader.stopLoading();
         return;
       }
@@ -130,13 +137,17 @@ class SignInController extends GetxController {
     } catch (e, stackTrace) {
       // Show some Generic Error to the user'
       MySnackBar.showError(title: e.toString());
-      print("Error: $e and $stackTrace");
+      if (kDebugMode) {
+        print("Error: $e and $stackTrace");
+      }
       FullScreenLoader.stopLoading();
     }
   }
 
   Future<void> googleSignIn() async {
-    print("Google SignIn");
+    if (kDebugMode) {
+      print("Google SignIn");
+    }
     try {
       FullScreenLoader.openLoadingDialog(
         "Logging you in...",
@@ -148,19 +159,25 @@ class SignInController extends GetxController {
         FullScreenLoader.stopLoading();
         return;
       }
-      print("Google SignIn 2");
+      if (kDebugMode) {
+        print("Google SignIn 2");
+      }
 
       // Trigger Google sign-in to get user email first
       final userCredential = await AuthRepository.instance.signInWIthGoogle();
       if (userCredential == null) {
-        print("Profile is null");
+        if (kDebugMode) {
+          print("Profile is null");
+        }
         FullScreenLoader.stopLoading();
         return;
       }
 
       final uid = userCredential.user!.uid;
       final email = userCredential.user!.email!;
-      print('Google User Email: $email');
+      if (kDebugMode) {
+        print('Google User Email: $email');
+      }
 
       // 1. Check if user exists in deliveryCompany collection
       final deliveryUser =
@@ -168,7 +185,9 @@ class SignInController extends GetxController {
       if (deliveryUser.id.isNotEmpty) {
         // DeliveryCompany account exists — check role and login
         if (deliveryUser.role == Role.deliveryCompany) {
-          print("DeliveryCompany user found: $deliveryUser");
+          if (kDebugMode) {
+            print("DeliveryCompany user found: $deliveryUser");
+          }
           FullScreenLoader.stopLoading();
           MySnackBar.showSuccess(
             title: 'Logged in successfully',
@@ -194,7 +213,9 @@ class SignInController extends GetxController {
 
       // 2. If not found in deliveryCompany, check store collection
       final storeUser = await storeRepository.isStoreEmail(email);
-      print("Store User: $storeUser");
+      if (kDebugMode) {
+        print("Store User: $storeUser");
+      }
       if (storeUser) {
         FullScreenLoader.stopLoading();
         MySnackBar.showError(
@@ -209,7 +230,9 @@ class SignInController extends GetxController {
 
       // 3. Check user collection
       final normalUser = await userRepository.isUserEmail(email);
-      print("Normal User: $normalUser");
+      if (kDebugMode) {
+        print("Normal User: $normalUser");
+      }
       if (normalUser) {
         FullScreenLoader.stopLoading();
         MySnackBar.showError(
@@ -222,7 +245,9 @@ class SignInController extends GetxController {
         return;
       }
       final driver = await driverRepository.isDriverExitsEmail(email);
-      print("Driver: $driver");
+      if (kDebugMode) {
+        print("Driver: $driver");
+      }
       if (driver) {
         FullScreenLoader.stopLoading();
         MySnackBar.showError(
@@ -247,7 +272,9 @@ class SignInController extends GetxController {
       });
     } catch (e, stackTrace) {
       FullScreenLoader.stopLoading();
-      print("Error: $e and $stackTrace");
+      if (kDebugMode) {
+        print("Error: $e and $stackTrace");
+      }
       MySnackBar.showError(title: e.toString());
     }
   }

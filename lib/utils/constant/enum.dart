@@ -29,7 +29,7 @@ enum DeliveryOption { now, schedule }
 
 enum ProductCategories {
   cannabis,
-  vegitable,
+  vegetable,
   personalCare,
   homeCare,
   drinks,

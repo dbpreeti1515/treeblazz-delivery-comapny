@@ -8,7 +8,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:tb_company/data/exceptions/firebase_exception.dart';
 import 'package:tb_company/data/exceptions/format_exception.dart';
 import 'package:tb_company/data/exceptions/platform_exception_handler.dart';
-import 'package:tb_company/data/models/deliveryCompanyModel.dart';
+import 'package:tb_company/data/models/delivery_company_model.dart';
 
 import 'auth_repository.dart';
 
@@ -28,7 +28,7 @@ class DeliveryCompanyRepository extends GetxController {
     } on PlatformException catch (e) {
       throw PlatformExceptionHandler(e.code).message;
     } catch (e) {
-      throw 'Something wen wrong. Please try again';
+      throw 'Something went wrong. Please try again';
     }
   }
 
@@ -51,7 +51,7 @@ class DeliveryCompanyRepository extends GetxController {
     } on PlatformException catch (e) {
       throw PlatformExceptionHandler(e.code).message;
     } catch (e,stackTrace) {
-      throw 'Something wen wrong. Please try again and $stackTrace';
+      throw 'Something went wrong. Please try again and $stackTrace';
     }
   }
 Future<DeliveryCompanyModel> fetchDeliveryCompanyDetailsByEmail(String email) async {
@@ -108,7 +108,7 @@ Future<DeliveryCompanyModel> fetchDeliveryCompanyDetailsByEmail(String email) as
     } on PlatformException catch (e) {
       throw PlatformExceptionHandler(e.code).message;
     } catch (e) {
-      throw 'Something wen wrong. Please try again';
+      throw 'Something went wrong. Please try again';
     }
   }
 
@@ -126,7 +126,7 @@ Future<DeliveryCompanyModel> fetchDeliveryCompanyDetailsByEmail(String email) as
     } on PlatformException catch (e) {
       throw PlatformExceptionHandler(e.code).message;
     } catch (e) {
-      throw 'Something wen wrong. Please try again';
+      throw 'Something went wrong. Please try again';
     }
   }
 }

@@ -1,6 +1,6 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:get/get.dart';
-import 'package:tb_company/data/models/deliveryCompanyModel.dart';
+import 'package:tb_company/data/models/delivery_company_model.dart';
 
 import 'package:tb_company/utils/comman/app_snackbar.dart';
 
@@ -9,6 +9,7 @@ import '../utils/constant/app_text.dart';
 import '../utils/constant/enum.dart';
 import 'file_picker_controller.dart';
 import 'network_controller.dart';
+import '../utils/logging/logger.dart';
 
 class UserController extends GetxController {
   static UserController get instance => Get.find();
@@ -26,7 +27,7 @@ class UserController extends GetxController {
           id: userCredential.user!.uid,
           userName: userCredential.user!.displayName ?? "",
           email: userCredential.user!.email ?? "",
-          phone: userCredential.user!.phoneNumber ?? "",
+          mobile: userCredential.user!.phoneNumber ?? "",
           profilePicture: userCredential.user!.photoURL ?? "",
           role: Role.deliveryCompany,
           status: true,
@@ -56,16 +57,19 @@ class UserController extends GetxController {
         return;
       }
 
+      final currentUser = FirebaseAuth.instance.currentUser;
+      if (currentUser == null) {
+        throw 'User not authenticated';
+      }
       final user = await userRepository
-          .fetchDeliveryCompanyDetails(FirebaseAuth.instance.currentUser!.uid);
-      print(user.toString());
+          .fetchDeliveryCompanyDetails(currentUser.uid);
+      TLoggerHelper.info(user.toString());
       this.user(user);
       this.user.refresh();
-    } catch (e, stackTrace) {
+    } catch (e) {
       user(DeliveryCompanyModel.empty());
       MySnackBar.showError(title: e.toString());
-      print('Error: $e');
-      print('Stack trace: $stackTrace');
+      TLoggerHelper.error('Error fetching delivery company data', e);
     } finally {
       userLoading.value = false;
     }

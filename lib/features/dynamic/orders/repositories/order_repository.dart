@@ -114,7 +114,7 @@ class OrderRepository extends GetxController {
     } on PlatformException catch (e) {
       throw PlatformExceptionHandler(e.code).message;
     } catch (e,stackTrace) {
-      throw 'Something wen wrong. Please try again $e and $stackTrace';
+      throw 'Something went wrong. Please try again $e and $stackTrace';
     }
   }
 

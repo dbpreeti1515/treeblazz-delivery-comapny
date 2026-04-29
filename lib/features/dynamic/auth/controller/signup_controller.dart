@@ -3,7 +3,7 @@ import 'package:get/get.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:tb_company/features/dynamic/auth/view/screen/otp_screen.dart';
 import 'package:tb_company/controllers/network_controller.dart';
-import 'package:tb_company/data/models/deliveryCompanyModel.dart';
+import 'package:tb_company/data/models/delivery_company_model.dart';
 import 'package:tb_company/data/repositories/auth_repository.dart';
 import 'package:tb_company/data/repositories/delivery_company_repository.dart';
 
@@ -139,7 +139,7 @@ class SignupController extends GetxController {
         id: uidToUse,
         userName: Utils.capitalizeEachWord(nameController.text.trim()),
         email: emailController.text.trim(),
-        phone: phoneNumber, // Use formatted phone number
+        mobile: phoneNumber, // Use formatted phone number
         profilePicture: '',
         status: true,
         role: Role.deliveryCompany,

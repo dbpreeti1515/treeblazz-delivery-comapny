@@ -38,12 +38,17 @@ void main() async {
   }
 
   /// Activate App Check
-  // Now we are 100% sure Firebase is initialized, so we can run this safely.
-  await FirebaseAppCheck.instance.activate(
-    androidProvider:
-        kDebugMode ? AndroidProvider.debug : AndroidProvider.playIntegrity,
-    appleProvider: kDebugMode ? AppleProvider.debug : AppleProvider.appAttest,
-  );
+  if (!kDebugMode) {
+    await FirebaseAppCheck.instance.activate(
+      providerAndroid: AndroidPlayIntegrityProvider(),
+      providerApple: AppleAppAttestProvider(),
+    );
+  } else {
+    await FirebaseAppCheck.instance.activate(
+      providerAndroid: AndroidDebugProvider(),
+      providerApple: AppleDebugProvider(),
+    );
+  }
 
   /// UI Settings
   SystemChrome.setSystemUIOverlayStyle(

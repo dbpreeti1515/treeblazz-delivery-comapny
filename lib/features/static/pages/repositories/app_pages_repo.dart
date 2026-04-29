@@ -31,7 +31,7 @@ class AppPagesRepo extends GetxController {
     } on PlatformException catch (e) {
       throw PlatformExceptionHandler(e.code).message;
     } catch (e) {
-      throw 'Something wen wrong. Please try again';
+      throw 'Something went wrong. Please try again';
     }
   }
 
@@ -54,7 +54,7 @@ class AppPagesRepo extends GetxController {
     } on PlatformException catch (e) {
       throw PlatformExceptionHandler(e.code).message;
     } catch (e) {
-      throw 'Something wen wrong. Please try again';
+      throw 'Something went wrong. Please try again';
     }
   }
 }

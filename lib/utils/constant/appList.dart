@@ -44,7 +44,7 @@ class AppList {
       "/tandc",
     ],
     [
-      "Privacy Polices",
+      "Privacy Policies",
       "/privacy",
     ],
     [
@@ -63,7 +63,7 @@ class AppList {
       'Edibles',
       'Concentrates'
     ],
-    ProductCategories.vegitable: [
+    ProductCategories.vegetable: [
       'Organic',
       'Fresh',
       'Local',
@@ -141,7 +141,7 @@ class AppList {
   static List<Earnings> earings = [
     Earnings(title: "Today Earning", earning: "100"),
     Earnings(title: "Weekly Earning", earning: "400"),
-    Earnings(title: "Febarury 2024", earning: "1420"),
+    Earnings(title: "February 2024", earning: "1420"),
     Earnings(title: "January 2024", earning: "1320"),
     Earnings(title: "December 2023", earning: "1100"),
     Earnings(title: "November 2023", earning: "1500"),

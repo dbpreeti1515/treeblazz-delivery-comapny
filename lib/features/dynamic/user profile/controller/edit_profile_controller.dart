@@ -25,7 +25,7 @@ class EditProfileController extends  GetxController{
   }
   void loadData() {
     nameController.text = userController.user.value.userName;
-    phoneController.text = userController.user.value.phone;
+    phoneController.text = userController.user.value.mobile;
     emailController.text = userController.user.value.email;
   }
 
@@ -52,7 +52,7 @@ class EditProfileController extends  GetxController{
         return;
       }
       if (userController.user.value.userName == nameController.text.trim() &&
-          userController.user.value.phone == phoneController.text.trim()) {
+          userController.user.value.mobile == phoneController.text.trim()) {
         MySnackBar.showWarning(
           title: "No Change",
           message: "You have not made any changes",
@@ -70,7 +70,7 @@ class EditProfileController extends  GetxController{
 
       // Update the user's name in the controller
       userController.user.value.userName = nameController.text.trim();
-      userController.user.value.phone = phoneController.text.trim();
+      userController.user.value.mobile = phoneController.text.trim();
       userController.user.refresh();
 
       // Remove Loader

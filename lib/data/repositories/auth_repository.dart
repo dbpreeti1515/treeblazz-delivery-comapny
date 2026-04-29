@@ -1,4 +1,5 @@
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
@@ -127,7 +128,12 @@ class AuthRepository extends GetxController {
   Future<UserCredential?> signInWIthGoogle() async {
     try {
       final googleSignIn = GoogleSignIn(
-        scopes: ['email', 'https://www.googleapis.com/auth/userinfo.profile'],
+        scopes: [
+          'email',
+          'https://www.googleapis.com/auth/userinfo.profile',
+          'https://www.googleapis.com/auth/userinfo.email',
+        ],
+        clientId: '170460970342-8pjqcm104qiotmua5o3qalt3t3o9q1dt.apps.googleusercontent.com',
       );
 
       await googleSignIn.signOut(); // Important: reset session
@@ -150,16 +156,24 @@ class AuthRepository extends GetxController {
 
       return await FirebaseAuth.instance.signInWithCredential(credential);
     } on FirebaseAuthException catch (e, stackTrace) {
-      print("FirebaseAuthException: $e and $stackTrace");
+      if (kDebugMode) {
+        print("FirebaseAuthException: $e and $stackTrace");
+      }
       throw AppFirebaseAuthException(e.code).message;
     } on FirebaseException catch (e, stackTrace) {
-      print("FirebaseException: $e and $stackTrace");
+      if (kDebugMode) {
+        print("FirebaseException: $e and $stackTrace");
+      }
       throw AppFirebaseException(e.code).message;
     } on FormatException catch (_, stackTrace) {
-      print("FormatException: $stackTrace");
+      if (kDebugMode) {
+        print("FormatException: $stackTrace");
+      }
       throw const FormatExceptionHandler();
     } on PlatformException catch (e, stackTrace) {
-      print("PlatformException: $e and $stackTrace");
+      if (kDebugMode) {
+        print("PlatformException: $e and $stackTrace");
+      }
       throw PlatformExceptionHandler(e.code).message;
     } catch (e) {
       throw 'An unknown error occurred: $e';
@@ -183,16 +197,24 @@ class AuthRepository extends GetxController {
         throw Exception('Facebook sign-in failed: ${result.message}');
       }
     } on FirebaseAuthException catch (e, stackTrace) {
-      print("FirebaseAuthException: $e and $stackTrace");
+      if (kDebugMode) {
+        debugPrint("FirebaseAuthException: $e and $stackTrace");
+      }
       throw AppFirebaseAuthException(e.code).message;
     } on FirebaseException catch (e, stackTrace) {
-      print("FirebaseException: $e and $stackTrace");
+      if (kDebugMode) {
+        debugPrint("FirebaseException: $e and $stackTrace");
+      }
       throw AppFirebaseException(e.code).message;
     } on FormatException catch (_, stackTrace) {
-      print("FormatException: $stackTrace");
+      if (kDebugMode) {
+        debugPrint("FormatException: $stackTrace");
+      }
       throw const FormatExceptionHandler();
     } on PlatformException catch (e, stackTrace) {
-      print("PlatformException: $e and $stackTrace");
+      if (kDebugMode) {
+        debugPrint("PlatformException: $e and $stackTrace");
+      }
       throw PlatformExceptionHandler(e.code).message;
     } catch (e) {
       throw 'An unknown error occurred: $e';
@@ -229,7 +251,7 @@ class AuthRepository extends GetxController {
     } on FirebaseAuthException catch (e) {
       throw AppFirebaseAuthException(e.code).message;
     } on FirebaseException catch (e, stackTrace) {
-      print("FirebaseException: $e and $stackTrace");
+      debugPrint("FirebaseException: $e and $stackTrace");
       throw AppFirebaseException(e.code).message;
     } on FormatException catch (_) {
       throw const FormatExceptionHandler();
@@ -242,6 +264,9 @@ class AuthRepository extends GetxController {
   // [Change Password] - Change user password
   Future<void> changePassword(String oldPassword, newPassword) async {
     try {
+      if (_auth.currentUser == null || _auth.currentUser!.email == null) {
+        throw 'User not authenticated or email not available';
+      }
       // Create a credential
       AuthCredential credential = EmailAuthProvider.credential(
         email: _auth.currentUser!.email!,
